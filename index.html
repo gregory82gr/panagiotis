@@ -46,11 +46,13 @@
   .biotext h2 { margin-top: 0; color: #2d5b9a; }
   .biotext h3 { color: #2d5b9a; margin-bottom: 4px; }
   .biotext a { color: #2d5b9a; }
+  footer { text-align: center; color: #667; font-size: 14px; padding: 20px 10px 30px; }
+  footer a { color: #2d5b9a; }
   .empty { color: #889; font-style: italic; }
   @media print {
     @page { margin: 10mm; }
     body { background: #fff; }
-    header, nav, .controls, .noprint { display: none !important; }
+    header, nav, .controls, .noprint, footer { display: none !important; }
     main { padding: 0; max-width: none; }
     .sheet { border: 0; padding: 0; border-radius: 0; overflow: visible; }
     .word { break-inside: avoid; }
@@ -168,6 +170,7 @@
     </div>
   </section>
 </main>
+<footer class="noprint">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></footer>
 
 <script>
 const $ = id => document.getElementById(id);
