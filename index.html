@@ -103,6 +103,7 @@
         <option value="text">Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)</option>
         <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
       </select></label>
+    <label><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
     <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
   </div>
 
@@ -182,7 +183,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode'];
+const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos'];
 
 // Load saved settings
 els.forEach(id => {
@@ -323,16 +324,24 @@ function makeTask(n, rows) {
 }
 
 // Πληκτρολόγηση στα άδεια κουτάκια: έλεγχος και μετάβαση στο επόμενο
-const norm = x => x.normalize('NFC').toLocaleLowerCase('el').replace(/ς/g, 'σ');
+const norm = x => {
+  x = x.normalize('NFC').toLocaleLowerCase('el').replace(/ς/g, 'σ');
+  if (!$('strictTonos').checked) x = x.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
+  return x;
+};
+function check(inp) {
+  inp.classList.remove('ok', 'bad');
+  if (inp.value) inp.classList.add(norm(inp.value) === norm(inp.dataset.answer) ? 'ok' : 'bad');
+}
+$('strictTonos').addEventListener('change', () => { save(); document.querySelectorAll('.box input').forEach(check); });
 document.addEventListener('input', e => {
   const inp = e.target;
   if (!inp.dataset || inp.dataset.answer === undefined) return;
   // κράτα μόνο ένα γράμμα (με τον τόνο του)
   const g = letters(inp.value.normalize('NFC'));
   if (g.length > 1) inp.value = g[g.length - 1];
-  inp.classList.remove('ok', 'bad');
+  check(inp);
   if (!inp.value) return;
-  inp.classList.add(norm(inp.value) === norm(inp.dataset.answer) ? 'ok' : 'bad');
   // μόνο αν το γράμμα δεν περιμένει τόνο (νεκρό πλήκτρο), πήγαινε στο επόμενο κουτάκι
   if (!e.isComposing) {
     const all = Array.from(inp.closest('section').querySelectorAll('.box input'));
