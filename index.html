@@ -139,7 +139,7 @@
         <option value="c">τα σύμφωνα</option>
         <option value="r">τυχαία γράμματα</option>
       </select></label>
-      <button class="btn" id="shuffle5">🔀 Νέο φύλλο</button>
+      <button class="btn" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
       <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.</span>
     </p>
@@ -356,7 +356,9 @@ $('text').addEventListener('input', refresh);
 $('shuffleBtn').onclick = renderMixed;
 $('shuffle4').onclick = renderUnscramble;
 $('shuffle5').onclick = renderFill;
-$('hideMode').addEventListener('change', renderFill);
+function updateHideBtn() { $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none'; }
+$('hideMode').addEventListener('change', () => { updateHideBtn(); renderFill(); });
+updateHideBtn();
 
 // PowerPoint export: one word per row, as many rows per slide as fit
 $('pptBtn').onclick = async () => {
