@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Γράμματα σε κουτάκια</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+  :root { --box: 18mm; --font: 70%; --family: Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fa; color: #222; }
+  header { background: #2d5b9a; color: #fff; padding: 14px 20px; }
+  header h1 { margin: 0; font-size: 22px; }
+  nav { display: flex; gap: 6px; padding: 10px 20px 0; background: #2d5b9a; flex-wrap: wrap; }
+  nav button { border: 0; padding: 10px 18px; font-size: 16px; border-radius: 8px 8px 0 0;
+    background: #a9c1e4; color: #1b355a; cursor: pointer; }
+  nav button.active { background: #f4f6fa; font-weight: bold; }
+  main { padding: 20px; max-width: 1200px; margin: 0 auto; }
+  section { display: none; }
+  section.active { display: block; }
+  textarea { width: 100%; min-height: 220px; font-size: 20px; padding: 12px; border: 2px solid #b8c6dc;
+    border-radius: 8px; font-family: inherit; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; background: #fff;
+    padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #d5deeb; }
+  .controls label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .controls input[type=range] { width: 160px; }
+  .btn { background: #2d5b9a; color: #fff; border: 0; padding: 10px 16px; font-size: 15px;
+    border-radius: 6px; cursor: pointer; }
+  .btn:hover { background: #1f4478; }
+  .btn.green { background: #2e8b57; } .btn.green:hover { background: #226b43; }
+  .hint { color: #667; font-size: 14px; }
+  .sheet { background: #fff; padding: 10mm; border-radius: 8px; border: 1px solid #d5deeb; overflow-x: auto; }
+  .word { display: flex; margin-bottom: calc(var(--box) * 0.35); }
+  .box { width: var(--box); height: var(--box); flex: 0 0 var(--box); border: 1.5px solid #000;
+    margin-right: -1.5px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--family); font-size: calc(var(--box) * var(--fontk)); line-height: 1; background: #fff; }
+  .mixed { display: flex; flex-wrap: wrap; }
+  .mixed .box { margin-bottom: -1.5px; border-style: dashed; }
+  .empty { color: #889; font-style: italic; }
+  @media print {
+    @page { margin: 10mm; }
+    body { background: #fff; }
+    header, nav, .controls, .noprint { display: none !important; }
+    main { padding: 0; max-width: none; }
+    .sheet { border: 0; padding: 0; border-radius: 0; overflow: visible; }
+    .word { break-inside: avoid; }
+    .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header><h1>🔤 Γράμματα σε κουτάκια</h1></header>
+<nav>
+  <button data-tab="t1" class="active">1. Κείμενο</button>
+  <button data-tab="t2">2. Λέξεις σε κουτάκια</button>
+  <button data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+</nav>
+
+<main>
+  <div class="controls" id="settings">
+    <label>Μέγεθος κουτακιών:
+      <input type="range" id="boxSize" min="8" max="60" value="18"> <span id="boxSizeVal"></span></label>
+    <label>Μέγεθος γραμμάτων:
+      <input type="range" id="fontSize" min="30" max="95" value="70"> <span id="fontSizeVal"></span></label>
+    <label>Γράμματα:
+      <select id="caseMode">
+        <option value="asis">Όπως τα έγραψα</option>
+        <option value="upper">ΚΕΦΑΛΑΙΑ</option>
+        <option value="upperNoTonos">ΚΕΦΑΛΑΙΑ χωρίς τόνους</option>
+        <option value="lower">πεζά</option>
+      </select></label>
+    <label>Γραμματοσειρά:
+      <select id="family">
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+        <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+      </select></label>
+    <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
+  </div>
+
+  <section id="t1" class="active">
+    <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
+    <textarea id="text" placeholder="π.χ. Η μαμά αγαπάει το παιδί."></textarea>
+    <p class="noprint"><button class="btn" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button></p>
+  </section>
+
+  <section id="t2">
+    <p class="noprint">
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green" id="pptBtn">📊 Αποθήκευση σε PowerPoint</button>
+      <span class="hint">Μία λέξη σε κάθε γραμμή.</span>
+    </p>
+    <div class="sheet" id="words"></div>
+  </section>
+
+  <section id="t3">
+    <p class="noprint">
+      <button class="btn" id="shuffleBtn">🔀 Ανακάτεμα ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <span class="hint">Όλα τα γράμματα ανακατεμένα, έτοιμα για εκτύπωση και κόψιμο.</span>
+    </p>
+    <div class="sheet"><div class="mixed" id="mixed"></div></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const els = ['text','boxSize','fontSize','caseMode','family','keepPunct'];
+
+// Load saved settings
+els.forEach(id => {
+  const v = localStorage.getItem('gk_' + id);
+  if (v === null) return;
+  if ($(id).type === 'checkbox') $(id).checked = v === '1'; else $(id).value = v;
+});
+
+function save() {
+  els.forEach(id => localStorage.setItem('gk_' + id,
+    $(id).type === 'checkbox' ? ($(id).checked ? '1' : '0') : $(id).value));
+}
+
+// Split a word into letters, keeping accents/diacritics attached to their letter
+const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('el', { granularity: 'grapheme' }) : null;
+function letters(word) {
+  return seg ? Array.from(seg.segment(word), s => s.segment) : Array.from(word);
+}
+
+function applyCase(w) {
+  switch ($('caseMode').value) {
+    case 'upper': return w.toUpperCase();                        // κρατά τους τόνους (Ά, Έ...)
+    case 'upperNoTonos': return w.toLocaleUpperCase('el');       // ελληνικοί κανόνες: χωρίς τόνους
+    case 'lower': return w.toLocaleLowerCase('el').replace(/σ(?=$|[^\p{L}\p{M}])/gu, 'ς'); // τελικό ς
+    default: return w;
+  }
+}
+
+function getWords() {
+  let t = $('text').value.normalize('NFC');
+  return t.split(/\s+/).map(w => {
+    if (!$('keepPunct').checked) w = w.replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+    return applyCase(w);
+  }).filter(w => w.length);
+}
+
+function makeBox(ch) {
+  const d = document.createElement('div');
+  d.className = 'box';
+  d.textContent = ch;
+  return d;
+}
+
+function renderWords() {
+  const box = $('words');
+  box.innerHTML = '';
+  const words = getWords();
+  if (!words.length) { box.innerHTML = '<p class="empty">Δεν υπάρχει κείμενο ακόμα. Γράψτε κάτι στην καρτέλα «Κείμενο».</p>'; return; }
+  words.forEach(w => {
+    const row = document.createElement('div');
+    row.className = 'word';
+    letters(w).forEach(ch => row.appendChild(makeBox(ch)));
+    box.appendChild(row);
+  });
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderMixed() {
+  const m = $('mixed');
+  m.innerHTML = '';
+  const all = shuffle(getWords().flatMap(letters));
+  if (!all.length) { m.innerHTML = '<p class="empty">Δεν υπάρχει κείμενο ακόμα. Γράψτε κάτι στην καρτέλα «Κείμενο».</p>'; return; }
+  all.forEach(ch => m.appendChild(makeBox(ch)));
+}
+
+function updateStyle() {
+  const r = document.documentElement.style;
+  r.setProperty('--box', $('boxSize').value + 'mm');
+  r.setProperty('--fontk', $('fontSize').value / 100 * 1.0);
+  r.setProperty('--family', $('family').value);
+  $('boxSizeVal').textContent = ($('boxSize').value / 10).toFixed(1).replace('.', ',') + ' εκ.';
+  $('fontSizeVal').textContent = $('fontSize').value + '%';
+}
+
+function refresh() { save(); updateStyle(); renderWords(); renderMixed(); }
+
+// Tabs
+function showTab(id) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto));
+
+$('text').addEventListener('input', refresh);
+['caseMode','family','keepPunct'].forEach(id => $(id).addEventListener('change', refresh));
+['boxSize','fontSize'].forEach(id => $(id).addEventListener('input', () => { save(); updateStyle(); }));
+$('shuffleBtn').onclick = renderMixed;
+
+// PowerPoint export: one word per row, as many rows per slide as fit
+$('pptBtn').onclick = async () => {
+  const words = getWords();
+  if (!words.length) { alert('Γράψτε πρώτα κάποιο κείμενο.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ελέγξτε τη σύνδεση στο διαδίκτυο και ανανεώστε τη σελίδα.'); return; }
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
+  const W = 13.33, H = 7.5, M = 0.4;
+  const rows = words.map(letters);
+  const maxLen = Math.max(...rows.map(r => r.length));
+  let b = $('boxSize').value / 25.4;                 // mm -> inches
+  b = Math.min(b, (W - 2 * M) / maxLen, H - 2 * M);   // fit longest word
+  const gap = b * 0.35;
+  const perSlide = Math.max(1, Math.floor((H - 2 * M + gap) / (b + gap)));
+  const fontPt = b * 72 * ($('fontSize').value / 100);
+  const face = $('family').value.split(',')[0].replace(/'/g, '').trim();
+
+  for (let i = 0; i < rows.length; i += perSlide) {
+    const slide = pptx.addSlide();
+    rows.slice(i, i + perSlide).forEach((r, k) => {
+      const y = M + k * (b + gap);
+      r.forEach((ch, j) => {
+        slide.addText(ch, {
+          x: M + j * b, y, w: b, h: b, align: 'center', valign: 'middle', margin: 0,
+          fontFace: face, fontSize: fontPt, color: '000000',
+          line: { color: '000000', width: 1.5 }, fill: { color: 'FFFFFF' }
+        });
+      });
+    });
+  }
+  await pptx.writeFile({ fileName: 'λέξεις-σε-κουτάκια.pptx' });
+};
+
+refresh();
+</script>
+</body>
+</html>
