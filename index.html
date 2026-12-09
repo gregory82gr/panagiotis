@@ -36,6 +36,11 @@
     font-family: var(--family); font-size: calc(var(--box) * var(--fontk)); line-height: 1; background: #fff; }
   .mixed { display: flex; flex-wrap: wrap; }
   .box.blank { background: #fff !important; }
+  .box input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center;
+    font: inherit; color: #333; padding: 0; outline: none; }
+  .box input:focus { background: #fff8d6; }
+  .box input.ok { color: #2e8b57; }
+  .box input.bad { color: #c62828; background: #ffecec; }
   .task { display: flex; align-items: flex-start; gap: calc(var(--box) * 0.6); margin-bottom: calc(var(--box) * 0.5);
     break-inside: avoid; }
   .task .num { font-size: calc(var(--box) * 0.45); min-width: 1.6em; padding-top: calc(var(--box) * 0.2); }
@@ -56,6 +61,7 @@
     main { padding: 0; max-width: none; }
     .sheet { border: 0; padding: 0; border-radius: 0; overflow: visible; }
     .word { break-inside: avoid; }
+    .box input { color: #000 !important; background: transparent !important; }
     .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -126,6 +132,7 @@
   <section id="t4">
     <p class="noprint">
       <button class="btn" id="shuffle4">🔀 Ανακάτεμα ξανά</button>
+      <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
       <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια.</span>
     </p>
@@ -140,6 +147,7 @@
         <option value="r">τυχαία γράμματα</option>
       </select></label>
       <button class="btn" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
+      <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
       <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.</span>
     </p>
@@ -292,7 +300,14 @@ function makeRow(chars, blankMask) {
   row.className = 'word';
   chars.forEach((ch, i) => {
     const b = makeBox(blankMask && blankMask[i] ? '' : ch);
-    if (blankMask && blankMask[i]) b.classList.add('blank');
+    if (blankMask && blankMask[i]) {
+      b.classList.add('blank');
+      const inp = document.createElement('input');
+      inp.maxLength = 2;               // γράμμα + τόνος
+      inp.autocomplete = 'off'; inp.spellcheck = false;
+      inp.dataset.answer = ch;
+      b.appendChild(inp);
+    }
     row.appendChild(b);
   });
   return row;
@@ -306,6 +321,32 @@ function makeTask(n, rows) {
   t.appendChild(st);
   return t;
 }
+
+// Πληκτρολόγηση στα άδεια κουτάκια: έλεγχος και μετάβαση στο επόμενο
+const norm = x => x.normalize('NFC').toLocaleLowerCase('el').replace(/ς/g, 'σ');
+document.addEventListener('input', e => {
+  const inp = e.target;
+  if (!inp.dataset || inp.dataset.answer === undefined) return;
+  // κράτα μόνο ένα γράμμα (με τον τόνο του)
+  const g = letters(inp.value.normalize('NFC'));
+  if (g.length > 1) inp.value = g[g.length - 1];
+  inp.classList.remove('ok', 'bad');
+  if (!inp.value) return;
+  inp.classList.add(norm(inp.value) === norm(inp.dataset.answer) ? 'ok' : 'bad');
+  // μόνο αν το γράμμα δεν περιμένει τόνο (νεκρό πλήκτρο), πήγαινε στο επόμενο κουτάκι
+  if (!e.isComposing) {
+    const all = Array.from(inp.closest('section').querySelectorAll('.box input'));
+    const next = all[all.indexOf(inp) + 1];
+    if (next) next.focus();
+  }
+});
+document.addEventListener('keydown', e => {
+  const inp = e.target;
+  if (e.key !== 'Backspace' || !inp.dataset || inp.dataset.answer === undefined || inp.value) return;
+  const all = Array.from(inp.closest('section').querySelectorAll('.box input'));
+  const prev = all[all.indexOf(inp) - 1];
+  if (prev) { prev.focus(); e.preventDefault(); }
+});
 
 function renderUnscramble() {
   const box = $('unscramble'); box.innerHTML = '';
@@ -355,6 +396,8 @@ $('text').addEventListener('input', refresh);
 ['boxSize','fontSize'].forEach(id => $(id).addEventListener('input', () => { save(); updateStyle(); }));
 $('shuffleBtn').onclick = renderMixed;
 $('shuffle4').onclick = renderUnscramble;
+document.querySelectorAll('.clearBtn').forEach(b => b.onclick = () =>
+  b.closest('section').querySelectorAll('.box input').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad'); }));
 $('shuffle5').onclick = renderFill;
 function updateHideBtn() { $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none'; }
 $('hideMode').addEventListener('change', () => { updateHideBtn(); renderFill(); });
