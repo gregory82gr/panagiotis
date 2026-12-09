@@ -35,6 +35,12 @@
     margin-right: -1.5px; display: flex; align-items: center; justify-content: center;
     font-family: var(--family); font-size: calc(var(--box) * var(--fontk)); line-height: 1; background: #fff; }
   .mixed { display: flex; flex-wrap: wrap; }
+  .box.blank { background: #fff !important; }
+  .task { display: flex; align-items: flex-start; gap: calc(var(--box) * 0.6); margin-bottom: calc(var(--box) * 0.5);
+    break-inside: avoid; }
+  .task .num { font-size: calc(var(--box) * 0.45); min-width: 1.6em; padding-top: calc(var(--box) * 0.2); }
+  .task .stack .word { margin-bottom: 4px; }
+  .sheet h2.title { margin: 0 0 6mm; font-size: 20px; }
   .mixed .box { margin-bottom: -1.5px; border-style: dashed; }
   .biotext { font-size: 17px; line-height: 1.55; max-width: 820px; }
   .biotext h2 { margin-top: 0; color: #2d5b9a; }
@@ -58,6 +64,8 @@
   <button data-tab="t1" class="active">1. Κείμενο</button>
   <button data-tab="t2">2. Λέξεις σε κουτάκια</button>
   <button data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+  <button data-tab="t4">4. Βρες τη λέξη</button>
+  <button data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-tab="bio">👤 Βιογραφικό</button>
 </nav>
 
@@ -113,6 +121,29 @@
     </p>
     <div class="sheet"><div class="mixed" id="mixed"></div></div>
   </section>
+  <section id="t4">
+    <p class="noprint">
+      <button class="btn" id="shuffle4">🔀 Ανακάτεμα ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <span class="hint">Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια.</span>
+    </p>
+    <div class="sheet"><h2 class="title">Βάλε τα γράμματα στη σωστή σειρά και γράψε τη λέξη</h2><div id="unscramble"></div></div>
+  </section>
+
+  <section id="t5">
+    <p class="noprint">
+      <label>Κρύψε: <select id="hideMode">
+        <option value="v">τα φωνήεντα</option>
+        <option value="c">τα σύμφωνα</option>
+        <option value="r">τυχαία γράμματα</option>
+      </select></label>
+      <button class="btn" id="shuffle5">🔀 Νέο φύλλο</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <span class="hint">Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.</span>
+    </p>
+    <div class="sheet"><h2 class="title">Συμπλήρωσε τα γράμματα που λείπουν</h2><div id="fill"></div></div>
+  </section>
+
   <section id="bio">
     <div class="sheet biotext">
       <h2>Παναγιώτης Αμανατίδης</h2>
@@ -242,7 +273,70 @@ function updateStyle() {
   $('fontSizeVal').textContent = $('fontSize').value + '%';
 }
 
-function refresh() { save(); updateStyle(); renderWords(); renderMixed(); }
+// Λίστα λέξεων χωρίς επαναλήψεις, μόνο λέξεις με 2+ γράμματα
+function uniqueWords() {
+  const seen = new Set();
+  return getWords().map(w => w.replace(/[^\p{L}\p{M}]/gu, '')).filter(w => {
+    const k = w.toLocaleLowerCase('el');
+    if (letters(w).length < 2 || seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+}
+const EMPTY = '<p class="empty">Δεν υπάρχει κείμενο ακόμα. Γράψτε κάτι στην καρτέλα «Κείμενο».</p>';
+
+function makeRow(chars, blankMask) {
+  const row = document.createElement('div');
+  row.className = 'word';
+  chars.forEach((ch, i) => {
+    const b = makeBox(blankMask && blankMask[i] ? '' : ch);
+    if (blankMask && blankMask[i]) b.classList.add('blank');
+    row.appendChild(b);
+  });
+  return row;
+}
+function makeTask(n, rows) {
+  const t = document.createElement('div');
+  t.className = 'task';
+  t.innerHTML = '<div class="num">' + n + '.</div>';
+  const st = document.createElement('div'); st.className = 'stack';
+  rows.forEach(r => st.appendChild(r));
+  t.appendChild(st);
+  return t;
+}
+
+function renderUnscramble() {
+  const box = $('unscramble'); box.innerHTML = '';
+  const words = uniqueWords();
+  if (!words.length) { box.innerHTML = EMPTY; return; }
+  words.forEach((w, n) => {
+    const L = letters(w);
+    let mix = L.slice();
+    for (let tries = 0; tries < 10 && mix.join('') === L.join(''); tries++) shuffle(mix);
+    box.appendChild(makeTask(n + 1, [makeRow(mix), makeRow(L, L.map(() => true))]));
+  });
+}
+
+function renderFill() {
+  const box = $('fill'); box.innerHTML = '';
+  const words = uniqueWords();
+  if (!words.length) { box.innerHTML = EMPTY; return; }
+  const mode = $('hideMode').value;
+  words.forEach((w, n) => {
+    const L = letters(w);
+    let mask;
+    if (mode === 'r') {
+      const k = Math.max(1, Math.round(L.length / 3));
+      const idx = shuffle(L.map((_, i) => i)).slice(0, k);
+      mask = L.map((_, i) => idx.includes(i));
+    } else {
+      mask = L.map(ch => kind(ch) === mode);
+      if (mask.every(Boolean)) mask[0] = false;   // να μένει τουλάχιστον ένα γράμμα
+    }
+    box.appendChild(makeTask(n + 1, [makeRow(L, mask)]));
+  });
+}
+
+function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); }
 
 // Tabs
 function showTab(id) {
@@ -257,6 +351,9 @@ $('text').addEventListener('input', refresh);
 ['caseMode','family','keepPunct','colorMode'].forEach(id => $(id).addEventListener('change', refresh));
 ['boxSize','fontSize'].forEach(id => $(id).addEventListener('input', () => { save(); updateStyle(); }));
 $('shuffleBtn').onclick = renderMixed;
+$('shuffle4').onclick = renderUnscramble;
+$('shuffle5').onclick = renderFill;
+$('hideMode').addEventListener('change', renderFill);
 
 // PowerPoint export: one word per row, as many rows per slide as fit
 $('pptBtn').onclick = async () => {
