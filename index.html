@@ -6,7 +6,7 @@
 <title>Γράμματα σε κουτάκια</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
-  :root { --box: 18mm; --font: 70%; --family: Arial, sans-serif; }
+  :root { --box: var(--boxscreen, 18mm); --font: 70%; --family: Arial, sans-serif; }
 
   body, body.th-blue { --head:#cfe0f5; --headtext:#1f3a5f; --p:#4a7bb7; --pd:#3a659c; --tab:#e6eefa; --tabtext:#2c4a72; --line:#d5deeb; --bg:#f4f8fd; }
   body.th-mint { --head:#cdeedd; --headtext:#1e4d3a; --p:#4f9a7a; --pd:#3e8065; --tab:#e5f6ed; --tabtext:#2b5d48; --line:#cfe5da; --bg:#f3faf6; }
@@ -21,7 +21,7 @@
   .themes button.sel { box-shadow: 0 0 0 3px var(--headtext); }
   * { box-sizing: border-box; }
   input, select { accent-color: var(--p); }
-  body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: #222; }
+  body { margin: 0; overflow-x: hidden; font-family: Arial, sans-serif; background: var(--bg); color: #222; }
   header { background: var(--head); color: var(--headtext); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 20px; }
   header h1 { margin: 0; font-size: 22px; }
   nav { display: flex; gap: 6px; padding: 10px 20px 0; background: var(--head); flex-wrap: wrap; }
@@ -71,7 +71,32 @@
   footer { text-align: center; color: #667; font-size: 14px; padding: 20px 10px 30px; }
   footer a { color: var(--pd); }
   .empty { color: #889; font-style: italic; }
+  /* Κινητά και τάμπλετ */
+  @media (max-width: 800px) {
+    header { padding: 10px 12px; }
+    header h1 { font-size: 18px; }
+    nav { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px 0; -webkit-overflow-scrolling: touch; }
+    nav button { white-space: nowrap; padding: 8px 12px; font-size: 14px; }
+    main { padding: 12px; }
+    .sheet { padding: 14px; }
+    .controls { padding: 10px 12px; gap: 10px 18px; }
+    .btn { padding: 9px 12px; font-size: 14px; }
+  }
+  @media (max-width: 520px) {
+    .controls { flex-direction: column; align-items: stretch; }
+    .controls label { justify-content: space-between; min-width: 0; }
+    .controls label:has(input[type=checkbox]) { justify-content: flex-start; }
+    .controls label { width: 100%; }
+    .controls input[type=range] { flex: none; width: 40%; }
+    .controls label span { min-width: 3.5em; text-align: right; }
+    .controls select { flex: none; width: 58%; }
+    textarea { min-height: 160px; font-size: 18px; }
+    .biotext { font-size: 16px; }
+    .photo { width: 120px; height: 120px; }
+    .themes { width: 100%; justify-content: flex-end; }
+  }
   @media print {
+    :root { --box: var(--boxprint) !important; }
     @page { margin: 10mm; }
     body { background: #fff; }
     header, nav, .controls, .noprint, footer { display: none !important; }
@@ -377,9 +402,24 @@ function renderMixed() {
   all.forEach(ch => m.appendChild(makeBox(ch)));
 }
 
+// Στην οθόνη: αν οι λέξεις δεν χωράνε (π.χ. σε κινητό), μίκραινε τα κουτάκια ώστε να χωράει η μεγαλύτερη λέξη.
+// Στην εκτύπωση χρησιμοποιείται πάντα το πραγματικό μέγεθος σε χιλιοστά.
+function fitBoxes() {
+  const want = $('boxSize').value * 96 / 25.4;               // mm -> px
+  const maxLen = Math.max(1, ...getWords().map(w => letters(w).length));
+  const sheet = document.querySelector('section.active .sheet') || document.querySelector('.sheet');
+  const cs = getComputedStyle(sheet);
+  let avail = (document.querySelector('main').clientWidth || window.innerWidth)
+              - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 12;
+  const fit = avail / (maxLen + 1.6);                         // + χώρος για την αρίθμηση των ασκήσεων
+  document.documentElement.style.setProperty('--boxscreen', Math.max(16, Math.min(want, fit)) + 'px');
+}
+window.addEventListener('resize', fitBoxes);
+
 function updateStyle() {
   const r = document.documentElement.style;
-  r.setProperty('--box', $('boxSize').value + 'mm');
+  r.setProperty('--boxprint', $('boxSize').value + 'mm');
+  fitBoxes();
   r.setProperty('--fontk', $('fontSize').value / 100 * 1.0);
   r.setProperty('--family', $('family').value);
   $('boxSizeVal').textContent = ($('boxSize').value / 10).toFixed(1).replace('.', ',') + ' εκ.';
@@ -497,6 +537,7 @@ function showTab(id) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
   $('settings').style.display = (id === 'bio' || id === 'help') ? 'none' : '';
+  fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 // Κουμπί Βοήθεια: ανοίγει τις οδηγίες της τρέχουσας σελίδας
