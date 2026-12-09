@@ -14,6 +14,10 @@
   body.th-peach { --head:#fde0cf; --headtext:#6b3a1f; --p:#d98a5f; --pd:#c0744a; --tab:#fff0e7; --tabtext:#7a4626; --line:#f2dccd; --bg:#fff8f3; }
   .themes { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .themes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+  .themes button.helpBtn { width: auto; height: auto; border-radius: 16px; padding: 4px 12px; font-size: 14px;
+    background: #fff; color: var(--headtext); border: 0; }
+  .help h3 { scroll-margin-top: 10px; }
+  .help h3.flash { background: var(--tab); border-radius: 6px; transition: background 1s; }
   .themes button.sel { box-shadow: 0 0 0 3px var(--headtext); }
   * { box-sizing: border-box; }
   input, select { accent-color: var(--p); }
@@ -81,7 +85,8 @@
 </head>
 <body>
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
-  <div class="themes noprint">Θέμα:
+  <div class="themes noprint"><button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
+    &nbsp;Θέμα:
     <button data-theme="blue" title="Γαλάζιο" style="background:#cfe0f5"></button>
     <button data-theme="mint" title="Μέντα" style="background:#cdeedd"></button>
     <button data-theme="lavender" title="Λεβάντα" style="background:#e3d9f3"></button>
@@ -93,6 +98,7 @@
   <button data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
   <button data-tab="t4">4. Βρες τη λέξη</button>
   <button data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
+  <button data-tab="help">❓ Βοήθεια</button>
   <button data-tab="bio">👤 Βιογραφικό</button>
 </nav>
 
@@ -172,6 +178,68 @@
       <span class="hint">Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.</span>
     </p>
     <div class="sheet"><h2 class="title">Συμπλήρωσε τα γράμματα που λείπουν</h2><div id="fill"></div></div>
+  </section>
+
+  <section id="help">
+    <div class="sheet biotext help">
+      <h2>❓ Οδηγίες χρήσης</h2>
+      <p>Η εφαρμογή φτιάχνει από ένα κείμενο λέξεις με τα γράμματα μέσα σε κουτάκια, για προβολή, εκτύπωση και κόψιμο. Ό,τι γράφετε και οι ρυθμίσεις σας αποθηκεύονται αυτόματα σε αυτόν τον υπολογιστή.</p>
+
+      <h3 id="h-settings">⚙️ Ρυθμίσεις (πάνω από κάθε σελίδα)</h3>
+      <ul>
+        <li><b>Μέγεθος κουτακιών</b>: σύρετε για μεγαλύτερα ή μικρότερα κουτάκια. Ο αριθμός δείχνει το πραγματικό μέγεθος στην εκτύπωση σε εκατοστά.</li>
+        <li><b>Μέγεθος γραμμάτων</b>: πόσο γεμίζει το γράμμα το κουτάκι.</li>
+        <li><b>Γράμματα</b>: όπως τα γράψατε, ΚΕΦΑΛΑΙΑ με τόνους, ΚΕΦΑΛΑΙΑ χωρίς τόνους, ή πεζά.</li>
+        <li><b>Γραμματοσειρά</b>: Arial, Verdana, Comic Sans ή Times New Roman.</li>
+        <li><b>Χρώματα</b>: χωρίς χρώμα, χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε) ή χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια).</li>
+        <li><b>Ο έλεγχος μετράει τόνους και διαλυτικά</b>: αν είναι τσεκαρισμένο, στις ασκήσεις το «α» δεν περνάει για «ά».</li>
+        <li><b>Κράτα σημεία στίξης</b>: αν το τσεκάρετε, οι τελείες, τα κόμματα κ.λπ. μπαίνουν κι αυτά σε κουτάκια.</li>
+        <li><b>Θέμα</b> (πάνω δεξιά): αλλάζει τα χρώματα της σελίδας. Δεν επηρεάζει τις εκτυπώσεις.</li>
+      </ul>
+
+      <h3 id="h-t1">1. Κείμενο</h3>
+      <ul>
+        <li>Γράψτε ή επικολλήστε το κείμενο στο μεγάλο πλαίσιο.</li>
+        <li>Οι λέξεις χωρίζονται με κενά. Όλες οι άλλες καρτέλες ενημερώνονται αμέσως.</li>
+      </ul>
+
+      <h3 id="h-t2">2. Λέξεις σε κουτάκια</h3>
+      <ul>
+        <li>Κάθε λέξη σε δική της γραμμή, κάθε γράμμα σε δικό του κουτάκι.</li>
+        <li><b>Εκτύπωση</b>: τυπώνει μόνο τα κουτάκια, χωρίς κουμπιά και μενού. Στο παράθυρο εκτύπωσης μπορείτε να επιλέξετε και «Αποθήκευση ως PDF».</li>
+        <li><b>Αποθήκευση σε PowerPoint</b>: κατεβάζει αρχείο .pptx με μία λέξη σε κάθε γραμμή. Χωράνε όσες λέξεις μπορούν σε κάθε διαφάνεια και οι υπόλοιπες πάνε στις επόμενες. Χρειάζεται σύνδεση στο διαδίκτυο.</li>
+      </ul>
+
+      <h3 id="h-t3">3. Ανακατεμένα για κόψιμο</h3>
+      <ul>
+        <li>Όλα τα γράμματα του κειμένου ανακατεμένα, το ένα δίπλα στο άλλο σε γεμάτες γραμμές.</li>
+        <li>Οι διακεκομμένες γραμμές δείχνουν πού να κόψετε.</li>
+        <li><b>Ανακάτεμα ξανά</b>: τα ανακατεύει με νέα σειρά.</li>
+      </ul>
+
+      <h3 id="h-t4">4. Βρες τη λέξη</h3>
+      <ul>
+        <li>Κάθε λέξη με ανακατεμένα γράμματα και από κάτω άδεια κουτάκια.</li>
+        <li>Ο μαθητής γράφει τη σωστή λέξη είτε στο χαρτί είτε στην οθόνη: πατάει σε κουτάκι και γράφει, και ο κέρσορας πάει μόνος του στο επόμενο.</li>
+        <li>Στην οθόνη, το σωστό γράμμα γίνεται <span style="color:#2e8b57"><b>πράσινο</b></span> και το λάθος <span style="color:#c62828"><b>κόκκινο</b></span>.</li>
+        <li><b>Ανακάτεμα ξανά</b>: νέα σειρά γραμμάτων. <b>Σβήσε ό,τι γράφτηκε</b>: καθαρίζει τις απαντήσεις.</li>
+        <li>Οι λέξεις με ένα γράμμα και όσες επαναλαμβάνονται παραλείπονται.</li>
+      </ul>
+
+      <h3 id="h-t5">5. Συμπλήρωσε τα γράμματα</h3>
+      <ul>
+        <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα ή τυχαία γράμματα.</li>
+        <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
+        <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
+      </ul>
+
+      <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
+      <ul>
+        <li>Για άδειο φύλλο εργασίας, πατήστε πρώτα «Σβήσε ό,τι γράφτηκε».</li>
+        <li>Για να βγουν τα χρώματα, στο παράθυρο εκτύπωσης ενεργοποιήστε τα «Γραφικά φόντου» (Background graphics), αν υπάρχει η επιλογή.</li>
+        <li>Αν τα κουτάκια δεν χωράνε στη σελίδα, μικρύνετε το μέγεθος κουτακιών.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="bio">
@@ -428,9 +496,19 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 function showTab(id) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = id === 'bio' ? 'none' : '';
+  $('settings').style.display = (id === 'bio' || id === 'help') ? 'none' : '';
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+// Κουμπί Βοήθεια: ανοίγει τις οδηγίες της τρέχουσας σελίδας
+$('helpBtn').onclick = () => {
+  const cur = document.querySelector('section.active').id;
+  showTab('help');
+  const h = document.getElementById('h-' + cur) || document.getElementById('h-settings');
+  if (cur !== 'help' && cur !== 'bio') {
+    h.scrollIntoView();
+    h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
+  } else window.scrollTo(0, 0);
+};
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto));
 
 $('text').addEventListener('input', refresh);
