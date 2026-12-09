@@ -81,6 +81,12 @@
         <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans</option>
         <option value="'Times New Roman', serif">Times New Roman</option>
       </select></label>
+    <label>Χρώματα:
+      <select id="colorMode">
+        <option value="none">Χωρίς χρώματα</option>
+        <option value="text">Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)</option>
+        <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
+      </select></label>
     <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
   </div>
 
@@ -134,7 +140,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const els = ['text','boxSize','fontSize','caseMode','family','keepPunct'];
+const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode'];
 
 // Load saved settings
 els.forEach(id => {
@@ -171,10 +177,30 @@ function getWords() {
   }).filter(w => w.length);
 }
 
+// Φωνήεντα / σύμφωνα (με ή χωρίς τόνους και διαλυτικά)
+const VOWELS = 'αεηιουω';
+function kind(ch) {
+  const base = ch.normalize('NFD').charAt(0).toLocaleLowerCase('el');
+  if (VOWELS.includes(base)) return 'v';
+  if (/\p{L}/u.test(base)) return 'c';
+  return '';
+}
+const COLORS = {
+  text: { v: { color: 'C62828', fill: 'FFFFFF' }, c: { color: '1E4FA8', fill: 'FFFFFF' } },
+  bg:   { v: { color: '000000', fill: 'FFD3D3' }, c: { color: '000000', fill: 'CFE3FF' } }
+};
+function colorsFor(ch) {
+  const m = COLORS[$('colorMode').value], k = kind(ch);
+  return (m && k) ? m[k] : { color: '000000', fill: 'FFFFFF' };
+}
+
 function makeBox(ch) {
   const d = document.createElement('div');
   d.className = 'box';
   d.textContent = ch;
+  const c = colorsFor(ch);
+  d.style.color = '#' + c.color;
+  d.style.background = '#' + c.fill;
   return d;
 }
 
@@ -228,7 +254,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => showTab(b.dataset.goto));
 
 $('text').addEventListener('input', refresh);
-['caseMode','family','keepPunct'].forEach(id => $(id).addEventListener('change', refresh));
+['caseMode','family','keepPunct','colorMode'].forEach(id => $(id).addEventListener('change', refresh));
 ['boxSize','fontSize'].forEach(id => $(id).addEventListener('input', () => { save(); updateStyle(); }));
 $('shuffleBtn').onclick = renderMixed;
 
@@ -256,8 +282,8 @@ $('pptBtn').onclick = async () => {
       r.forEach((ch, j) => {
         slide.addText(ch, {
           x: M + j * b, y, w: b, h: b, align: 'center', valign: 'middle', margin: 0,
-          fontFace: face, fontSize: fontPt, color: '000000',
-          line: { color: '000000', width: 1.5 }, fill: { color: 'FFFFFF' }
+          fontFace: face, fontSize: fontPt, color: colorsFor(ch).color,
+          line: { color: '000000', width: 1.5 }, fill: { color: colorsFor(ch).fill }
         });
       });
     });
