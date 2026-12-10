@@ -86,6 +86,27 @@
   .diglegend .cd { background: #e4d5f7; border-color: #8a6cc4; color: #4b2c83; }
   .diglegend .ts { background: #cdeaf7; border-color: #3a8fb7; color: #0f4c6b; }
   .digStats { margin: 0 0 6mm; font-size: 15px; color: #444; }
+  /* Πλάνο μαθημάτων */
+  .planbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+  .progress { flex: 1 1 200px; height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; min-width: 160px; }
+  .progress div { height: 100%; background: var(--p); width: 0; transition: width .3s; }
+  .lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .lesson { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .lesson.done { border-color: #2e8b57; box-shadow: inset 4px 0 0 #2e8b57; }
+  .lesson .lh { display: flex; align-items: center; gap: 10px; }
+  .lesson .n { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--head); color: var(--headtext);
+    display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .lesson h4 { margin: 0; font-size: 17px; color: var(--pd); }
+  .lesson .goal { font-size: 14px; color: #556; margin: 0; }
+  .lesson .ex { font-size: 20px; background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+  .lesson .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lesson .acts button { border: 1px solid var(--p); background: #fff; color: var(--pd); border-radius: 16px;
+    padding: 5px 10px; font-size: 14px; cursor: pointer; }
+  .lesson .acts button:hover { background: var(--tab); }
+  .lesson label.dn { font-size: 14px; display: flex; gap: 6px; align-items: center; color: #2e6b47; }
+  .lessonBanner { background: #fff8d6; border: 1px solid #f0d77a; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
+  .lessonBanner button { border: 1px solid #c9a227; background: #fff; border-radius: 14px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
   .box.blank { background: #fff !important; }
   .box input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center;
     font: inherit; color: #333; padding: 0; outline: none; }
@@ -163,6 +184,7 @@
   <button data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-tab="t6">6. Δίφθογγοι</button>
   <button data-tab="t7">7. Δίψηφα σύμφωνα</button>
+  <button data-tab="plan">🎓 Μαθήματα</button>
   <button data-tab="help">❓ Βοήθεια</button>
   <button data-tab="bio">👤 Βιογραφικό</button>
 </nav>
@@ -275,6 +297,21 @@
     <div class="sheet"><p class="digStats" id="digStats2"></p><div id="digWords2"></div></div>
   </section>
 
+  <section id="plan">
+    <div class="sheet biotext" style="max-width:none">
+      <h2>🎓 Πλάνο μαθημάτων</h2>
+      <p>Μαθήματα με σειρά δυσκολίας για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τη συλλαβή «τα» και φτάνουμε σε φράσεις με δίφθογγους και δίψηφα σύμφωνα. Κάθε μάθημα έχει δραστηριότητες: πατήστε μία και η εφαρμογή βάζει μόνη της το κείμενο και σας πηγαίνει στη σωστή καρτέλα.</p>
+      <div class="planbar noprint">
+        <label><input type="checkbox" id="planKid" checked> Προσαρμογή για μικρά παιδιά (μεγάλα κουτάκια, χρωματιστά φωνήεντα/σύμφωνα)</label>
+        <button class="btn" id="planRestore" style="display:none">↩ Επαναφορά του δικού μου κειμένου</button>
+      </div>
+      <div class="planbar"><span id="planCount"></span><div class="progress"><div id="planBar"></div></div>
+        <button class="btn" id="planReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
+      <p class="hint">Συμβουλή: σε κάθε μάθημα προχωράμε με τη σειρά των κουμπιών, δηλαδή βλέπουμε τις λέξεις, κόβουμε τα γράμματα, βρίσκουμε τη λέξη και συμπληρώνουμε. Πάμε στο επόμενο μάθημα μόνο όταν το παιδί νιώθει σίγουρο. Δεν βιαζόμαστε.</p>
+      <div class="lessons" id="lessons"></div>
+    </div>
+  </section>
+
   <section id="help">
     <div class="sheet biotext help">
       <h2>❓ Οδηγίες χρήσης</h2>
@@ -345,6 +382,15 @@
           <span style="background:#e4d5f7;padding:0 6px;border-radius:4px">μπ, ντ, γκ, γγ</span> και
           <span style="background:#cdeaf7;padding:0 6px;border-radius:4px">τσ, τζ</span>.</li>
         <li><b>Μόνο λέξεις με δίψηφο σύμφωνο</b>: κρύβει τις υπόλοιπες λέξεις. Υπάρχουν εκτύπωση και PowerPoint.</li>
+      </ul>
+
+      <h3 id="h-plan">🎓 Μαθήματα</h3>
+      <ul>
+        <li>Έτοιμο πλάνο 14 μαθημάτων με αυξανόμενη δυσκολία: από τη συλλαβή «τα», σε απλές συλλαβές, λέξεις, άρθρο και λέξη, τελικό ς, μικρές φράσεις, και μετά δίφθογγους (ου, αι, ει, οι, αυ, ευ) και δίψηφα σύμφωνα (μπ, ντ, γκ, γγ, τσ, τζ).</li>
+        <li>Κάθε μάθημα γράφει τον στόχο του για τον εκπαιδευτικό και ένα παράδειγμα. Τα κουμπιά δραστηριοτήτων (👀 Δες, ✂️ Κόψε, 🔤 Βρες, ✏️ Συμπλήρωσε, 🟨 Δίφθογγοι, 🟪 Δίψηφα) βάζουν το κείμενο του μαθήματος και ανοίγουν την καρτέλα.</li>
+        <li>Με την «Προσαρμογή για μικρά παιδιά», τα κουτάκια μεγαλώνουν (περισσότερο στα πρώτα μαθήματα) και τα φωνήεντα/σύμφωνα χρωματίζονται.</li>
+        <li>Το δικό σας κείμενο δεν χάνεται: με το «↩ Επαναφορά του δικού μου κειμένου» επιστρέφει.</li>
+        <li>Τσεκάρετε «✓ Το κάναμε» σε κάθε μάθημα που ολοκληρώθηκε. Η μπάρα δείχνει την πρόοδο, που αποθηκεύεται σε αυτή τη συσκευή.</li>
       </ul>
 
       <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
@@ -625,7 +671,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 function showTab(id) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = (id === 'bio' || id === 'help') ? 'none' : '';
+  $('settings').style.display = (id === 'bio' || id === 'help' || id === 'plan') ? 'none' : '';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -744,6 +790,120 @@ DIGTABS.forEach(cfg => {
 $('text').addEventListener('input', renderDig);
 ['caseMode','family','keepPunct','colorMode'].forEach(id => $(id).addEventListener('change', renderDig));
 renderDig();
+
+// ===== Πλάνο μαθημάτων =====
+// tabs: t2 Δες, t3 Κόψε, t4 Βρες, t5 Συμπλήρωσε, t6 Δίφθογγοι, t7 Δίψηφα
+const LESSONS = [
+  { t: 'Η πρώτη συλλαβή: «τα»', g: 'Γνωρίζουμε τα γράμματα τ και α και τα ενώνουμε σε μία συλλαβή.', x: 'τα', box: 45, a: ['t2', 't3'] },
+  { t: 'Συλλαβές με το α', g: 'Το φωνήεν μένει ίδιο και αλλάζει μόνο το σύμφωνο: τα, μα, πα, να.', x: 'τα μα πα να', box: 40, a: ['t2', 't3'] },
+  { t: 'Νέα φωνήεντα: ο, ε, ι', g: 'Ίδιο σύμφωνο με διαφορετικό φωνήεν: το, τε, τι, μο, με, μι.', x: 'το τε τι μο με μι', box: 40, a: ['t2', 't3'] },
+  { t: 'Διπλές συλλαβές', g: 'Πρώτες λέξεις από δύο ίδιες συλλαβές. Προσέχουμε τον τόνο.', x: 'μαμά παπά νινί', box: 36, a: ['t2', 't3', 't4'] },
+  { t: 'Λέξεις με δύο συλλαβές', g: 'Δύο διαφορετικές συλλαβές. Χτυπάμε παλαμάκια σε κάθε συλλαβή.', x: 'μάτι μήλο νότα πόδι', box: 34, a: ['t2', 't3', 't4', 't5'] },
+  { t: 'Άρθρο και λέξη', g: 'Το άρθρο είναι μια μικρή λέξη μπροστά από τη μεγάλη: η, το, τα.', x: 'η μαμά το μήλο τα μάτια', box: 32, a: ['t2', 't4', 't5'] },
+  { t: 'Το τελικό ς', g: 'Το σ στο τέλος της λέξης γράφεται ς.', x: 'ο Τάκης ο λύκος ο φίλος', box: 32, a: ['t2', 't4', 't5'] },
+  { t: 'Η πρώτη φράση', g: 'Διαβάζουμε μια μικρή φράση. Κάθε λέξη πάει σε δική της γραμμή.', x: 'Η Λίνα πήρε το μήλο.', box: 30, a: ['t2', 't3', 't4', 't5'] },
+  { t: 'Δίφθογγος: ου', g: 'Τα δύο γράμματα ο και υ μαζί κάνουν έναν ήχο: «ου».', x: 'ο παππούς το ρούχο το σπίτι μου', box: 30, a: ['t6', 't2', 't4', 't5'] },
+  { t: 'Δίφθογγοι: αι, ει, οι', g: 'Το «αι» ακούγεται «ε». Τα «ει» και «οι» ακούγονται «ι».', x: 'και είναι οι γάτες παίζει', box: 28, a: ['t6', 't2', 't4', 't5'] },
+  { t: 'Δίφθογγοι: αυ, ευ', g: 'Το «αυ» ακούγεται «αβ» ή «αφ» και το «ευ» «εβ» ή «εφ».', x: 'το αυτί αύριο ευχαριστώ', box: 28, a: ['t6', 't2', 't4', 't5'] },
+  { t: 'Δίψηφα: μπ, ντ', g: 'Δύο σύμφωνα μαζί κάνουν έναν ήχο: «μπ» και «ντ».', x: 'η μπάλα η ντομάτα το μπάνιο', box: 28, a: ['t7', 't2', 't4', 't5'] },
+  { t: 'Δίψηφα: γκ, γγ, τσ, τζ', g: 'Νέα δίψηφα σύμφωνα: «γκ», «γγ», «τσ», «τζ».', x: 'το γκολ το αγγούρι η τσάντα το τζάμι', box: 26, a: ['t7', 't2', 't4', 't5'] },
+  { t: 'Φράση με όλα μαζί', g: 'Μια φράση με δίφθογγους και δίψηφα. Τα εντοπίζουμε όλα!', x: 'Ο παππούς μου είναι καλός και παίζει μπάλα μαζί μου.', box: 24, a: ['t6', 't7', 't2', 't4', 't5'] }
+];
+const ACT = { t2: '👀 Δες', t3: '✂️ Κόψε', t4: '🔤 Βρες', t5: '✏️ Συμπλήρωσε', t6: '🟨 Δίφθογγοι', t7: '🟪 Δίψηφα' };
+let planDone = JSON.parse(localStorage.getItem('gk_planDone') || '[]');
+
+function renderPlan() {
+  const box = $('lessons'); box.innerHTML = '';
+  LESSONS.forEach((L, i) => {
+    const c = document.createElement('div');
+    c.className = 'lesson' + (planDone.includes(i) ? ' done' : '');
+    c.innerHTML = `<div class="lh"><div class="n">${i + 1}</div><h4></h4></div><p class="goal"></p><div class="ex"></div><div class="acts"></div>
+      <label class="dn"><input type="checkbox" ${planDone.includes(i) ? 'checked' : ''}> ✓ Το κάναμε</label>`;
+    c.querySelector('h4').textContent = L.t;
+    c.querySelector('.goal').textContent = L.g;
+    c.querySelector('.ex').textContent = L.x;
+    L.a.forEach(tab => {
+      const b = document.createElement('button');
+      b.textContent = ACT[tab];
+      b.onclick = () => applyLesson(i, tab);
+      c.querySelector('.acts').appendChild(b);
+    });
+    c.querySelector('input').onchange = e => {
+      planDone = planDone.filter(n => n !== i);
+      if (e.target.checked) planDone.push(i);
+      localStorage.setItem('gk_planDone', JSON.stringify(planDone));
+      renderPlan();
+    };
+    box.appendChild(c);
+  });
+  $('planCount').textContent = 'Ολοκληρώθηκαν ' + planDone.length + ' από ' + LESSONS.length;
+  $('planBar').style.width = (100 * planDone.length / LESSONS.length) + '%';
+  $('planRestore').style.display = localStorage.getItem('gk_myText') !== null ? '' : 'none';
+}
+
+let activeLesson = null;
+function applyLesson(i, tab) {
+  const L = LESSONS[i];
+  // κρατάμε το δικό σας κείμενο, για επαναφορά
+  if (localStorage.getItem('gk_myText') === null && !LESSONS.some(x => x.x === $('text').value))
+    localStorage.setItem('gk_myText', $('text').value);
+  $('text').value = L.x;
+  if ($('planKid').checked) {
+    $('boxSize').value = L.box;
+    $('colorMode').value = 'bg';
+    $('caseMode').value = 'asis';
+  }
+  if (tab === 't6') { $('dgVd').checked = $('dgAu').checked = true; }
+  if (tab === 't7') { $('dgCd').checked = $('dgTs').checked = true; }
+  refresh(); renderDig();
+  activeLesson = i;
+  showLessonBanner();
+  showTab(tab);
+  window.scrollTo(0, 0);
+}
+function showLessonBanner() {
+  document.querySelectorAll('.lessonBanner').forEach(b => b.remove());
+  if (activeLesson === null) return;
+  const L = LESSONS[activeLesson];
+  ['t2', 't3', 't4', 't5', 't6', 't7'].forEach(id => {
+    const d = document.createElement('div');
+    d.className = 'lessonBanner noprint';
+    d.innerHTML = `<b>🎓 Μάθημα ${activeLesson + 1}: <span></span></b>`;
+    d.querySelector('span').textContent = L.t;
+    L.a.filter(t => t !== id).forEach(t => {
+      const b = document.createElement('button');
+      b.textContent = ACT[t];
+      b.onclick = () => applyLesson(activeLesson, t);
+      d.appendChild(b);
+    });
+    const back = document.createElement('button');
+    back.textContent = '⬅ Όλα τα μαθήματα';
+    back.onclick = () => showTab('plan');
+    d.appendChild(back);
+    const sec = $(id);
+    sec.insertBefore(d, sec.firstChild);
+  });
+}
+$('text').addEventListener('input', () => {
+  if (activeLesson !== null && $('text').value !== LESSONS[activeLesson].x) { activeLesson = null; showLessonBanner(); }
+});
+$('planRestore').onclick = () => {
+  const t = localStorage.getItem('gk_myText');
+  if (t === null) return;
+  $('text').value = t;
+  localStorage.removeItem('gk_myText');
+  activeLesson = null; showLessonBanner();
+  refresh(); renderDig(); renderPlan();
+  showTab('t1');
+};
+$('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDone', '[]'); renderPlan(); };
+{
+  const v = localStorage.getItem('gk_planKid');
+  if (v !== null) $('planKid').checked = v === '1';
+  $('planKid').onchange = () => localStorage.setItem('gk_planKid', $('planKid').checked ? '1' : '0');
+}
+renderPlan();
+document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan);
 
 // Κουμπί Βοήθεια: ανοίγει τις οδηγίες της τρέχουσας σελίδας
 $('helpBtn').onclick = () => {
