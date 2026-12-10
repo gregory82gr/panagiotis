@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Γράμματα σε κουτάκια">
 <meta name="twitter:description" content="Δωρεάν εφαρμογή για δασκάλους και γονείς: γράμματα σε κουτάκια, φύλλα εργασίας για το ελληνικό αλφάβητο, εκτύπωση και PowerPoint.">
 <meta name="twitter:image" content="https://gregory82gr.github.io/panagiotis/og-image.png">
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="lib/pptxgen.bundle.js"></script>
 <style>
   :root { --box: var(--boxscreen, 18mm); --font: 70%; --family: Arial, sans-serif; }
 
@@ -411,6 +411,33 @@
     </div>
   </section>
 
+  <section id="privacy">
+    <div class="sheet biotext">
+      <h2>🔒 Απόρρητο και προσωπικά δεδομένα</h2>
+      <p class="hint">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>
+      <h3>Με λίγα λόγια</h3>
+      <p>Η εφαρμογή <b>δεν συλλέγει, δεν στέλνει και δεν αποθηκεύει σε κανέναν server</b> το κείμενο που γράφετε ή οποιοδήποτε άλλο στοιχείο σας. Δεν χρησιμοποιεί cookies, εργαλεία στατιστικών (analytics), διαφημίσεις ή παρακολούθηση.</p>
+      <h3>Τι αποθηκεύεται και πού</h3>
+      <ul>
+        <li>Για να μη χάνετε τη δουλειά σας, η εφαρμογή κρατά <b>μόνο στη δική σας συσκευή</b>, στη μνήμη του browser (localStorage): το κείμενο που γράψατε, τις ρυθμίσεις (μέγεθος, χρώματα, θέμα κ.λπ.) και την πρόοδο στα μαθήματα.</li>
+        <li>Αυτά δεν φεύγουν ποτέ από τη συσκευή σας και δεν τα βλέπει κανείς άλλος, ούτε ο δημιουργός της εφαρμογής.</li>
+        <li>Η αποθήκευση αυτή είναι απολύτως απαραίτητη για τη λειτουργία που ζητάτε εσείς, γι’ αυτό δεν απαιτείται συγκατάθεση (άρθρο 5 παρ. 3 της Οδηγίας 2002/58/ΕΚ, ν. 3471/2006 άρθρο 4 παρ. 5).</li>
+        <li>Τα αρχεία που φτιάχνετε (PowerPoint, εκτυπώσεις) δημιουργούνται μέσα στον browser σας και αποθηκεύονται μόνο εκεί που επιλέγετε εσείς.</li>
+      </ul>
+      <h3>Φιλοξενία</h3>
+      <p>Η σελίδα φιλοξενείται στο GitHub Pages (GitHub, Inc.). Όπως κάθε πάροχος φιλοξενίας, το GitHub μπορεί να καταγράφει τεχνικά στοιχεία της σύνδεσης (π.χ. διεύθυνση IP) για λόγους ασφάλειας και λειτουργίας. Δείτε τη <a href="https://docs.github.com/el/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">δήλωση απορρήτου του GitHub</a>. Όλα τα αρχεία της εφαρμογής, μαζί με τη βιβλιοθήκη για το PowerPoint, φορτώνονται από τον ίδιο χώρο. Δεν φορτώνεται τίποτα από τρίτους.</p>
+      <h3>Παιδιά</h3>
+      <p>Η εφαρμογή είναι κατάλληλη για χρήση από παιδιά υπό την επίβλεψη εκπαιδευτικού ή γονέα. Δεν ζητά και δεν επεξεργάζεται κανένα προσωπικό στοιχείο παιδιού. Συνιστούμε να μη γράφονται στο κείμενο ονοματεπώνυμα ή άλλα προσωπικά στοιχεία μαθητών σε κοινόχρηστους υπολογιστές.</p>
+      <h3>Διαγραφή των δεδομένων σας</h3>
+      <p>Μπορείτε οποιαδήποτε στιγμή να σβήσετε όλα όσα έχει κρατήσει η εφαρμογή σε αυτή τη συσκευή:</p>
+      <p><button class="btn" id="wipeBtn" style="background:#b23b3b">🗑️ Διαγραφή όλων των δεδομένων μου από αυτή τη συσκευή</button> <span id="wipeMsg" class="hint"></span></p>
+      <h3>Επικοινωνία</h3>
+      <p>Για οποιαδήποτε ερώτηση: Παναγιώτης Αμανατίδης, <a href="mailto:panaman.consulting@gmail.com">panaman.consulting@gmail.com</a>.</p>
+      <h3>Άδειες λογισμικού</h3>
+      <p>Η εφαρμογή διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Χρησιμοποιεί τη βιβλιοθήκη <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> (άδεια MIT).</p>
+    </div>
+  </section>
+
   <section id="bio">
     <div class="sheet biotext">
       <div class="biohead">
@@ -440,7 +467,7 @@
     </div>
   </section>
 </main>
-<footer class="noprint"><img src="panagiotis.jpg" alt="">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></footer>
+<footer class="noprint"><img src="panagiotis.jpg" alt="">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · <a href="#" id="privLink">🔒 Απόρρητο</a></footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -680,7 +707,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 function showTab(id) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = (id === 'bio' || id === 'help' || id === 'plan') ? 'none' : '';
+  $('settings').style.display = ['bio', 'help', 'plan', 'privacy'].includes(id) ? 'none' : '';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -753,7 +780,7 @@ const DIGPPT = { vd: ['FFE7A8', '8A4B00', 'E0A100'], au: ['C8F0D8', '1E5E3A', '3
 async function digPpt(cfg) {
   const rows = digRows(cfg);
   if (!rows.length) { alert(cfg.noneAlert); return; }
-  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ελέγξτε τη σύνδεση στο διαδίκτυο και ανανεώστε τη σελίδα.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'); return; }
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE';
   const W = 13.33, H = 7.5, M = 0.4;
@@ -939,6 +966,14 @@ $('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDon
 renderPlan();
 document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan);
 
+// Απόρρητο
+$('privLink').onclick = e => { e.preventDefault(); showTab('privacy'); window.scrollTo(0, 0); };
+$('wipeBtn').onclick = () => {
+  Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => localStorage.removeItem(k));
+  $('wipeMsg').textContent = '✓ Όλα τα δεδομένα διαγράφηκαν. Η σελίδα θα ξαναφορτωθεί…';
+  setTimeout(() => location.reload(), 1500);
+};
+
 // Κουμπί Βοήθεια: ανοίγει τις οδηγίες της τρέχουσας σελίδας
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
@@ -967,7 +1002,7 @@ updateHideBtn();
 $('pptBtn').onclick = async () => {
   const words = getWords();
   if (!words.length) { alert('Γράψτε πρώτα κάποιο κείμενο.'); return; }
-  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ελέγξτε τη σύνδεση στο διαδίκτυο και ανανεώστε τη σελίδα.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'); return; }
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
   const W = 13.33, H = 7.5, M = 0.4;
