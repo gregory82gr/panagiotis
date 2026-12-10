@@ -259,6 +259,7 @@
         <option value="v">τα φωνήεντα</option>
         <option value="c">τα σύμφωνα</option>
         <option value="r">τυχαία γράμματα</option>
+        <option value="all">όλα τα γράμματα</option>
       </select></label>
       <button class="btn" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
       <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
@@ -369,7 +370,7 @@
 
       <h3 id="h-t5">5. Συμπλήρωσε τα γράμματα</h3>
       <ul>
-        <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα ή τυχαία γράμματα.</li>
+        <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα, τυχαία γράμματα ή όλα τα γράμματα. Με το «όλα», το παιδί γράφει ολόκληρη τη λέξη, π.χ. μετά από υπαγόρευση.</li>
         <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
         <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
       </ul>
@@ -689,7 +690,9 @@ function renderFill() {
   words.forEach((w, n) => {
     const L = letters(w);
     let mask;
-    if (mode === 'r') {
+    if (mode === 'all') {
+      mask = L.map(() => true);
+    } else if (mode === 'r') {
       const k = Math.max(1, Math.round(L.length / 3));
       const idx = shuffle(L.map((_, i) => i)).slice(0, k);
       mask = L.map((_, i) => idx.includes(i));
