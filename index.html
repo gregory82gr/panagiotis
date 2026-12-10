@@ -109,6 +109,8 @@
     display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
   .lessonBanner button { border: 1px solid #c9a227; background: #fff; border-radius: 14px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
   .box.blank { background: #fff !important; }
+  .box.blank.hv { background: #ffd3d3 !important; }
+  .box.blank.hc { background: #cfe3ff !important; }
   .box input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center;
     font: inherit; color: #333; padding: 0; outline: none; }
   .box input:focus { background: #fff8d6; }
@@ -261,6 +263,7 @@
         <option value="r">τυχαία γράμματα</option>
         <option value="all">όλα τα γράμματα</option>
       </select></label>
+      <label id="hintWrap" style="display:none"><input type="checkbox" id="hintColors"> Χρώμα στα άδεια κουτάκια (ροζ = φωνήεν, γαλάζιο = σύμφωνο)</label>
       <button class="btn" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
       <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
       <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
@@ -371,6 +374,7 @@
       <h3 id="h-t5">5. Συμπλήρωσε τα γράμματα</h3>
       <ul>
         <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα, τυχαία γράμματα ή όλα τα γράμματα. Με το «όλα», το παιδί γράφει ολόκληρη τη λέξη, π.χ. μετά από υπαγόρευση.</li>
+        <li>Στα «όλα» και «τυχαία» μπορείτε να τσεκάρετε <b>«Χρώμα στα άδεια κουτάκια»</b>. Έτσι κάθε άδειο κουτάκι δείχνει τι γράμμα περιμένουμε: ροζ για φωνήεν, γαλάζιο για σύμφωνο. Τα χρώματα βγαίνουν και στην εκτύπωση.</li>
         <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
         <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
       </ul>
@@ -700,7 +704,13 @@ function renderFill() {
       mask = L.map(ch => kind(ch) === mode);
       if (mask.every(Boolean)) mask[0] = false;   // να μένει τουλάχιστον ένα γράμμα
     }
-    box.appendChild(makeTask(n + 1, [makeRow(L, mask)]));
+    const row = makeRow(L, mask);
+    if ($('hintColors').checked && (mode === 'all' || mode === 'r'))
+      row.querySelectorAll('.box.blank').forEach(b => {
+        const k = kind(b.querySelector('input').dataset.answer);
+        if (k) b.classList.add(k === 'v' ? 'hv' : 'hc');
+      });
+    box.appendChild(makeTask(n + 1, [row]));
   });
 }
 
@@ -997,7 +1007,12 @@ $('shuffle4').onclick = renderUnscramble;
 document.querySelectorAll('.clearBtn').forEach(b => b.onclick = () =>
   b.closest('section').querySelectorAll('.box input').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad'); }));
 $('shuffle5').onclick = renderFill;
-function updateHideBtn() { $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none'; }
+function updateHideBtn() {
+  $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none';
+  $('hintWrap').style.display = ['all', 'r'].includes($('hideMode').value) ? '' : 'none';
+}
+$('hintColors').checked = localStorage.getItem('gk_hintColors') === '1';
+$('hintColors').addEventListener('change', () => { localStorage.setItem('gk_hintColors', $('hintColors').checked ? '1' : '0'); renderFill(); });
 $('hideMode').addEventListener('change', () => { updateHideBtn(); renderFill(); });
 updateHideBtn();
 
