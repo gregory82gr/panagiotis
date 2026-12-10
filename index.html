@@ -308,6 +308,14 @@
       <div class="planbar"><span id="planCount"></span><div class="progress"><div id="planBar"></div></div>
         <button class="btn" id="planReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
       <p class="hint">Συμβουλή: σε κάθε μάθημα προχωράμε με τη σειρά των κουμπιών, δηλαδή βλέπουμε τις λέξεις, κόβουμε τα γράμματα, βρίσκουμε τη λέξη και συμπληρώνουμε. Πάμε στο επόμενο μάθημα μόνο όταν το παιδί νιώθει σίγουρο. Δεν βιαζόμαστε.</p>
+      <div class="ex" style="font-size:15px;line-height:1.7;margin-bottom:14px;background:var(--bg);border-radius:8px;padding:8px 12px">
+        <b>Τι σημαίνει κάθε κουμπί:</b><br>
+        👀 <b>Δες</b>: το παιδί βλέπει τις λέξεις με τα γράμματα σε κουτάκια (καρτέλα 2)<br>
+        ✂️ <b>Κόψε</b>: τυπώνουμε τα γράμματα ανακατεμένα, το παιδί τα κόβει με ψαλίδι και φτιάχνει ξανά τις λέξεις (καρτέλα 3)<br>
+        🔤 <b>Βρες</b>: τα γράμματα κάθε λέξης είναι ανακατεμένα και το παιδί γράφει τη σωστή λέξη (καρτέλα 4)<br>
+        ✏️ <b>Συμπλήρωσε</b>: λείπουν γράμματα από τις λέξεις και το παιδί τα συμπληρώνει (καρτέλα 5)<br>
+        🟨 <b>Δίφθογγοι</b>: οι δίφθογγοι φαίνονται χρωματιστοί (καρτέλα 6) · 🟪 <b>Δίψηφα</b>: τα δίψηφα σύμφωνα φαίνονται χρωματιστά (καρτέλα 7)
+      </div>
       <div class="lessons" id="lessons"></div>
     </div>
   </section>
@@ -809,6 +817,9 @@ const LESSONS = [
   { t: 'Δίψηφα: γκ, γγ, τσ, τζ', g: 'Νέα δίψηφα σύμφωνα: «γκ», «γγ», «τσ», «τζ».', x: 'το γκολ το αγγούρι η τσάντα το τζάμι', box: 26, a: ['t7', 't2', 't4', 't5'] },
   { t: 'Φράση με όλα μαζί', g: 'Μια φράση με δίφθογγους και δίψηφα. Τα εντοπίζουμε όλα!', x: 'Ο παππούς μου είναι καλός και παίζει μπάλα μαζί μου.', box: 24, a: ['t6', 't7', 't2', 't4', 't5'] }
 ];
+const ACT_TIP = { t2: 'Δες τις λέξεις σε κουτάκια', t3: 'Τύπωσε τα γράμματα ανακατεμένα για να τα κόψει το παιδί',
+  t4: 'Βρες τη λέξη από τα ανακατεμένα γράμματα', t5: 'Συμπλήρωσε τα γράμματα που λείπουν',
+  t6: 'Δες τους δίφθογγους χρωματιστούς', t7: 'Δες τα δίψηφα σύμφωνα χρωματιστά' };
 const ACT = { t2: '👀 Δες', t3: '✂️ Κόψε', t4: '🔤 Βρες', t5: '✏️ Συμπλήρωσε', t6: '🟨 Δίφθογγοι', t7: '🟪 Δίψηφα' };
 let planDone = JSON.parse(localStorage.getItem('gk_planDone') || '[]');
 
@@ -824,7 +835,7 @@ function renderPlan() {
     c.querySelector('.ex').textContent = L.x;
     L.a.forEach(tab => {
       const b = document.createElement('button');
-      b.textContent = ACT[tab];
+      b.textContent = ACT[tab]; b.title = ACT_TIP[tab];
       b.onclick = () => applyLesson(i, tab);
       c.querySelector('.acts').appendChild(b);
     });
@@ -872,7 +883,7 @@ function showLessonBanner() {
     d.querySelector('span').textContent = L.t;
     L.a.filter(t => t !== id).forEach(t => {
       const b = document.createElement('button');
-      b.textContent = ACT[t];
+      b.textContent = ACT[t]; b.title = ACT_TIP[t];
       b.onclick = () => applyLesson(activeLesson, t);
       d.appendChild(b);
     });
