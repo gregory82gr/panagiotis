@@ -69,6 +69,21 @@
     margin-right: -1.5px; display: flex; align-items: center; justify-content: center;
     font-family: var(--family); font-size: calc(var(--box) * var(--fontk)); line-height: 1; background: #fff; }
   .mixed { display: flex; flex-wrap: wrap; }
+  /* Δίφθογγοι: δύο γράμματα σε ένα παραλληλόγραμμο */
+  .dig { width: calc(var(--box) * 2); height: var(--box); flex: 0 0 calc(var(--box) * 2);
+    border: 3px solid; border-radius: calc(var(--box) * 0.18); margin: 0 1px 0 0; position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: calc(var(--box) * 0.12);
+    font-family: var(--family); font-size: calc(var(--box) * var(--fontk)); line-height: 1; font-weight: bold;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dig.vd { background: #ffe7a8; color: #8a4b00; border-color: #e0a100; }
+  .dig.au { background: #c8f0d8; color: #1e5e3a; border-color: #3e9b6a; }
+  .dig.cd { background: #e4d5f7; color: #4b2c83; border-color: #8a6cc4; }
+  .diglegend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .diglegend label { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 2px solid; font-size: 15px; }
+  .diglegend .vd { background: #ffe7a8; border-color: #e0a100; color: #8a4b00; }
+  .diglegend .au { background: #c8f0d8; border-color: #3e9b6a; color: #1e5e3a; }
+  .diglegend .cd { background: #e4d5f7; border-color: #8a6cc4; color: #4b2c83; }
+  #digStats { margin: 0 0 6mm; font-size: 15px; color: #444; }
   .box.blank { background: #fff !important; }
   .box input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center;
     font: inherit; color: #333; padding: 0; outline: none; }
@@ -144,6 +159,7 @@
   <button data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
   <button data-tab="t4">4. Βρες τη λέξη</button>
   <button data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
+  <button data-tab="t6">6. Δίφθογγοι</button>
   <button data-tab="help">❓ Βοήθεια</button>
   <button data-tab="bio">👤 Βιογραφικό</button>
 </nav>
@@ -226,6 +242,22 @@
     <div class="sheet"><h2 class="title">Συμπλήρωσε τα γράμματα που λείπουν</h2><div id="fill"></div></div>
   </section>
 
+  <section id="t6">
+    <div class="noprint diglegend" style="margin-bottom:10px">
+      <b>Δείξε:</b>
+      <label class="vd"><input type="checkbox" id="dgVd" checked> αι, ει, οι, υι, ου</label>
+      <label class="au"><input type="checkbox" id="dgAu" checked> αυ, ευ, ηυ</label>
+      <label class="cd"><input type="checkbox" id="dgCd"> μπ, ντ, γκ, γγ, τσ, τζ</label>
+      <label style="border-color:transparent"><input type="checkbox" id="dgOnly" checked> Μόνο λέξεις με δίφθογγο</label>
+    </div>
+    <p class="noprint">
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green" id="pptDig">📊 Αποθήκευση σε PowerPoint</button>
+      <span class="hint">Οι δίφθογγοι εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο.</span>
+    </p>
+    <div class="sheet"><p id="digStats"></p><div id="digWords"></div></div>
+  </section>
+
   <section id="help">
     <div class="sheet biotext help">
       <h2>❓ Οδηγίες χρήσης</h2>
@@ -277,6 +309,18 @@
         <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα ή τυχαία γράμματα.</li>
         <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
         <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
+      </ul>
+
+      <h3 id="h-t6">6. Δίφθογγοι</h3>
+      <ul>
+        <li>Για την εκμάθηση των διφθόγγων: κάθε λέξη σε δική της γραμμή, όπως στην καρτέλα 2, αλλά οι δίφθογγοι μπαίνουν <b>μαζί σε ένα χρωματιστό παραλληλόγραμμο</b>, ενώ τα υπόλοιπα γράμματα μένουν σε απλά κουτάκια.</li>
+        <li>Τρεις ομάδες με δικό τους χρώμα, που ενεργοποιείτε ή απενεργοποιείτε:
+          <span style="background:#ffe7a8;padding:0 6px;border-radius:4px">αι, ει, οι, υι, ου</span>,
+          <span style="background:#c8f0d8;padding:0 6px;border-radius:4px">αυ, ευ, ηυ</span> και
+          <span style="background:#e4d5f7;padding:0 6px;border-radius:4px">μπ, ντ, γκ, γγ, τσ, τζ</span>.</li>
+        <li>Αναγνωρίζονται και με τόνο (ού, αί, εύ…). Όταν υπάρχουν διαλυτικά (π.χ. «χαϊδεύω») ή τόνος στο πρώτο γράμμα (π.χ. «τσάι»), τα γράμματα προφέρονται χωριστά και δεν ενώνονται.</li>
+        <li><b>Μόνο λέξεις με δίφθογγο</b>: κρύβει τις λέξεις που δεν έχουν κανέναν. Πάνω από τις λέξεις φαίνεται πόσοι δίφθογγοι βρέθηκαν.</li>
+        <li>Τα μεγέθη, η γραμματοσειρά και τα κεφαλαία/πεζά ακολουθούν τις ρυθμίσεις. Εκτύπωση και PowerPoint όπως στην καρτέλα 2.</li>
       </ul>
 
       <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
@@ -561,6 +605,112 @@ function showTab(id) {
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+// ===== Δίφθογγοι =====
+const DIG = {
+  vd: ['αι', 'ει', 'οι', 'υι', 'ου'],
+  au: ['αυ', 'ευ', 'ηυ'],
+  cd: ['μπ', 'ντ', 'γκ', 'γγ', 'τσ', 'τζ']
+};
+const plainLow = g => g.normalize('NFC').toLocaleLowerCase('el');
+const baseOf = g => g.normalize('NFD').charAt(0).toLocaleLowerCase('el');
+const hasMarks = g => g.normalize('NFD').length > 1;
+// Χωρίζει μια λέξη σε κομμάτια: {t: κείμενο, g: ομάδα ή null}
+function digSegments(word) {
+  const L = letters(word), out = [];
+  const on = { vd: $('dgVd').checked, au: $('dgAu').checked, cd: $('dgCd').checked };
+  for (let i = 0; i < L.length; i++) {
+    let found = null;
+    if (i + 1 < L.length && !hasMarks(L[i])) {
+      const a = plainLow(L[i]), b2 = L[i + 1];
+      const noDialytika = !/\u0308/.test(b2.normalize('NFD'));
+      for (const g of ['vd', 'au', 'cd']) {
+        if (!on[g]) continue;
+        if (g === 'cd' && hasMarks(b2)) continue;
+        if (noDialytika && DIG[g].includes(a + baseOf(b2))) { found = g; break; }
+      }
+    }
+    if (found) { out.push({ t: L[i] + L[i + 1], g: found, parts: [L[i], L[i + 1]] }); i++; }
+    else out.push({ t: L[i], g: null });
+  }
+  return out;
+}
+function digRows() {
+  let rows = getWords().map(digSegments);
+  if ($('dgOnly').checked) rows = rows.filter(r => r.some(x => x.g));
+  return rows;
+}
+function renderDig() {
+  const box = $('digWords'); box.innerHTML = '';
+  const words = getWords();
+  if (!words.length) { $('digStats').textContent = ''; box.innerHTML = EMPTY; return; }
+  const rows = digRows();
+  const count = {};
+  rows.forEach(r => r.forEach(x => { if (x.g) { const k = plainLow(x.parts[0]) + baseOf(x.parts[1]); count[k] = (count[k] || 0) + 1; } }));
+  const keys = Object.keys(count);
+  $('digStats').textContent = keys.length
+    ? 'Βρέθηκαν: ' + keys.map(k => k + ' × ' + count[k]).join(', ')
+    : 'Δεν βρέθηκαν δίφθογγοι στο κείμενο.';
+  rows.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'word';
+    r.forEach(x => {
+      if (!x.g) { row.appendChild(makeBox(x.t)); return; }
+      const d = document.createElement('div');
+      d.className = 'dig ' + x.g;
+      x.parts.forEach(p => { const sp = document.createElement('span'); sp.textContent = p; d.appendChild(sp); });
+      row.appendChild(d);
+    });
+    box.appendChild(row);
+  });
+}
+['dgVd', 'dgAu', 'dgCd', 'dgOnly'].forEach(id => {
+  const v = localStorage.getItem('gk_' + id);
+  if (v !== null) $(id).checked = v === '1';
+  $(id).addEventListener('change', () => { localStorage.setItem('gk_' + id, $(id).checked ? '1' : '0'); renderDig(); });
+});
+$('text').addEventListener('input', renderDig);
+['caseMode','family','keepPunct','colorMode'].forEach(id => $(id).addEventListener('change', renderDig));
+
+const DIGPPT = { vd: ['FFE7A8', '8A4B00', 'E0A100'], au: ['C8F0D8', '1E5E3A', '3E9B6A'], cd: ['E4D5F7', '4B2C83', '8A6CC4'] };
+$('pptDig').onclick = async () => {
+  const rows = digRows();
+  if (!rows.length) { alert('Δεν υπάρχουν λέξεις με δίφθογγο.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ελέγξτε τη σύνδεση στο διαδίκτυο και ανανεώστε τη σελίδα.'); return; }
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_WIDE';
+  const W = 13.33, H = 7.5, M = 0.4;
+  const units = r => r.reduce((n, x) => n + (x.g ? 2 : 1), 0);
+  const maxLen = Math.max(...rows.map(units));
+  let b = Math.min($('boxSize').value / 25.4, (W - 2 * M) / maxLen, H - 2 * M);
+  const gap = b * 0.35;
+  const perSlide = Math.max(1, Math.floor((H - 2 * M + gap) / (b + gap)));
+  const fontPt = b * 72 * ($('fontSize').value / 100);
+  const face = $('family').value.split(',')[0].replace(/'/g, '').trim();
+  for (let i = 0; i < rows.length; i += perSlide) {
+    const slide = pptx.addSlide();
+    rows.slice(i, i + perSlide).forEach((r, k) => {
+      const y = M + k * (b + gap);
+      let x = M;
+      r.forEach(seg => {
+        if (seg.g) {
+          const [fill, color, line] = DIGPPT[seg.g];
+          slide.addText(seg.parts.join(' '), { shape: pptx.ShapeType.roundRect, rectRadius: 0.12,
+            x, y, w: 2 * b, h: b, align: 'center', valign: 'middle', margin: 0, bold: true,
+            fontFace: face, fontSize: fontPt, color, fill: { color: fill }, line: { color: line, width: 3 } });
+          x += 2 * b;
+        } else {
+          const c = colorsFor(seg.t);
+          slide.addText(seg.t, { x, y, w: b, h: b, align: 'center', valign: 'middle', margin: 0,
+            fontFace: face, fontSize: fontPt, color: c.color, fill: { color: c.fill }, line: { color: '000000', width: 1.5 } });
+          x += b;
+        }
+      });
+    });
+  }
+  await pptx.writeFile({ fileName: 'δίφθογγοι.pptx' });
+};
+renderDig();
+
 // Κουμπί Βοήθεια: ανοίγει τις οδηγίες της τρέχουσας σελίδας
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
