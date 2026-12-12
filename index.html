@@ -210,6 +210,73 @@
   .qcap { font-size: 14px; color: #556; }
   .tfs { display: flex; flex-direction: column; align-items: center; }
 
+  /* Αρχική */
+  #home { padding-top: 6px; }
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #fff 0%, var(--tab) 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 34px 36px; box-shadow: 0 6px 24px rgba(40,70,120,.08); }
+  .kicker { margin: 0 0 10px; color: var(--pd); font-weight: bold; font-size: 14px; letter-spacing: .3px; }
+  .hero h2 { margin: 0 0 14px; font-size: 38px; line-height: 1.15; color: var(--headtext); }
+  .lead { font-size: 18px; line-height: 1.55; color: #3d4a5c; margin: 0 0 22px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta { border: 0; border-radius: 30px; padding: 14px 24px; font-size: 18px; font-weight: bold; cursor: pointer; background: var(--p); color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12); transition: transform .15s, box-shadow .15s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.16); }
+  .cta.alt { background: #fff; color: var(--pd); border: 2px solid var(--p); }
+  .hero-demo { background: #fff; border-radius: 20px; min-height: 300px; border: 2px dashed var(--line); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; padding: 18px; position: relative; overflow: hidden; }
+  .hd-pic { font-size: 64px; line-height: 1; letter-spacing: 6px; }
+  .hd-row { display: flex; gap: 0; }
+  .hd-row .hb { width: 58px; height: 58px; border: 2px solid #333; margin-left: -2px; display: flex; align-items: center; justify-content: center;
+    font: bold 36px Arial, sans-serif; }
+  .hd-row .hb.v { background: #ffd6e0; color: #b3124a; } .hd-row .hb.c { background: #d6ebff; color: #1e4fa8; }
+  .hd-row .hb.g { width: 112px; background: #ffe7a8; color: #8a5a00; }
+  .hd-num { font: bold 84px Arial, sans-serif; color: #1e4fa8; line-height: 1; }
+  .hd-cap { font-size: 15px; color: #667; }
+  .hd-pop { opacity: 0; transform: scale(.6); animation: hdpop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes hdpop { to { opacity: 1; transform: none; } }
+  .hd-arrow { font-size: 26px; color: var(--p); }
+  .hd-dots { display: flex; gap: 4px; margin-top: 4px; }
+  .hd-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .hd-dots i.on { background: var(--p); }
+  @media (prefers-reduced-motion: reduce) { .hd-pop { animation: none; opacity: 1; transform: none; } }
+
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0 8px; }
+  .path { text-align: left; border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: #fff; cursor: pointer; display: flex;
+    flex-direction: column; gap: 8px; font: inherit; color: #3d4a5c; transition: transform .15s, box-shadow .15s; border-top: 6px solid var(--p); }
+  .path:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(40,70,120,.12); }
+  .path.p2 { border-top-color: #e8590c; } .path.p3 { border-top-color: #2e8b57; }
+  .path .pi { font-size: 40px; } .path b { font-size: 21px; color: var(--headtext); } .path span:not(.pi) { font-size: 15px; line-height: 1.5; }
+  .path i { font-style: normal; font-weight: bold; color: var(--pd); margin-top: auto; }
+  .home-h { margin: 28px 0 12px; color: var(--headtext); font-size: 22px; }
+  .gains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gains div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.5; color: #3d4a5c; }
+  .gains span { display: block; font-size: 30px; margin-bottom: 6px; }
+  .steps3 { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps3 li { counter-increment: s; background: var(--tab); border-radius: 16px; padding: 16px 16px 16px 62px; position: relative; font-size: 16px; line-height: 1.45; }
+  .steps3 li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--p);
+    color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .more button { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; cursor: pointer; font: inherit; color: #3d4a5c; }
+  .more button:hover { background: var(--tab); }
+  .more span, .more img { grid-row: 1 / 3; font-size: 36px; text-align: center; }
+  .more img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .more b { color: var(--headtext); } .more small { font-size: 13px; color: #667; }
+  .trust { text-align: center; color: #557; font-size: 14px; margin: 26px 0 4px; }
+  .groups button[data-group="home"] { font-weight: bold; }
+  header h1 { cursor: pointer; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 24px 20px; }
+    .hero h2 { font-size: 30px; }
+    .paths, .more, .steps3 { grid-template-columns: 1fr; }
+    .gains { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .hero h2 { font-size: 25px; } .lead { font-size: 16px; }
+    .cta { width: 100%; }
+    .hd-row .hb { width: 44px; height: 44px; font-size: 28px; } .hd-row .hb.g { width: 86px; }
+    .hero-demo { min-height: 250px; }
+  }
+
   /* Άρθρο «Γιατί κουτάκια;» */
   .why { max-width: 900px; --box: 15mm; --fontk: .7; }
   .why figure { margin: 18px 0 24px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
@@ -317,6 +384,7 @@
     <button data-theme="peach" title="Ροδακινί" style="background:#fde0cf"></button>
   </div></header>
 <div class="groups noprint" id="groups">
+  <button data-group="home">🏠 Αρχική</button>
   <button data-group="words">🔤 Λέξεις</button>
   <button data-group="ex">✏️ Ασκήσεις</button>
   <button data-group="dig">🟨 Δίφθογγοι &amp; δίψηφα</button>
@@ -381,7 +449,63 @@
     <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
   </div>
 
-  <section id="t1" class="active">
+  <!-- ===== Αρχική ===== -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="kicker">Δωρεάν · χωρίς εγγραφή · για την τάξη και το σπίτι</p>
+        <h2>Κάθε γράμμα στο κουτάκι του.<br>Κάθε αριθμός με νόημα.</h2>
+        <p class="lead">Ένα εργαλείο για δασκάλους, θεραπευτές και γονείς. Κάνει τα πρώτα βήματα στην ανάγνωση, τη γραφή και τους αριθμούς <b>ορατά, χειροπιαστά και χαρούμενα</b>, με βάση όσα ξέρουμε σήμερα για το πώς μαθαίνει ο εγκέφαλος.</p>
+        <div class="hero-cta">
+          <button class="cta" data-go="t1">🔤 Ξεκινήστε με λέξεις</button>
+          <button class="cta alt" data-go="n1">🔢 Ξεκινήστε με αριθμούς</button>
+        </div>
+      </div>
+      <div class="hero-demo" id="homeDemo" aria-hidden="true"></div>
+    </div>
+
+    <div class="paths">
+      <button class="path p1" data-go="t1">
+        <span class="pi">🔤</span><b>Γράμματα και λέξεις</b>
+        <span>Γράψτε ό,τι θέλετε και δείτε κάθε λέξη σε κουτάκια. Φύλλα εργασίας, γράμματα για κόψιμο, δίφθογγοι, δίψηφα και PowerPoint.</span>
+        <i>Πάμε →</i>
+      </button>
+      <button class="path p2" data-go="n1">
+        <span class="pi">🔢</span><b>Αριθμοί</b>
+        <span>Ποσότητα, ψηφίο και λέξη μαζί. Γρήγορη ματιά, αριθμογραμμή, σύγκριση και κάρτες, από το 1 έως το 100.</span>
+        <i>Πάμε →</i>
+      </button>
+      <button class="path p3" data-go="plan">
+        <span class="pi">🎓</span><b>Έτοιμα μαθήματα</b>
+        <span>28 μαθήματα γραμμάτων και 18 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.</span>
+        <i>Πάμε →</i>
+      </button>
+    </div>
+
+    <h3 class="home-h">Τι κερδίζει το παιδί</h3>
+    <div class="gains">
+      <div><span>👀</span><b>Βλέπει</b> τη δομή της λέξης: κάθε ήχος έχει το δικό του κουτάκι.</div>
+      <div><span>🎨</span><b>Ξεχωρίζει</b> φωνήεντα και σύμφωνα, δίφθογγους και δίψηφα με χρώμα.</div>
+      <div><span>✂️</span><b>Αγγίζει</b>: κόβει, μετακινεί και γράφει με το χέρι του.</div>
+      <div><span>🔊</span><b>Ακούει</b> κάθε λέξη και κάθε αριθμό με ελληνική φωνή.</div>
+    </div>
+
+    <h3 class="home-h">Ξεκινήστε σε 3 βήματα</h3>
+    <ol class="steps3">
+      <li><b>Διαλέξτε</b> ένα έτοιμο μάθημα ή γράψτε τις δικές σας λέξεις.</li>
+      <li><b>Παίξτε</b> στην οθόνη, στον πίνακα ή στο τάμπλετ.</li>
+      <li><b>Τυπώστε</b> φύλλα εργασίας και κάρτες για κόψιμο.</li>
+    </ol>
+
+    <div class="more">
+      <button data-go="brain"><span>🧠</span><b>Ζωντανός εγκέφαλος</b><small>Δείτε σε 3D τι γίνεται όταν βλέπουμε, λέμε και γράφουμε.</small></button>
+      <button data-go="why"><span>💡</span><b>Γιατί κουτάκια;</b><small>Η επιστήμη πίσω από τη μέθοδο, με βιβλιογραφία.</small></button>
+      <button data-go="bio" class="author"><img src="panagiotis.jpg?v=2" alt=""><b>Παναγιώτης Αμανατίδης</b><small>Λίγα λόγια για τον δημιουργό</small></button>
+    </div>
+    <p class="trust">🔒 Δεν χρειάζεται λογαριασμός. Δεν υπάρχουν διαφημίσεις. Τίποτα δεν φεύγει από τη συσκευή σας.</p>
+  </section>
+
+  <section id="t1">
     <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
     <textarea id="text" placeholder="π.χ. Η μαμά αγαπάει το παιδί."></textarea>
     <p class="noprint"><button class="btn" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button></p>
@@ -1369,26 +1493,28 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 const lastInGroup = {};
 function showTab(id) {
   const btn = document.querySelector('nav button[data-tab="' + id + '"]');
-  const g = btn ? btn.dataset.group : null;
+  const g = id === 'home' ? 'home' : btn ? btn.dataset.group : null;
   if (g) lastInGroup[g] = id;
+  document.querySelector('nav').style.display = id === 'home' ? 'none' : '';
   document.querySelectorAll('.groups button').forEach(b => b.classList.toggle('active', b.dataset.group === g));
   document.querySelectorAll('nav button').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === id);
     b.classList.toggle('off', b.dataset.group !== g);
   });
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = ['bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 document.querySelectorAll('.groups button').forEach(b => b.onclick = () => {
   const g = b.dataset.group;
+  if (g === 'home') { showTab('home'); return; }
   const first = document.querySelector('nav button[data-group="' + g + '"]').dataset.tab;
   showTab(lastInGroup[g] || first);
   if (g === 'plan') renderPlan();
 });
-showTab('t1');
+showTab('home');
 // ===== Δίφθογγοι (καρτέλα 6) και δίψηφα σύμφωνα (καρτέλα 7) =====
 const DIG = {
   vd: ['αι', 'ει', 'οι', 'υι', 'ου'],
@@ -2345,6 +2471,38 @@ $('nPlanReset').onclick = () => { nDone = []; localStorage.setItem('gk_nPlanDone
 
 { const r = JSON.parse(localStorage.getItem('gk_nRange') || '[0,10]'); nApply(r[0], r[1]); }
 renderNPlan();
+
+// ===== Αρχική σελίδα: ζωντανό παράδειγμα =====
+(function () {
+  const demo = $('homeDemo');
+  const SC = [
+    { pic: '🐱', boxes: ['γ', 'ά', 'τ', 'α'], cap: 'Βλέπω, λέω, γράφω: γάτα' },
+    { pic: '🐱🐱🐱', num: 3, boxes: ['τ', 'ρ', 'ί', 'α'], cap: 'Ποσότητα, ψηφίο, λέξη: τρία' },
+    { pic: '⚽', boxes: ['μπ', 'ά', 'λ', 'α'], cap: 'Τα δίψηφα μένουν μαζί: μπάλα' },
+    { pic: '🏠', boxes: ['σ', 'π', 'ί', 'τ', 'ι'], cap: 'Κάθε ήχος στο κουτάκι του: σπίτι' }
+  ];
+  let i = 0, timer = null;
+  function scene() {
+    const s = SC[i];
+    let h = `<div class="hd-pic hd-pop">${s.pic}</div><div class="hd-arrow hd-pop" style="animation-delay:.35s">⬇</div>`;
+    if (s.num) h += `<div class="hd-num hd-pop" style="animation-delay:.6s">${s.num}</div>`;
+    h += '<div class="hd-row">' + s.boxes.map((ch, k) =>
+      `<div class="hb ${ch.length > 1 ? 'g' : kind(ch) === 'v' ? 'v' : 'c'} hd-pop" style="animation-delay:${(s.num ? 1.0 : .7) + k * .3}s">${ch}</div>`).join('') + '</div>';
+    h += `<div class="hd-cap hd-pop" style="animation-delay:${(s.num ? 1.2 : .9) + s.boxes.length * .3}s">${s.cap}</div>`;
+    h += '<div class="hd-dots">' + SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') + '</div>';
+    demo.innerHTML = h;
+    i = (i + 1) % SC.length;
+  }
+  function loop() { if ($('home').classList.contains('active') && !document.hidden) scene(); }
+  scene();
+  timer = setInterval(loop, 4800);
+  document.querySelectorAll('#home [data-go]').forEach(b => b.onclick = () => {
+    const id = b.dataset.go;
+    if (id === 'plan' && typeof renderPlan === 'function') renderPlan();
+    showTab(id); window.scrollTo(0, 0);
+  });
+  document.querySelector('header h1').onclick = () => { showTab('home'); window.scrollTo(0, 0); };
+})();
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
