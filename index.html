@@ -108,6 +108,23 @@
   .lessonBanner { background: #fff8d6; border: 1px solid #f0d77a; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
     display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
   .lessonBanner button { border: 1px solid #c9a227; background: #fff; border-radius: 14px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
+  /* Άρθρο «Γιατί κουτάκια;» */
+  .why { max-width: 900px; --box: 15mm; --fontk: .7; }
+  .why figure { margin: 18px 0 24px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .why figure svg { width: 100%; height: auto; display: block; }
+  .why figcaption { font-size: 14px; color: #556; margin-top: 8px; text-align: center; }
+  .why .demo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .why .demo .word { margin: 0; }
+  .why .sounds { display: flex; font-size: 15px; color: #8a4b00; }
+  .why .sounds span { width: var(--box); text-align: center; }
+  .why .sounds span.w2 { width: calc(var(--box) * 2); }
+  .why .compare { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 30px; }
+  .why .crowd { font-size: 44px; letter-spacing: -2px; font-family: Arial, sans-serif; height: 15mm; display: flex; align-items: center; }
+  .why .cap { font-size: 13px; color: #556; text-align: center; margin-top: 4px; }
+  .why .icons { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .why .icons div { display: flex; flex-direction: column; align-items: center; font-size: 15px; background: #fff; border-radius: 10px; padding: 8px 14px; border: 1px solid var(--line); }
+  .why .icons span { font-size: 30px; }
+  .why .refs li { font-size: 14px; margin-bottom: 4px; }
   .box.blank { background: #fff !important; }
   .box.blank.hv { background: #ffd3d3 !important; }
   .box.blank.hc { background: #cfe3ff !important; }
@@ -172,7 +189,8 @@
 </head>
 <body>
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
-  <div class="themes noprint"><button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
+  <div class="themes noprint"><button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
+    <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
     &nbsp;Θέμα:
     <button data-theme="blue" title="Γαλάζιο" style="background:#cfe0f5"></button>
     <button data-theme="mint" title="Μέντα" style="background:#cdeedd"></button>
@@ -414,6 +432,164 @@
         <li>Αν τα κουτάκια δεν χωράνε στη σελίδα, μικρύνετε το μέγεθος κουτακιών.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="why">
+    <article class="sheet biotext why">
+      <h2>💡 Γιατί κουτάκια; Η μέθοδος με βάση τις νευροεπιστήμες</h2>
+      <p class="hint">Ένα σύντομο κείμενο για εκπαιδευτικούς και γονείς: τι γνωρίζουμε σήμερα για το πώς μαθαίνει ο εγκέφαλος να διαβάζει, και γιατί η μέθοδος με τα κουτάκια βοηθά.</p>
+
+      <h3>1. Πώς μαθαίνει ο εγκέφαλος να διαβάζει</h3>
+      <p>Ο ανθρώπινος εγκέφαλος δεν «γεννήθηκε» για να διαβάζει. Η γραφή είναι πολύ νέα εφεύρεση για να έχει προλάβει να τη διαμορφώσει η εξέλιξη. Όταν ένα παιδί μαθαίνει να διαβάζει, μια περιοχή του οπτικού φλοιού που αρχικά αναγνωρίζει σχήματα και αντικείμενα «επαναχρησιμοποιείται» και εξειδικεύεται στην αναγνώριση γραμμάτων. Ονομάζεται <b>περιοχή οπτικής μορφής λέξεων</b> (visual word form area) και σταδιακά συνδέεται με τις περιοχές του λόγου (Dehaene, 2009· Dehaene &amp; Cohen, 2011). Η ανάγνωση είναι λοιπόν μια νέα «γέφυρα» ανάμεσα στο να βλέπουμε και να ακούμε, και η γέφυρα αυτή χτίζεται με εξάσκηση.</p>
+      <figure>
+        <svg viewBox="0 0 720 400" role="img" aria-label="Σχηματική απεικόνιση του αριστερού ημισφαιρίου με τις περιοχές της ανάγνωσης">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+          <!-- εγκέφαλος -->
+          <path d="M120,230 C95,150 150,70 250,55 C330,40 420,45 480,80 C545,115 575,175 560,235 C552,268 525,285 505,288 C500,310 470,322 440,318 C420,345 370,350 345,330 C300,345 255,340 230,318 C190,322 150,300 140,270 C125,262 118,248 120,230 Z" fill="#f7d9d4" stroke="#b8817a" stroke-width="3"/>
+          <!-- παρεγκεφαλίδα και στέλεχος -->
+          <path d="M455,318 C470,345 520,350 540,325 C552,308 540,292 520,290" fill="#efc7c0" stroke="#b8817a" stroke-width="2.5"/>
+          <path d="M415,325 C418,355 425,375 432,392 L458,392 C452,370 448,345 446,322" fill="#efc7c0" stroke="#b8817a" stroke-width="2.5"/>
+          <!-- αύλακες -->
+          <path d="M330,60 C320,110 300,150 310,200" fill="none" stroke="#c99a93" stroke-width="2.5"/>
+          <path d="M180,245 C240,230 320,228 390,250" fill="none" stroke="#c99a93" stroke-width="2.5"/>
+          <path d="M200,120 C230,140 240,170 230,200" fill="none" stroke="#c99a93" stroke-width="2"/>
+          <path d="M400,90 C420,130 410,170 430,210" fill="none" stroke="#c99a93" stroke-width="2"/>
+          <path d="M470,140 C490,170 495,200 485,240" fill="none" stroke="#c99a93" stroke-width="2"/>
+          <path d="M260,280 C300,290 340,292 380,285" fill="none" stroke="#c99a93" stroke-width="2"/>
+          <!-- περιοχές -->
+          <circle cx="455" cy="282" r="26" fill="#ffcc4d" stroke="#c99400" stroke-width="3"/>
+          <circle cx="545" cy="205" r="22" fill="#9fd3ff" stroke="#3a8fb7" stroke-width="3"/>
+          <circle cx="345" cy="232" r="24" fill="#b7e4c7" stroke="#3e9b6a" stroke-width="3"/>
+          <circle cx="205" cy="215" r="24" fill="#d9c8f5" stroke="#8a6cc4" stroke-width="3"/>
+          <!-- βέλη -->
+          <path d="M530,215 C510,240 490,258 478,268" fill="none" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+          <path d="M430,280 C405,268 385,255 368,244" fill="none" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+          <path d="M322,230 C290,225 260,220 232,217" fill="none" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>
+          <!-- ετικέτες -->
+          <g font-family="Arial, sans-serif" font-size="15" fill="#222">
+            <text x="575" y="200">① Οπτικός φλοιός</text><text x="575" y="217" fill="#555" font-size="13">βλέπουμε τα σχήματα</text>
+            <text x="470" y="372">② Περιοχή οπτικής</text><text x="470" y="390">μορφής λέξεων</text>
+            <text x="345" y="200" text-anchor="middle">③ Ήχοι της γλώσσας</text>
+            <text x="205" y="180" text-anchor="middle">④ Ομιλία / νόημα</text>
+          </g>
+          <text x="20" y="30" font-family="Arial, sans-serif" font-size="13" fill="#666">Αριστερό ημισφαίριο (σχηματικά) · μέτωπο αριστερά, ινιακό δεξιά</text>
+        </svg>
+        <figcaption>Σχηματική απεικόνιση. Τα γράμματα περνούν από τον οπτικό φλοιό ① στην περιοχή οπτικής μορφής λέξεων ②, που τα συνδέει με τους ήχους της γλώσσας ③ και τελικά με την ομιλία και το νόημα ④.</figcaption>
+      </figure>
+
+      <h3>2. Νευρώνες και συνάψεις: η εξάσκηση «χτίζει» δρόμους</h3>
+      <p>Ο εγκέφαλος αποτελείται από δισεκατομμύρια <b>νευρώνες</b>, κύτταρα που επικοινωνούν μεταξύ τους στα σημεία επαφής τους, τις <b>συνάψεις</b>. Όταν δύο νευρώνες ενεργοποιούνται ξανά και ξανά μαζί, η σύνδεσή τους δυναμώνει. Είναι η γνωστή αρχή «οι νευρώνες που πυροδοτούνται μαζί, συνδέονται μαζί» (Hebb, 1949). Κάθε φορά που το παιδί βλέπει το γράμμα «μ» και λέει τον ήχο /m/, ενισχύεται ακριβώς αυτή η σύνδεση. Γι’ αυτό η σύντομη αλλά τακτική επανάληψη είναι πιο αποτελεσματική από τη σπάνια και κουραστική.</p>
+      <figure>
+        <svg viewBox="0 0 720 260" role="img" aria-label="Δύο νευρώνες και μια σύναψη">
+          <g stroke="#3a659c" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M70,95 L30,60 M70,95 L25,110 M70,95 L45,150 M82,80 L70,35 M95,85 L120,40"/>
+            <path d="M110,110 C170,110 220,120 290,125"/>
+            <path d="M290,125 L310,105 M290,125 L315,128 M290,125 L308,148"/>
+          </g>
+          <circle cx="85" cy="105" r="28" fill="#cfe0f5" stroke="#3a659c" stroke-width="3"/>
+          <circle cx="85" cy="105" r="9" fill="#3a659c"/>
+          <g fill="#ffe7a8" stroke="#c99400" stroke-width="2"><rect x="140" y="104" width="26" height="14" rx="7"/><rect x="190" y="108" width="26" height="14" rx="7"/><rect x="240" y="113" width="26" height="14" rx="7"/></g>
+          <circle cx="322" cy="105" r="7" fill="#3a659c"/><circle cx="327" cy="128" r="7" fill="#3a659c"/><circle cx="320" cy="150" r="7" fill="#3a659c"/>
+          <g fill="#e07a5f"><circle cx="338" cy="112" r="3"/><circle cx="343" cy="124" r="3"/><circle cx="340" cy="136" r="3"/><circle cx="346" cy="146" r="3"/></g>
+          <g stroke="#3e9b6a" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M355,105 L380,115 M355,128 L380,128 M355,150 L380,140"/>
+            <path d="M470,130 L520,80 M470,130 L540,120 M470,130 L530,190 M480,150 L470,210"/>
+            <path d="M380,128 C410,128 430,130 450,130"/>
+          </g>
+          <circle cx="470" cy="130" r="28" fill="#c8f0d8" stroke="#3e9b6a" stroke-width="3"/>
+          <circle cx="470" cy="130" r="9" fill="#3e9b6a"/>
+          <circle cx="340" cy="128" r="34" fill="none" stroke="#e07a5f" stroke-width="2" stroke-dasharray="5 4"/>
+          <g font-family="Arial, sans-serif" font-size="15" fill="#222">
+            <text x="85" y="180" text-anchor="middle">Νευρώνας 1</text><text x="85" y="198" text-anchor="middle" font-size="13" fill="#555">«βλέπω το μ»</text>
+            <text x="200" y="95" text-anchor="middle" font-size="13" fill="#555">νευράξονας</text>
+            <text x="340" y="190" text-anchor="middle">Σύναψη</text><text x="340" y="208" text-anchor="middle" font-size="13" fill="#555">εδώ περνά το μήνυμα</text>
+            <text x="470" y="235" text-anchor="middle">Νευρώνας 2</text><text x="470" y="253" text-anchor="middle" font-size="13" fill="#555">«λέω /m/»</text>
+          </g>
+          <g font-family="Arial, sans-serif" font-size="14">
+            <text x="560" y="22" fill="#555">Λίγη εξάσκηση:</text><text x="560" y="40" fill="#555">αδύναμη σύνδεση</text><path d="M560,52 L700,52" stroke="#3a659c" stroke-width="1.5"/>
+            <text x="560" y="72" fill="#555">Πολλή εξάσκηση:</text><text x="560" y="90" fill="#555">δυνατή σύνδεση</text><path d="M560,104 L700,104" stroke="#3a659c" stroke-width="6"/>
+          </g>
+        </svg>
+        <figcaption>Σχηματική απεικόνιση. Κάθε φορά που το παιδί συνδέει ένα γράμμα με τον ήχο του, η σύναψη ανάμεσα στους νευρώνες «δυναμώνει» και η σύνδεση γίνεται πιο γρήγορη και αυτόματη.</figcaption>
+      </figure>
+
+      <h3>3. Ένα κουτάκι, ένας ήχος</h3>
+      <p>Το θεμέλιο της ανάγνωσης είναι η αντιστοίχιση κάθε γράμματος (γραφήματος) με έναν ήχο (φώνημα). Η διεθνής έρευνα δείχνει ότι η συστηματική και ρητή διδασκαλία αυτής της αντιστοίχισης βελτιώνει σημαντικά την ανάγνωση, ιδιαίτερα στα παιδιά που δυσκολεύονται (National Reading Panel, 2000· Ehri, 2005). Τα κουτάκια κάνουν την αντιστοίχιση ορατή: κάθε κουτάκι είναι μία μονάδα, και το παιδί «βλέπει» από πόσα κομμάτια αποτελείται μια λέξη. Η ιδέα συγγενεύει με τα <b>κουτάκια Elkonin</b>, μια καθιερωμένη τεχνική για την ανάπτυξη της φωνολογικής ενημερότητας, όπου το παιδί τοποθετεί ένα πιόνι σε ένα κουτάκι για κάθε ήχο που ακούει (Elkonin, 1973).</p>
+      <figure>
+        <div class="demo">
+          <div class="word"><div class="box">μ</div><div class="box">α</div><div class="box">μ</div><div class="box">ά</div></div>
+          <div class="sounds"><span>/m/</span><span>/a/</span><span>/m/</span><span>/á/</span></div>
+        </div>
+        <figcaption>Ένα κουτάκι για κάθε ήχο: το παιδί βλέπει και «ακούει» ότι η λέξη έχει τέσσερα κομμάτια.</figcaption>
+      </figure>
+
+      <h3>4. Λιγότερος οπτικός «συνωστισμός»</h3>
+      <p>Ένα γράμμα αναγνωρίζεται πιο δύσκολα όταν βρίσκεται πολύ κοντά σε άλλα γράμματα. Το φαινόμενο λέγεται <b>οπτικός συνωστισμός</b> (crowding) και είναι εντονότερο στα παιδιά με αναπτυξιακή δυσλεξία (Martelli κ.ά., 2009). Σε έρευνα με παιδιά με δυσλεξία, η αύξηση της απόστασης ανάμεσα στα γράμματα βελτίωσε την ταχύτητα και την ακρίβεια της ανάγνωσης χωρίς καμία επιπλέον εκπαίδευση (Zorzi κ.ά., 2012). Τα κουτάκια δίνουν σε κάθε γράμμα τον δικό του σταθερό χώρο και ένα καθαρό όριο, ώστε το μάτι να το ξεχωρίζει ευκολότερα.</p>
+      <figure>
+        <div class="demo compare">
+          <div><div class="crowd">ευχαριστώ</div><div class="cap">Πυκνά γράμματα</div></div>
+          <div><div class="word"><div class="box">ε</div><div class="box">υ</div><div class="box">χ</div><div class="box">α</div><div class="box">ρ</div><div class="box">ι</div><div class="box">σ</div><div class="box">τ</div><div class="box">ώ</div></div><div class="cap">Κάθε γράμμα στον χώρο του</div></div>
+        </div>
+        <figcaption>Η ίδια λέξη χωρίς και με κουτάκια.</figcaption>
+      </figure>
+
+      <h3>5. Δίφθογγοι και δίψηφα ως ενιαίες μονάδες</h3>
+      <p>Στα ελληνικά, κάποιοι ήχοι γράφονται με δύο γράμματα: ου, αι, ει, οι, αυ, ευ, μπ, ντ, γκ, τσ, τζ. Ο αναγνώστης που διαβάζει με ευχέρεια δεν αποκωδικοποιεί πια γράμμα-γράμμα. Αναγνωρίζει αυτόματα μεγαλύτερες μονάδες και τις «κολλά» στη μνήμη μαζί με την προφορά τους (Ehri, 2005). Όταν οι δίφθογγοι και τα δίψηφα σύμφωνα εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο, το παιδί μαθαίνει από την αρχή να τα βλέπει ως ένα κομμάτι και όχι ως δύο ξεχωριστά γράμματα.</p>
+      <figure>
+        <div class="demo"><div class="word"><div class="box">π</div><div class="box">α</div><div class="box">π</div><div class="box">π</div><div class="dig vd"><span>ο</span><span>ύ</span></div><div class="box">ς</div></div>
+          <div class="sounds wide"><span>/p/</span><span>/a/</span><span>/p/</span><span>/p/</span><span class="w2">/ú/</span><span>/s/</span></div></div>
+        <figcaption>Το «ου» είναι δύο γράμματα αλλά ένας ήχος, γι’ αυτό μπαίνει σε ένα παραλληλόγραμμο.</figcaption>
+      </figure>
+
+      <h3>6. Μάθηση με τα χέρια</h3>
+      <p>Όταν το παιδί γράφει, κόβει και μετακινεί γράμματα, δεν εμπλέκεται μόνο η όραση. Έρευνες έδειξαν ότι η γραφή με το χέρι, σε σύγκριση με την απλή παρατήρηση ή την πληκτρολόγηση, βελτιώνει την αναγνώριση των γραμμάτων στα μικρά παιδιά (Longcamp κ.ά., 2005). Επίσης, ενεργοποιεί στον εγκέφαλο προσχολικών παιδιών το ίδιο δίκτυο που αργότερα χρησιμοποιείται στην ανάγνωση (James &amp; Engelhardt, 2012). Γι’ αυτό η εφαρμογή περιλαμβάνει εκτυπώσεις για κόψιμο και φύλλα εργασίας για γράψιμο.</p>
+      <figure>
+        <div class="demo icons"><div><span>👀</span>Βλέπω</div><div><span>👂</span>Ακούω</div><div><span>✂️</span>Κόβω</div><div><span>✋</span>Μετακινώ</div><div><span>✏️</span>Γράφω</div></div>
+        <figcaption>Όσο περισσότερες αισθήσεις και κινήσεις συμμετέχουν, τόσο πιο σταθερή γίνεται η μάθηση.</figcaption>
+      </figure>
+
+      <h3>7. Μικρά βήματα, λιγότερο φορτίο</h3>
+      <p>Η εργαζόμενη μνήμη των μικρών παιδιών είναι περιορισμένη. Όταν μια δραστηριότητα απαιτεί πολλά νέα στοιχεία ταυτόχρονα, το «γνωστικό φορτίο» ξεπερνά τις δυνατότητές τους και η μάθηση δυσκολεύει (Sweller, 1988). Γι’ αυτό το πλάνο μαθημάτων εισάγει ένα μόνο νέο γράμμα ή μία έννοια κάθε φορά, ξεκινώντας από τη συλλαβή «τα». Χρησιμοποιεί επίσης μόνο γράμματα που το παιδί έχει ήδη διδαχθεί.</p>
+      <figure>
+        <svg viewBox="0 0 640 190" role="img" aria-label="Σκάλα μάθησης">
+          <g font-family="Arial, sans-serif" font-size="15" text-anchor="middle">
+            <rect x="20" y="140" width="110" height="40" fill="#cfe0f5" stroke="#3a659c"/><text x="75" y="166">τα</text>
+            <rect x="140" y="110" width="110" height="70" fill="#d6ecf5" stroke="#3a659c"/><text x="195" y="136">μα, πα</text>
+            <rect x="260" y="80" width="110" height="100" fill="#dff1e6" stroke="#3e9b6a"/><text x="315" y="106">μαμά</text>
+            <rect x="380" y="50" width="110" height="130" fill="#ece3f7" stroke="#8a6cc4"/><text x="435" y="76">η μαμά</text>
+            <rect x="500" y="20" width="120" height="160" fill="#fde0cf" stroke="#c0744a"/><text x="560" y="46">ο παππούς…</text>
+          </g>
+        </svg>
+        <figcaption>Ένα σκαλοπάτι τη φορά: από τη συλλαβή στη λέξη, και από τη λέξη στη φράση.</figcaption>
+      </figure>
+
+      <h3>8. Η ελληνική γλώσσα ως πλεονέκτημα</h3>
+      <p>Η ελληνική ορθογραφία είναι από τις πιο «διαφανείς» στην Ευρώπη, τουλάχιστον στην ανάγνωση: ένα γράμμα ή ένας συνδυασμός γραμμάτων διαβάζεται σχεδόν πάντα με τον ίδιο τρόπο. Σε συγκριτική έρευνα 13 ευρωπαϊκών γλωσσών, τα ελληνόπουλα κατέκτησαν τη βασική αποκωδικοποίηση πολύ γρηγορότερα από τα παιδιά που μαθαίνουν αγγλικά (Seymour κ.ά., 2003). Αυτό σημαίνει ότι η συστηματική διδασκαλία της αντιστοίχισης γράμματος-ήχου αποδίδει στα ελληνικά ιδιαίτερα γρήγορα.</p>
+
+      <h3>Τι πρέπει να έχουμε υπόψη</h3>
+      <ul>
+        <li>Η εφαρμογή είναι <b>εκπαιδευτικό εργαλείο</b> και όχι θεραπεία. Δεν αντικαθιστά την αξιολόγηση και την παρέμβαση από ειδικό, όταν υπάρχουν μαθησιακές δυσκολίες.</li>
+        <li>Ο χρωματισμός φωνηέντων και συμφώνων χρησιμοποιείται ως βοήθημα για την προσοχή. Η έρευνα για την αποτελεσματικότητά του είναι ακόμη περιορισμένη.</li>
+        <li>Κάθε παιδί προχωρά με τον δικό του ρυθμό. Το σημαντικότερο είναι η τακτική, σύντομη και ευχάριστη εξάσκηση.</li>
+      </ul>
+      <p class="hint">Οι εικόνες είναι σχηματικές και απλοποιημένες, για εκπαιδευτικούς σκοπούς.</p>
+
+      <h3>Βιβλιογραφία</h3>
+      <ul class="refs">
+        <li>Dehaene, S. (2009). <i>Reading in the Brain: The New Science of How We Read</i>. New York: Viking.</li>
+        <li>Dehaene, S., &amp; Cohen, L. (2011). The unique role of the visual word form area in reading. <i>Trends in Cognitive Sciences</i>, 15(6), 254–262.</li>
+        <li>Ehri, L. C. (2005). Learning to read words: Theory, findings, and issues. <i>Scientific Studies of Reading</i>, 9(2), 167–188.</li>
+        <li>Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), <i>Comparative Reading</i> (pp. 551–579). New York: Macmillan.</li>
+        <li>Hebb, D. O. (1949). <i>The Organization of Behavior: A Neuropsychological Theory</i>. New York: Wiley.</li>
+        <li>James, K. H., &amp; Engelhardt, L. (2012). The effects of handwriting experience on functional brain development in pre-literate children. <i>Trends in Neuroscience and Education</i>, 1(1), 32–42.</li>
+        <li>Longcamp, M., Zerbato-Poudou, M.-T., &amp; Velay, J.-L. (2005). The influence of writing practice on letter recognition in preschool children: A comparison between handwriting and typing. <i>Acta Psychologica</i>, 119(1), 67–79.</li>
+        <li>Martelli, M., Di Filippo, G., Spinelli, D., &amp; Zoccolotti, P. (2009). Crowding, reading, and developmental dyslexia. <i>Journal of Vision</i>, 9(4):14, 1–18.</li>
+        <li>National Reading Panel (2000). <i>Teaching Children to Read: An Evidence-Based Assessment of the Scientific Research Literature on Reading and Its Implications for Reading Instruction</i>. Washington, DC: NICHD.</li>
+        <li>Seymour, P. H. K., Aro, M., &amp; Erskine, J. M. (2003). Foundation literacy acquisition in European orthographies. <i>British Journal of Psychology</i>, 94(2), 143–174.</li>
+        <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <i>Cognitive Science</i>, 12(2), 257–285.</li>
+        <li>Zorzi, M., Barbiero, C., Facoetti, A., Lonciari, I., Carrozzi, M., Montico, M., Bravar, L., George, F., Pech-Georgel, C., &amp; Ziegler, J. C. (2012). Extra-large letter spacing improves reading in dyslexia. <i>Proceedings of the National Academy of Sciences</i>, 109(28), 11455–11459.</li>
+      </ul>
+    </article>
   </section>
 
   <section id="privacy">
@@ -720,7 +896,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 function showTab(id) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = ['bio', 'help', 'plan', 'privacy'].includes(id) ? 'none' : '';
+  $('settings').style.display = ['bio', 'help', 'plan', 'privacy', 'why'].includes(id) ? 'none' : '';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -978,6 +1154,9 @@ $('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDon
 }
 renderPlan();
 document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan);
+
+// Γιατί κουτάκια;
+$('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
 // Απόρρητο
 $('privLink').onclick = e => { e.preventDefault(); showTab('privacy'); window.scrollTo(0, 0); };
