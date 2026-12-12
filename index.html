@@ -394,10 +394,12 @@
       <ul>
         <li>Στις καρτέλες 2, 4, 5, 6 και 7, κάθε λέξη έχει ένα κουμπί <b>🔊</b>. Το πατάτε και η συσκευή εκφωνεί τη λέξη. Στο «Συμπλήρωσε → όλα τα γράμματα» λειτουργεί σαν υπαγόρευση.</li>
         <li>Με το <b>🐢 Αργή εκφώνηση</b> στις ρυθμίσεις, η λέξη ακούγεται πιο αργά.</li>
-        <li>Χρησιμοποιείται η ελληνική φωνή της συσκευής, χωρίς internet και χωρίς να στέλνεται τίποτα πουθενά. Αν δεν ακούγεται τίποτα ή ακούγεται με ξένη προφορά, προσθέστε ελληνική φωνή:
-          <b>Windows</b>: Ρυθμίσεις → Ώρα και γλώσσα → Ομιλία → Προσθήκη φωνών → Ελληνικά ·
+        <li>Χρησιμοποιείται <b>μόνο ελληνική φωνή</b> της συσκευής ή του browser. Αν η συσκευή δεν έχει, η εφαρμογή δεν μιλάει με ξένη προφορά, αλλά εμφανίζει μήνυμα. Για να προσθέσετε ελληνική φωνή:
+          <b>Πιο εύκολο σε υπολογιστή</b>: ανοίξτε την εφαρμογή στον <b>Microsoft Edge</b>, που έχει ήδη ελληνικές φωνές (Αθηνά, Νέστορας) · 
+          <b>Windows</b>: Ρυθμίσεις → Ώρα και γλώσσα → Ομιλία → Προσθήκη φωνών → Ελληνικά, και μετά επανεκκίνηση του browser ·
           <b>Android</b>: Ρυθμίσεις → Προσβασιμότητα → Μετατροπή κειμένου σε ομιλία → Ελληνικά ·
           <b>iPhone/iPad</b>: Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά.</li>
+        <li><b>Mac</b>: Ρυθμίσεις συστήματος → Προσβασιμότητα → Εκφωνημένο περιεχόμενο → Φωνή συστήματος → Διαχείριση φωνών → Ελληνικά (Melina).</li>
         <li>Οι μηχανικές φωνές διαβάζουν καλά ολόκληρες λέξεις. Μεμονωμένες συλλαβές μπορεί να ακουστούν λίγο «ρομποτικά», οπότε η φωνή του εκπαιδευτικού μένει πάντα η καλύτερη.</li>
       </ul>
 
@@ -770,25 +772,40 @@ function makeBox(ch) {
 }
 
 // ===== Ήχος (ελληνική φωνή του browser) =====
+// Μιλάμε ΜΟΝΟ με ελληνική φωνή. Αν η συσκευή δεν έχει, δεν μιλάμε με ξένη προφορά, εξηγούμε τι να κάνει ο χρήστης.
 let greekVoice = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
-  const vs = speechSynthesis.getVoices();
-  greekVoice = vs.find(v => /^el/i.test(v.lang)) || null;
+  const vs = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang));
+  // προτιμάμε «φυσικές» φωνές (π.χ. Microsoft Athina/Nestoras Online, Google)
+  greekVoice = vs.find(v => /natural|online|google/i.test(v.name)) || vs[0] || null;
+}
+function voicesReady() {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    if (speechSynthesis.getVoices().length) return res();
+    const t = setTimeout(res, 1500);
+    speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); res(); }, { once: true });
+  });
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function toast(msg) {
+function toast(msg, ms) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms || 4000);
 }
-function speak(text, btn) {
+async function speak(text, btn) {
   if (!('speechSynthesis' in window)) { toast('Ο browser σας δεν υποστηρίζει εκφώνηση.'); return; }
+  await voicesReady();
   pickVoice();
-  if (!greekVoice && speechSynthesis.getVoices().length) toast('Δεν βρέθηκε ελληνική φωνή στη συσκευή. Δείτε τη Βοήθεια για το πώς να την προσθέσετε.');
+  if (!greekVoice) {
+    toast('Η συσκευή σας δεν έχει ελληνική φωνή, γι’ αυτό δεν ακούγεται ήχος. Δείτε «Βοήθεια → Ήχος» για το πώς να την προσθέσετε (ή ανοίξτε την εφαρμογή στον Microsoft Edge).', 8000);
+    return;
+  }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.normalize('NFC').toLocaleLowerCase('el'));
-  u.lang = 'el-GR';
-  if (greekVoice) u.voice = greekVoice;
+  u.lang = greekVoice.lang;
+  u.voice = greekVoice;
   u.rate = $('slowSpeech').checked ? 0.6 : 0.95;
   if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
   speechSynthesis.speak(u);
