@@ -142,6 +142,9 @@
   .task .speak { margin: 0; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #333; color: #fff;
     padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 50; max-width: 90vw; text-align: center; }
+  .printhead { display: flex; flex-wrap: wrap; gap: 6px 40px; font-size: 18px; margin: 0 0 7mm; font-family: Arial, sans-serif; }
+  .printhead span.line { display: inline-block; min-width: 230px; border-bottom: 1.5px solid #000; padding: 0 6px; }
+  .printhead span.line.d { min-width: 130px; }
   .box.blank { background: #fff !important; }
   .box.blank.hv { background: #ffd3d3 !important; }
   .box.blank.hc { background: #cfe3ff !important; }
@@ -266,6 +269,9 @@
         <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
       </select></label>
     <label><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
+    <label title="Εμφανίζεται στην κορυφή κάθε φύλλου">Όνομα μαθητή: <input type="text" id="studentName" placeholder="(κενό = γραμμή για γράψιμο)" style="width:210px;font-size:15px;padding:3px 6px"></label>
+    <label><input type="checkbox" id="headOn" checked> Γραμμή «Όνομα / Ημερομηνία» στα φύλλα</label>
+    <label><input type="checkbox" id="headToday"> Σημερινή ημερομηνία</label>
     <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
     <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
   </div>
@@ -386,6 +392,7 @@
         <li><b>Γραμματοσειρά</b>: Arial, Verdana, Comic Sans ή Times New Roman.</li>
         <li><b>Χρώματα</b>: χωρίς χρώμα, χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε) ή χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια).</li>
         <li><b>Ο έλεγχος μετράει τόνους και διαλυτικά</b>: αν είναι τσεκαρισμένο, στις ασκήσεις το «α» δεν περνάει για «ά».</li>
+        <li><b>Όνομα μαθητή / Γραμμή «Όνομα / Ημερομηνία»</b>: στην κορυφή κάθε φύλλου (καρτέλες 2 έως 7) υπάρχει γραμμή «Όνομα: ____ Ημερομηνία: ____». Αν γράψετε όνομα, τυπώνεται συμπληρωμένο. Αν το αφήσετε κενό, μένει γραμμή για να γράψει το παιδί. Με το «Σημερινή ημερομηνία» μπαίνει αυτόματα η σημερινή ημερομηνία. Για λόγους απορρήτου, το όνομα δεν αποθηκεύεται και χάνεται όταν κλείσει η σελίδα.</li>
         <li><b>Κράτα σημεία στίξης</b>: αν το τσεκάρετε, οι τελείες, τα κόμματα κ.λπ. μπαίνουν κι αυτά σε κουτάκια.</li>
         <li><b>Θέμα</b> (πάνω δεξιά): αλλάζει τα χρώματα της σελίδας. Δεν επηρεάζει τις εκτυπώσεις.</li>
       </ul>
@@ -647,6 +654,7 @@
       <h3>Τι αποθηκεύεται και πού</h3>
       <ul>
         <li>Για να μη χάνετε τη δουλειά σας, η εφαρμογή κρατά <b>μόνο στη δική σας συσκευή</b>, στη μνήμη του browser (localStorage): το κείμενο που γράψατε, τις ρυθμίσεις (μέγεθος, χρώματα, θέμα κ.λπ.) και την πρόοδο στα μαθήματα.</li>
+        <li>Το <b>όνομα μαθητή</b> που γράφετε για τα φύλλα εργασίας <b>δεν αποθηκεύεται</b> πουθενά, ούτε στη συσκευή. Χάνεται μόλις κλείσει ή ανανεωθεί η σελίδα.</li>
         <li>Αυτά δεν φεύγουν ποτέ από τη συσκευή σας και δεν τα βλέπει κανείς άλλος, ούτε ο δημιουργός της εφαρμογής.</li>
         <li>Η αποθήκευση αυτή είναι απολύτως απαραίτητη για τη λειτουργία που ζητάτε εσείς, γι’ αυτό δεν απαιτείται συγκατάθεση (άρθρο 5 παρ. 3 της Οδηγίας 2002/58/ΕΚ, ν. 3471/2006 άρθρο 4 παρ. 5).</li>
         <li>Τα αρχεία που φτιάχνετε (PowerPoint, εκτυπώσεις) δημιουργούνται μέσα στον browser σας και αποθηκεύονται μόνο εκεί που επιλέγετε εσείς.</li>
@@ -707,7 +715,7 @@ function setTheme(t) {
 }
 document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.theme));
 setTheme(localStorage.getItem('gk_theme') || 'blue');
-const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos','slowSpeech'];
+const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos','slowSpeech','headOn','headToday'];
 
 // Load saved settings
 els.forEach(id => {
@@ -771,6 +779,26 @@ function makeBox(ch) {
   return d;
 }
 
+// ===== Όνομα / Ημερομηνία στην κορυφή των φύλλων =====
+function updateHeads() {
+  document.querySelectorAll('.printhead').forEach(h => h.remove());
+  if (!$('headOn').checked) return;
+  const name = $('studentName').value.trim();
+  const today = new Date().toLocaleDateString('el-GR');
+  ['t2', 't3', 't4', 't5', 't6', 't7'].forEach(id => {
+    const sheet = $(id).querySelector('.sheet');
+    if (!sheet) return;
+    const h = document.createElement('div');
+    h.className = 'printhead';
+    h.innerHTML = '<div>Όνομα: <span class="line n"></span></div><div>Ημερομηνία: <span class="line d"></span></div>';
+    h.querySelector('.n').textContent = name;
+    h.querySelector('.d').textContent = $('headToday').checked ? today : '';
+    sheet.insertBefore(h, sheet.firstChild);
+  });
+}
+// το όνομα του μαθητή ΔΕΝ αποθηκεύεται (προστασία προσωπικών δεδομένων σε κοινόχρηστους υπολογιστές)
+['studentName', 'headOn', 'headToday'].forEach(id => $(id).addEventListener(id === 'studentName' ? 'input' : 'change', () => { save(); updateHeads(); }));
+
 // ===== Ήχος (ελληνική φωνή του browser) =====
 // Μιλάμε ΜΟΝΟ με ελληνική φωνή. Αν η συσκευή δεν έχει, δεν μιλάμε με ξένη προφορά, εξηγούμε τι να κάνει ο χρήστης.
 let greekVoice = null;
@@ -794,6 +822,17 @@ function toast(msg, ms) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), ms || 4000);
 }
+// Οι μηχανικές φωνές «μπερδεύονται» με άτονα μονοσύλλαβα (π.χ. «μου» ακούγεται «ου»).
+// Μόνο για την εκφώνηση, βάζουμε τόνο στο τελευταίο φωνήεν της μίας συλλαβής: «μου» → «μού».
+function speechForm(text) {
+  let w = text.normalize('NFC').toLocaleLowerCase('el').replace(/[^\p{L}\p{M}]/gu, '');
+  const d = w.normalize('NFD');
+  if (/[\u0301\u0341]/.test(d)) return w;                    // έχει ήδη τόνο
+  const groups = w.match(/[αεηιουω]+/g) || [];
+  if (groups.length !== 1) return w;                          // όχι μονοσύλλαβο
+  const i = w.search(/[αεηιουω][^αεηιουω]*$/);
+  return i < 0 ? w : (w.slice(0, i + 1) + '\u0301' + w.slice(i + 1)).normalize('NFC');
+}
 async function speak(text, btn) {
   if (!('speechSynthesis' in window)) { toast('Ο browser σας δεν υποστηρίζει εκφώνηση.'); return; }
   await voicesReady();
@@ -803,7 +842,7 @@ async function speak(text, btn) {
     return;
   }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.normalize('NFC').toLocaleLowerCase('el'));
+  const u = new SpeechSynthesisUtterance(speechForm(text));
   u.lang = greekVoice.lang;
   u.voice = greekVoice;
   u.rate = $('slowSpeech').checked ? 0.6 : 0.95;
@@ -985,7 +1024,7 @@ function renderFill() {
   });
 }
 
-function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); }
+function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); updateHeads(); }
 
 // Tabs
 const lastInGroup = {};
@@ -1340,6 +1379,7 @@ $('pptBtn').onclick = async () => {
 };
 
 refresh();
+updateHeads();
 </script>
 </body>
 </html>
