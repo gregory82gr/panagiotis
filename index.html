@@ -67,6 +67,11 @@
   .btn { background: var(--p); color: #fff; border: 0; padding: 10px 16px; font-size: 15px;
     border-radius: 6px; cursor: pointer; }
   .btn:hover { background: var(--pd); }
+  .btn.outline { background: #fff; color: var(--pd); border: 1px solid var(--outline, #79747e); }
+  .btn.outline:hover { background: var(--tab); }
+  .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+  .t1acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .toast button { margin-left: 14px; background: none; border: 0; color: #d0bcff; font: inherit; font-weight: bold; cursor: pointer; padding: 4px 6px; }
   .btn.green { background: #2e8b57; } .btn.green:hover { background: #226b43; }
   .hint { color: #667; font-size: 14px; }
   .sheet { background: #fff; padding: 10mm; border-radius: 8px; border: 1px solid var(--line); overflow-x: auto; }
@@ -574,7 +579,8 @@
   <section id="t1">
     <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
     <textarea id="text" placeholder="π.χ. Η μαμά αγαπάει το παιδί."></textarea>
-    <p class="noprint"><button class="btn" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button></p>
+    <p class="noprint t1acts"><button class="btn" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button>
+      <button class="btn outline" id="clearText" title="Σβήνει όλο το κείμενο. Μπορείτε να το φέρετε πίσω με την «Αναίρεση».">🧹 Καθαρισμός κειμένου</button></p>
   </section>
 
   <section id="t2">
@@ -709,6 +715,7 @@
       <ul>
         <li>Γράψτε ή επικολλήστε το κείμενο στο μεγάλο πλαίσιο.</li>
         <li>Οι λέξεις χωρίζονται με κενά. Όλες οι άλλες καρτέλες ενημερώνονται αμέσως.</li>
+        <li><b>🧹 Καθαρισμός κειμένου</b>: σβήνει όλο το κείμενο για να γράψετε νέο. Αν το πατήσατε κατά λάθος, πατήστε «↩ Αναίρεση» στο μήνυμα που εμφανίζεται κάτω (για 8 δευτερόλεπτα).</li>
       </ul>
 
       <h3 id="h-t2">2. Λέξεις σε κουτάκια</h3>
@@ -2584,6 +2591,21 @@ document.addEventListener('pointerdown', e => {
   s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
   b.appendChild(s); setTimeout(() => s.remove(), 600);
 });
+
+// Καθαρισμός κειμένου (με δυνατότητα αναίρεσης)
+function updClear() { $('clearText').disabled = !$('text').value.trim(); }
+$('text').addEventListener('input', updClear);
+$('clearText').onclick = () => {
+  const old = $('text').value;
+  if (!old) return;
+  $('text').value = ''; $('text').dispatchEvent(new Event('input')); $('text').focus();
+  toast('Το κείμενο σβήστηκε.', 8000);
+  const t = document.querySelector('.toast'), u = document.createElement('button');
+  u.textContent = '↩ Αναίρεση';
+  u.onclick = () => { $('text').value = old; $('text').dispatchEvent(new Event('input')); t.remove(); };
+  t.appendChild(u);
+};
+updClear();
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
