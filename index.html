@@ -360,6 +360,71 @@
     .photo { width: 120px; height: 120px; }
     .themes { width: 100%; justify-content: flex-end; }
   }
+  /* ===== Εμφάνιση σε στυλ Material Design ===== */
+  body { font-family: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d1b20; letter-spacing: .1px; }
+  :root { --e1: 0 1px 2px rgba(0,0,0,.18), 0 1px 3px 1px rgba(0,0,0,.08); --e2: 0 1px 2px rgba(0,0,0,.2), 0 2px 6px 2px rgba(0,0,0,.1); --e3: 0 4px 8px 3px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.2); --outline: #79747e; }
+  /* Γραμμή εφαρμογής */
+  header { padding: 12px 24px; }
+  header h1 { font-size: 22px; font-weight: 500; letter-spacing: 0; }
+  .themes button.helpBtn { height: 36px; padding: 0 16px; border-radius: 18px; font-weight: 500; box-shadow: var(--e1); transition: box-shadow .2s; }
+  .themes button.helpBtn:hover { box-shadow: var(--e2); }
+  /* Ομάδες: chips πλοήγησης */
+  .groups { padding: 6px 24px 10px; gap: 8px; }
+  .groups button { height: 36px; padding: 0 16px; border-radius: 18px; background: transparent; border: 1px solid rgba(0,0,0,.18); font-weight: 500; font-size: 14px; transition: background .2s, box-shadow .2s; }
+  .groups button:hover { background: rgba(255,255,255,.55); }
+  .groups button.active { background: #fff; border-color: transparent; box-shadow: var(--e1); font-weight: 600; }
+  /* Καρτέλες: γραμμή με δείκτη από κάτω */
+  nav { background: #fff; padding: 0 16px; gap: 0; box-shadow: 0 1px 0 var(--line), 0 2px 4px rgba(0,0,0,.06); position: relative; z-index: 2; }
+  nav button { background: transparent; border-radius: 0; padding: 14px 18px 12px; font-size: 15px; font-weight: 500; color: #49454f; border-bottom: 3px solid transparent; transition: background .2s, color .2s; }
+  nav button:hover { background: var(--tab); }
+  nav button.active { background: transparent; color: var(--pd); border-bottom-color: var(--p); font-weight: 600; }
+  main { padding: 24px; }
+  /* Κουμπιά */
+  .btn, .cta { border-radius: 20px; min-height: 40px; padding: 0 22px; font-weight: 500; font-size: 15px; letter-spacing: .1px; box-shadow: none; transition: box-shadow .2s, background .2s, transform .1s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
+  .btn:hover { box-shadow: var(--e1); }
+  .btn:active { transform: scale(.98); }
+  .cta { min-height: 52px; border-radius: 26px; padding: 0 28px; font-size: 17px; box-shadow: var(--e1); }
+  .cta:hover { box-shadow: var(--e3); transform: none; }
+  .btn:focus-visible, .cta:focus-visible, nav button:focus-visible, .groups button:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
+  /* Κάρτες και επιφάνειες */
+  .controls, .numbar { border: 0; border-radius: 16px; box-shadow: var(--e1); padding: 14px 20px; background: #fff; }
+  .sheet { border: 0; border-radius: 16px; box-shadow: var(--e1); }
+  .lesson, .path, .gains div, .more button, .tcard, .hero { border-color: transparent; box-shadow: var(--e1); }
+  .path.p1 { border-top-color: var(--p); }
+  .hero h2 { font-size: 34px; }
+  @media (max-width: 900px) { .hero h2 { font-size: 28px; } }
+  @media (max-width: 520px) { .hero h2 { font-size: 24px; } }
+  .lesson { border-radius: 16px; transition: box-shadow .2s; } .lesson:hover { box-shadow: var(--e2); }
+  .path:hover, .more button:hover { box-shadow: var(--e3); }
+  .tcard { background: #fff; border: 0; }
+  .n4c { border-width: 2px; box-shadow: var(--e1); transition: box-shadow .2s, border-color .2s; } .n4c:hover { box-shadow: var(--e3); }
+  /* Πεδία κειμένου (outlined) */
+  textarea, select, input[type=number], input[type=text], input:not([type]) {
+    border: 1px solid var(--outline); border-radius: 6px; background: #fff; color: #1d1b20; font-family: inherit; transition: border-color .15s, box-shadow .15s; }
+  select, input[type=number], input[type=text], input:not([type]) { min-height: 40px; padding: 6px 12px; font-size: 15px; }
+  select { padding-right: 8px; cursor: pointer; }
+  @media (min-width: 521px) { .controls select { width: auto; max-width: 300px; } }
+  textarea { border-radius: 8px; padding: 16px; }
+  textarea:hover, select:hover, input[type=number]:hover, input[type=text]:hover { border-color: #1d1b20; }
+  textarea:focus, select:focus, input[type=number]:focus, input[type=text]:focus, input:not([type]):focus { outline: none; border-color: var(--p); box-shadow: inset 0 0 0 1px var(--p); }
+  .box input { border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; }
+  input[type=range] { cursor: pointer; }
+  /* Chips (επιλογές εύρους αριθμών) */
+  .nb-presets button { height: 32px; border-radius: 8px; border: 1px solid var(--outline); color: #49454f; font-weight: 500; padding: 0 12px; margin-right: 4px; }
+  .nb-presets button:hover { background: var(--tab); }
+  .n1chips button { border-radius: 8px; border-color: var(--outline); transition: background .15s; }
+  .n1chips button:hover { background: var(--tab); }
+  /* Ειδοποίηση (snackbar) */
+  .toast { background: #322f35; color: #f5eff7; border-radius: 6px; box-shadow: var(--e3); padding: 14px 18px; font-size: 14px; }
+  /* Κυματισμός (ripple) στο πάτημα */
+  .rp { position: relative; overflow: hidden; }
+  .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: currentColor; opacity: .22; pointer-events: none; animation: ripple .55s ease-out forwards; }
+  @keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ripple { display: none; } }
+  @media (max-width: 520px) { nav { padding: 0 6px; } nav button { padding: 12px 12px 10px; } main { padding: 14px; } .groups { padding: 6px 12px 10px; } }
+  @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print {
     :root { --box: var(--boxprint) !important; }
     @page { margin: 10mm; }
@@ -2507,6 +2572,18 @@ renderNPlan();
   });
   document.querySelector('header h1').onclick = () => { showTab('home'); window.scrollTo(0, 0); };
 })();
+
+// ===== Κυματισμός (ripple) σε στυλ Material =====
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn, .cta, nav button, .groups button, .helpBtn, .path, .more button, .nb-presets button, .n1chips button, .lesson .acts button');
+  if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  b.classList.add('rp');
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height);
+  const s = document.createElement('span'); s.className = 'ripple';
+  s.style.width = s.style.height = d + 'px';
+  s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+  b.appendChild(s); setTimeout(() => s.remove(), 600);
+});
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
