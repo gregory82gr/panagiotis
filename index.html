@@ -143,6 +143,73 @@
   .bout .box.new { animation: pop .4s; }
   @keyframes pop { from { transform: scale(.3); opacity: 0; } }
   @media (max-width: 520px) { #bCanvas { height: 380px; } }
+  /* ===== Αριθμοί ===== */
+  .numbar { display: none; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: #fff; padding: 10px 14px; border-radius: 8px;
+    margin-bottom: 14px; border: 1px solid var(--line); font-size: 15px; }
+  .numbar input[type=number] { width: 64px; font-size: 16px; padding: 3px 6px; }
+  .nb-presets button { border: 1px solid var(--p); background: #fff; color: var(--pd); border-radius: 14px; padding: 4px 10px; cursor: pointer; margin-right: 2px; }
+  .nb-presets button:hover { background: var(--tab); }
+  .n1nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .n1chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+  .n1chips button { min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 17px; cursor: pointer; }
+  .n1chips button.sel { background: var(--p); color: #fff; border-color: var(--p); font-weight: bold; }
+  .tri { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; }
+  .tcard { flex: 1 1 230px; max-width: 420px; background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
+  .tcard .tt { font-size: 15px; color: var(--pd); font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .tcard .tt .speak { --box: 12mm; }
+  .tarrow { align-self: center; font-size: 30px; color: var(--p); }
+  @media (max-width: 700px) { .tarrow { flex-basis: 100%; text-align: center; transform: rotate(90deg); line-height: 1; } .tcard { max-width: none; } }
+  .tq, .td, .tw { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; min-height: 150px; }
+  .td { font-size: 120px; font-weight: bold; line-height: 1; font-family: Arial, sans-serif; color: #222; }
+  .td .td { display: block; min-height: 0; white-space: nowrap; }
+  .td .tens { color: #1e4fa8; } .td .ones { color: #c0560b; }
+  .tw { --box: 11mm; --fontk: .7; }
+  .tw .word { margin-bottom: 6px; }
+  .tf { display: inline-grid; grid-template-columns: repeat(5, var(--c, 40px)); grid-auto-rows: var(--c, 40px); border: 3px solid #333; background: #fff; margin: 3px; }
+  .tf > div { border: 1px solid #aab; display: flex; align-items: center; justify-content: center; font-size: calc(var(--c, 40px) * .62); line-height: 1; }
+  .tf .dt { width: 72%; height: 72%; border-radius: 50%; background: #e8590c; }
+  .tf.t2 .dt { background: #1e4fa8; }
+  .b10 { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .rod { display: grid; grid-template-rows: repeat(10, var(--u, 13px)); width: var(--u, 13px); border: 2px solid #1e4fa8; background: #cfe0ff; }
+  .rod > div { border-bottom: 1px solid #7aa0e0; }
+  .cube { width: var(--u, 13px); height: var(--u, 13px); border: 2px solid #c0560b; background: #ffe0c2; }
+  .cubes { display: grid; grid-template-columns: repeat(2, var(--u, 13px)); gap: 2px; }
+  .qcap { font-size: 14px; color: #556; text-align: center; }
+  .n2bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 15px; }
+  .score { font-size: 15px; color: #2e6b47; font-weight: bold; }
+  .n2stage { height: 260px; background: #fff; border: 2px dashed var(--line); border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .n2msg { color: #667; font-size: 17px; text-align: center; padding: 10px; }
+  .n2stage .rdot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #e8590c; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .n2stage .rdot.sym { background: none; }
+  .dice { display: inline-grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 6px; padding: 12px; border: 3px solid #333; border-radius: 16px; margin: 6px; background: #fff; }
+  .dice > div { display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .dice .dt { width: 30px; height: 30px; border-radius: 50%; background: #333; }
+  .answers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+  .answers button { min-width: 58px; height: 58px; font-size: 26px; border-radius: 14px; border: 2px solid var(--p); background: #fff; cursor: pointer; }
+  .answers button:hover { background: var(--tab); }
+  .answers button.ok { background: #c8f0d8; border-color: #2e8b57; }
+  .answers button.bad { background: #ffd3d3; border-color: #c62828; }
+  .fb { text-align: center; font-size: 20px; min-height: 30px; margin-top: 8px; }
+  .n3target { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 26px; margin: 6px 0 4px; flex-wrap: wrap; --box: 11mm; --fontk: .7; }
+  .n3target .big { font-size: 48px; font-weight: bold; }
+  #n3Svg { width: 100%; height: auto; cursor: pointer; display: block; }
+  .n4title { text-align: center; color: var(--pd); }
+  .n4cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .n4c { flex: 0 1 300px; min-height: 220px; border: 3px solid var(--line); background: #fff; border-radius: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .n4c:hover { border-color: var(--p); }
+  .n4c.ok { border-color: #2e8b57; background: #eafaf0; } .n4c.bad { border-color: #c62828; background: #fff0f0; }
+  .n4c .td { font-size: 110px; }
+  .cards { display: flex; flex-wrap: wrap; }
+  .ncard { width: var(--cw, 58mm); height: calc(var(--cw, 58mm) * .72); border: 1.5px dashed #555; margin: 0 -1.5px -1.5px 0; display: flex; align-items: center; justify-content: center;
+    break-inside: avoid; background: #fff; overflow: hidden; }
+  .ncard .td { font-size: calc(var(--cw, 58mm) * .42); min-height: 0; }
+  .ncard .cw { font-size: calc(var(--cw, 58mm) * .15); font-family: Arial, sans-serif; text-align: center; padding: 4px; }
+  @media print { .numbar { display: none !important; } .ncard { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tf, .rod, .cube { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  .qwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .qcap { font-size: 14px; color: #556; }
+  .tfs { display: flex; flex-direction: column; align-items: center; }
+
   /* Άρθρο «Γιατί κουτάκια;» */
   .why { max-width: 900px; --box: 15mm; --fontk: .7; }
   .why figure { margin: 18px 0 24px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
@@ -254,6 +321,7 @@
   <button data-group="ex">✏️ Ασκήσεις</button>
   <button data-group="dig">🟨 Δίφθογγοι &amp; δίψηφα</button>
   <button data-group="plan">🎓 Μαθήματα</button>
+  <button data-group="num">🔢 Αριθμοί</button>
   <button data-group="info">ℹ️ Πληροφορίες</button>
 </div>
 <nav>
@@ -265,6 +333,13 @@
   <button data-group="dig" data-tab="t6">6. Δίφθογγοι</button>
   <button data-group="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
   <button data-group="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
+  <button data-group="num" data-tab="n1">1. Ο αριθμός</button>
+  <button data-group="num" data-tab="n2">2. Γρήγορη ματιά</button>
+  <button data-group="num" data-tab="n3">3. Αριθμογραμμή</button>
+  <button data-group="num" data-tab="n4">4. Ποιο είναι περισσότερο;</button>
+  <button data-group="num" data-tab="n5">5. Κάρτες για κόψιμο</button>
+  <button data-group="num" data-tab="n6">🎓 Μαθήματα αριθμών</button>
+  <button data-group="num" data-tab="n7">💡 Γιατί έτσι;</button>
   <button data-group="info" data-tab="brain">🧠 Ζωντανός εγκέφαλος</button>
   <button data-group="info" data-tab="why">💡 Γιατί κουτάκια;</button>
   <button data-group="info" data-tab="help">❓ Βοήθεια</button>
@@ -511,7 +586,20 @@
         <li><b>▶ Ξεκίνα</b> για όλη τη ροή, <b>⏭ Επόμενο βήμα</b> για να προχωράτε ένα-ένα βήμα με τα παιδιά. Μπορείτε επίσης να πατήσετε ένα βήμα στη λίστα δεξιά. Με το «Παύση σε κάθε βήμα», η ροή σταματά σε κάθε περιοχή.</li>
         <li>Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο, ή διαλέξτε έτοιμη όψη (Πλάγια, Μπροστά, Από πάνω, Πίσω).</li>
         <li>Οι ετικέτες, οι λοβοί, οι νευρώνες και οι διαδρομές ανοιγοκλείνουν. Στο «Επιλογή ετικετών» μπορείτε να κρύψετε όποια ετικέτα θέλετε, π.χ. για να ρωτήσετε τα παιδιά «πώς λέγεται αυτή η περιοχή;».</li>
-        <li>Μπορείτε να αλλάξετε το αντικείμενο (γάτα, σκύλος, μήλο…). Αν η συσκευή έχει ελληνική φωνή, η λέξη ακούγεται στο βήμα «Λέμε».</li>
+        <li>Μπορείτε να αλλάξετε το αντικείμενο (γάτα, σκύλος, μήλο…) ή να διαλέξετε σενάριο αριθμού (π.χ. 3 γάτες → «τρία» → 3). Αν η συσκευή έχει ελληνική φωνή, η λέξη ακούγεται στο βήμα «Λέμε».</li>
+      </ul>
+
+      <h3 id="h-num">🔢 Αριθμοί</h3>
+      <ul>
+        <li>Η ομάδα «Αριθμοί» βοηθά το παιδί να συνδέσει τις <b>τρεις μορφές κάθε αριθμού</b>: την ποσότητα (●●●), το ψηφίο (3) και τη λέξη («τρία»). Η επιστημονική εξήγηση βρίσκεται στην καρτέλα «💡 Γιατί έτσι;».</li>
+        <li><b>Κοινή μπάρα</b> (καρτέλες 1 έως 5): διαλέγετε από ποιον έως ποιον αριθμό δουλεύετε (0–5, 0–10, 0–20, 0–100 ή ό,τι θέλετε), το σύμβολο της ποσότητας (τελείες, ⭐, 🍎, 🐟, 🐱) και αν οι λέξεις γράφονται «επτά, οκτώ, εννέα» ή «εφτά, οχτώ, εννιά».</li>
+        <li><b>1. Ο αριθμός</b>: ο αριθμός με τις τρεις μορφές του δίπλα δίπλα. Ως το 20 η ποσότητα φαίνεται σε <b>πλαίσιο δεκάδας</b> (2 σειρές των 5), ώστε το παιδί να βλέπει το 7 ως «5 και 2». Πάνω από το 20 φαίνονται <b>ράβδοι δεκάδων και κυβάκια μονάδων</b>, και στο ψηφίο οι δεκάδες είναι μπλε και οι μονάδες πορτοκαλί. Το 🔊 λέει τον αριθμό.</li>
+        <li><b>2. Γρήγορη ματιά</b>: πατάτε «👀 Δείξε», η ποσότητα φαίνεται για λίγο (ρυθμίζετε τον χρόνο) και κρύβεται. Το παιδί απαντά «πόσα ήταν;» χωρίς να μετρήσει. Ξεκινήστε με πλαίσιο δεκάδας ή ζάρια και μικρούς αριθμούς (1–5).</li>
+        <li><b>3. Αριθμογραμμή</b>: το παιδί πατάει πάνω στη γραμμή στη θέση του αριθμού. Ως το 20 ζητείται η ακριβής θέση, ενώ σε μεγάλες γραμμές (π.χ. 0–100) αρκεί να πλησιάσει. Ο αριθμός μπορεί να φαίνεται ως ψηφίο, λέξη ή ποσότητα.</li>
+        <li><b>4. Ποιο είναι περισσότερο;</b>: δύο κάρτες, το παιδί πατάει όποια έχει τα περισσότερα (ή τα λιγότερα). Μπορείτε να συγκρίνετε ποσότητες, ψηφία ή ποσότητα με ψηφίο.</li>
+        <li><b>5. Κάρτες για κόψιμο</b>: τυπώνει κάρτες ποσότητας, ψηφίου και λέξης για να τις κόψετε και να τις ταιριάξει το παιδί (π.χ. παιχνίδι μνήμης). Έχει γραμμή «Όνομα / Ημερομηνία».</li>
+        <li><b>🎓 Μαθήματα αριθμών</b>: 18 μαθήματα σε 4 ενότητες: Α. μικρές ποσότητες (1–5 και 0) · Β. ως το 10 · Γ. από το 11 ως το 20 (με προσοχή στα «έντεκα» και «δώδεκα») · Δ. δεκάδες ως το 100. Τα κουμπιά βάζουν μόνα τους το σωστό εύρος και ανοίγουν την καρτέλα. Η πρόοδος αποθηκεύεται σε αυτή τη συσκευή.</li>
+        <li>Στον <b>🧠 Ζωντανό εγκέφαλο</b>, στο «Βλέπουμε», υπάρχουν και σενάρια αριθμών: π.χ. βλέπουμε 3 γάτες → ο βρεγματικός λοβός «νιώθει» την ποσότητα → λέμε «τρία» → γράφουμε «3».</li>
       </ul>
 
       <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
@@ -523,9 +611,169 @@
     </div>
   </section>
 
+  <!-- ===== Αριθμοί ===== -->
+  <div class="numbar noprint" id="numbar">
+    <span class="nb-l">Αριθμοί από</span> <input type="number" id="nFrom" min="0" max="100" value="0">
+    <span class="nb-l">έως</span> <input type="number" id="nTo" min="0" max="100" value="10">
+    <span class="nb-presets"><button data-r="0,5">0–5</button><button data-r="0,10">0–10</button><button data-r="0,20">0–20</button><button data-r="0,100">0–100</button></span>
+    <label>Σύμβολο: <select id="nSym"><option value="dot">● τελείες</option><option value="⭐">⭐</option><option value="🍎">🍎</option><option value="🐟">🐟</option><option value="🐱">🐱</option></select></label>
+    <label title="εφτά, οχτώ, εννιά αντί για επτά, οκτώ, εννέα"><input type="checkbox" id="nFolk"> Γραφή «εφτά, οχτώ, εννιά»</label>
+  </div>
+
+  <section id="n1">
+    <div class="sheet">
+      <div class="n1nav noprint">
+        <button class="btn" id="n1Prev">◀</button>
+        <div class="n1chips" id="n1Chips"></div>
+        <button class="btn" id="n1Next">▶</button>
+        <button class="btn" id="n1Rand">🎲 Τυχαίος</button>
+      </div>
+      <div class="tri">
+        <div class="tcard"><div class="tt">Ποσότητα</div><div id="n1Q" class="tq"></div></div>
+        <div class="tarrow">⇄</div>
+        <div class="tcard"><div class="tt">Ψηφίο</div><div id="n1D" class="td"></div></div>
+        <div class="tarrow">⇄</div>
+        <div class="tcard"><div class="tt">Λέξη <button class="speak noprint" id="n1Say" title="Άκουσε">🔊</button></div><div id="n1W" class="tw"></div></div>
+      </div>
+      <p class="hint" id="n1Hint"></p>
+    </div>
+  </section>
+
+  <section id="n2">
+    <div class="sheet">
+      <div class="n2bar noprint">
+        <label>Διάταξη: <select id="n2Lay"><option value="tf">Πλαίσιο δεκάδας</option><option value="dice">Ζάρι</option><option value="rand">Σκόρπια</option></select></label>
+        <label>Χρόνος: <input type="range" id="n2Time" min="0.5" max="3" step="0.25" value="1.5"> <span id="n2TimeV"></span></label>
+        <button class="btn green" id="n2Go">👀 Δείξε</button>
+        <span class="score" id="n2Score"></span>
+      </div>
+      <div class="n2stage" id="n2Stage"><div class="n2msg">Πατήστε «👀 Δείξε». Οι τελείες θα φανούν για λίγο. Πόσες είναι;</div></div>
+      <div class="answers" id="n2Ans"></div>
+      <div class="fb" id="n2Fb"></div>
+    </div>
+  </section>
+
+  <section id="n3">
+    <div class="sheet">
+      <div class="n2bar noprint">
+        <label>Ο αριθμός φαίνεται ως: <select id="n3Show"><option value="d">ψηφίο</option><option value="w">λέξη</option><option value="q">ποσότητα</option></select></label>
+        <label><input type="checkbox" id="n3Ticks"> Δείξε όλους τους αριθμούς στη γραμμή</label>
+        <button class="btn green" id="n3Next">➡ Επόμενος</button>
+        <span class="score" id="n3Score"></span>
+      </div>
+      <div class="n3target"><span>Πού είναι ο αριθμός</span> <span id="n3T"></span><span>;</span> <button class="speak noprint" id="n3Say">🔊</button></div>
+      <svg id="n3Svg" viewBox="0 0 1000 170"></svg>
+      <div class="fb" id="n3Fb">Πατήστε πάνω στη γραμμή, στη θέση του αριθμού.</div>
+    </div>
+  </section>
+
+  <section id="n4">
+    <div class="sheet">
+      <div class="n2bar noprint">
+        <label>Ερώτηση: <select id="n4Q"><option value="more">Ποιο είναι περισσότερο;</option><option value="less">Ποιο είναι λιγότερο;</option></select></label>
+        <label>Μορφή: <select id="n4F"><option value="q">ποσότητες</option><option value="d">ψηφία</option><option value="m">ποσότητα και ψηφίο</option></select></label>
+        <button class="btn green" id="n4Next">➡ Επόμενο</button>
+        <span class="score" id="n4Score"></span>
+      </div>
+      <h2 class="n4title" id="n4Title">Ποιο είναι περισσότερο;</h2>
+      <div class="n4cards"><button class="n4c" id="n4A"></button><button class="n4c" id="n4B"></button></div>
+      <div class="fb" id="n4Fb"></div>
+    </div>
+  </section>
+
+  <section id="n5">
+    <div class="n2bar noprint">
+      <label><input type="checkbox" id="n5Q" checked> Ποσότητα</label>
+      <label><input type="checkbox" id="n5D" checked> Ψηφίο</label>
+      <label><input type="checkbox" id="n5W" checked> Λέξη</label>
+      <label><input type="checkbox" id="n5Mix" checked> Ανακατεμένες</label>
+      <label>Μέγεθος: <select id="n5Size"><option value="45">μικρές</option><option value="58" selected>μεσαίες</option><option value="75">μεγάλες</option></select></label>
+      <button class="btn" id="n5Shuffle">🔀 Ανακάτεμα</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <span class="hint">Τυπώστε, κόψτε στις διακεκομμένες γραμμές και ταιριάξτε ποσότητα, ψηφίο και λέξη.</span>
+    </div>
+    <div class="sheet"><div class="cards" id="n5Cards"></div></div>
+  </section>
+
+  <section id="n6">
+    <div class="sheet biotext" style="max-width:none">
+      <h2>🎓 Πλάνο μαθημάτων αριθμών</h2>
+      <p>Μαθήματα με αργό ρυθμό για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τις μικρές ποσότητες (1, 2, 3) και φτάνουμε ως το 100, συνδέοντας κάθε φορά <b>ποσότητα, ψηφίο και λέξη</b>.</p>
+      <div class="ex" style="font-size:15px;line-height:1.7;margin-bottom:14px;background:var(--bg);border-radius:8px;padding:8px 12px">
+        <b>Τι σημαίνει κάθε κουμπί:</b><br>
+        🔢 <b>Δες</b>: ο αριθμός με τρεις μορφές · 👀 <b>Ματιά</b>: πόσα είναι, με μια γρήγορη ματιά · 📏 <b>Γραμμή</b>: βρες τη θέση του στην αριθμογραμμή · ⚖️ <b>Σύγκρινε</b>: ποιο είναι περισσότερο; · ✂️ <b>Κάρτες</b>: τύπωσε κάρτες για κόψιμο και αντιστοίχιση
+      </div>
+      <div class="planbar"><span id="nPlanCount"></span><div class="progress"><div id="nPlanBar"></div></div>
+        <button class="btn" id="nPlanReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
+      <div class="lessons" id="nLessons"></div>
+    </div>
+  </section>
+
+  <section id="n7">
+    <article class="sheet biotext why">
+      <h2>💡 Γιατί έτσι; Οι αριθμοί στον εγκέφαλο</h2>
+      <p class="hint">Η επιστημονική βάση των δραστηριοτήτων με αριθμούς, για εκπαιδευτικούς και γονείς.</p>
+
+      <h3>1. Τρεις μορφές για κάθε αριθμό</h3>
+      <p>Σύμφωνα με το <b>μοντέλο του τριπλού κώδικα</b> (Dehaene, 1992· Dehaene κ.ά., 2003), ο εγκέφαλος αναπαριστά κάθε αριθμό με τρεις τρόπους, σε διαφορετικές περιοχές: ως <b>ποσότητα</b> (●●●), κυρίως στην ενδοβρεγματική αύλακα του βρεγματικού λοβού, ως <b>ψηφίο</b> («3»), στον κάτω κροταφικό φλοιό, κοντά στην περιοχή που αναγνωρίζει τα γράμματα (Shum κ.ά., 2013), και ως <b>λέξη</b> («τρία»), στις περιοχές της γλώσσας. Το παιδί κατανοεί πραγματικά έναν αριθμό όταν αυτές οι τρεις μορφές συνδέονται μεταξύ τους. Γι’ αυτό η καρτέλα «Ο αριθμός» τις δείχνει πάντα μαζί.</p>
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Το τρίγωνο του τριπλού κώδικα">
+          <g stroke="#8a6cc4" stroke-width="3" fill="none"><path d="M320,70 L140,240"/><path d="M320,70 L500,240"/><path d="M160,250 L480,250"/></g>
+          <g font-family="Arial, sans-serif" text-anchor="middle">
+            <circle cx="320" cy="62" r="48" fill="#c8f0d8" stroke="#3e9b6a" stroke-width="3"/>
+            <text x="320" y="58" font-size="26" fill="#1e5e3a">●●●</text><text x="320" y="84" font-size="14" fill="#1e5e3a">ποσότητα</text>
+            <circle cx="130" cy="245" r="48" fill="#cfe0f5" stroke="#3a659c" stroke-width="3"/>
+            <text x="130" y="258" font-size="44" font-weight="bold" fill="#1f3a5f">3</text>
+            <circle cx="510" cy="245" r="48" fill="#ffe7a8" stroke="#e0a100" stroke-width="3"/>
+            <text x="510" y="254" font-size="26" fill="#8a4b00">τρία</text>
+            <text x="320" y="135" font-size="14" fill="#555">βρεγματικός λοβός</text>
+            <text x="130" y="185" font-size="14" fill="#555">κάτω κροταφικός</text>
+            <text x="510" y="185" font-size="14" fill="#555">περιοχές γλώσσας</text>
+            <text x="320" y="280" font-size="14" fill="#555">ο εγκέφαλος συνδέει και τα τρία</text>
+          </g>
+        </svg>
+        <figcaption>Το «τρίγωνο» του τριπλού κώδικα: ποσότητα, ψηφίο και λέξη είναι τρεις όψεις του ίδιου αριθμού.</figcaption>
+      </figure>
+
+      <h3>2. Μικρές ποσότητες με μια ματιά</h3>
+      <p>Ποσότητες έως 3–4 αντικείμενα τις αναγνωρίζουμε αμέσως, χωρίς να μετρήσουμε. Το φαινόμενο λέγεται <b>άμεση αναγνώριση</b> (subitizing) (Kaufman κ.ά., 1949). Είναι θεμέλιο για την έννοια του αριθμού και μπορεί να καλλιεργηθεί με παιχνίδια όπου οι τελείες φαίνονται για λίγο (Clements, 1999). Η αίσθηση των ποσοτήτων στην προσχολική ηλικία σχετίζεται με τις μετέπειτα επιδόσεις στα μαθηματικά (Halberda κ.ά., 2008). Αυτό εξασκεί η καρτέλα «Γρήγορη ματιά».</p>
+
+      <h3>3. Το πλαίσιο δεκάδας: «πέντε και κάτι»</h3>
+      <p>Στο πλαίσιο δεκάδας (2 σειρές των 5), το παιδί βλέπει το 7 ως «5 και 2» και το 10 ως ένα γεμάτο πλαίσιο, δηλαδή μία δεκάδα. Έτσι δεν χρειάζεται να μετράει ένα-ένα και προετοιμάζεται για το δεκαδικό σύστημα. Ακολουθούμε τη σειρά <b>χειροπιαστό → εικόνα → σύμβολο</b>, που βοηθά ιδιαίτερα παιδιά με δυσκολίες στα μαθηματικά (Witzel κ.ά., 2003): πρώτα αντικείμενα ή κάρτες για κόψιμο, μετά τελείες και πλαίσια, και τέλος ψηφία.</p>
+
+      <h3>4. Η νοητή αριθμογραμμή</h3>
+      <p>Ο εγκέφαλος «τοποθετεί» τους αριθμούς σε μια νοητή γραμμή, με τους μικρούς αριστερά και τους μεγάλους δεξιά. Στα μικρά παιδιά η γραμμή αυτή είναι αρχικά «στριμωγμένη» στους μεγάλους αριθμούς και γίνεται σταδιακά ισομερής (Siegler &amp; Booth, 2004). Απλά παιχνίδια με αριθμούς σε γραμμή βελτιώνουν σημαντικά την αίσθηση του αριθμού (Siegler &amp; Ramani, 2008). Αυτό εξασκούν οι καρτέλες «Αριθμογραμμή» και «Ποιο είναι περισσότερο;».</p>
+
+      <h3>5. Οι λέξεις των αριθμών στα ελληνικά</h3>
+      <p>Στις γλώσσες όπου οι λέξεις των αριθμών «δείχνουν» το δεκαδικό σύστημα, τα παιδιά μαθαίνουν ευκολότερα να μετρούν πέρα από το 10 (Miller κ.ά., 1995). Στα ελληνικά, οι λέξεις από το 13 ως το 19 είναι διάφανες: «δεκα-τρία» σημαίνει δέκα και τρία. Εξαίρεση είναι το <b>έντεκα</b> και το <b>δώδεκα</b>, γι’ αυτό το πλάνο μαθημάτων τους αφιερώνει ξεχωριστό μάθημα.</p>
+
+      <h3>Τι πρέπει να έχουμε υπόψη</h3>
+      <ul>
+        <li>Η εφαρμογή είναι <b>εκπαιδευτικό εργαλείο</b>. Αν ένα παιδί δυσκολεύεται επίμονα με τους αριθμούς, π.χ. σε πιθανή δυσαριθμησία, χρειάζεται αξιολόγηση από ειδικό.</li>
+        <li>Τα πραγματικά αντικείμενα (κουμπιά, καπάκια, δάχτυλα) παραμένουν πολύτιμα. Η οθόνη και οι κάρτες έρχονται να τα συμπληρώσουν.</li>
+      </ul>
+      <p class="hint">Οι εικόνες είναι σχηματικές και απλοποιημένες, για εκπαιδευτικούς σκοπούς.</p>
+
+      <h3>Βιβλιογραφία</h3>
+      <ul class="refs">
+        <li>Clements, D. H. (1999). Subitizing: What is it? Why teach it? <i>Teaching Children Mathematics</i>, 5(7), 400–405.</li>
+        <li>Dehaene, S. (1992). Varieties of numerical abilities. <i>Cognition</i>, 44(1–2), 1–42.</li>
+        <li>Dehaene, S., Piazza, M., Pinel, P., &amp; Cohen, L. (2003). Three parietal circuits for number processing. <i>Cognitive Neuropsychology</i>, 20(3–6), 487–506.</li>
+        <li>Halberda, J., Mazzocco, M. M. M., &amp; Feigenson, L. (2008). Individual differences in non-verbal number acuity correlate with maths achievement. <i>Nature</i>, 455, 665–668.</li>
+        <li>Kaufman, E. L., Lord, M. W., Reese, T. W., &amp; Volkmann, J. (1949). The discrimination of visual number. <i>The American Journal of Psychology</i>, 62(4), 498–525.</li>
+        <li>Miller, K. F., Smith, C. M., Zhu, J., &amp; Zhang, H. (1995). Preschool origins of cross-national differences in mathematical competence: The role of number-naming systems. <i>Psychological Science</i>, 6(1), 56–60.</li>
+        <li>Shum, J., Hermes, D., Foster, B. L., Dastjerdi, M., Rangarajan, V., Winawer, J., Miller, K. J., &amp; Parvizi, J. (2013). A brain area for visual numerals. <i>Journal of Neuroscience</i>, 33(16), 6709–6715.</li>
+        <li>Siegler, R. S., &amp; Booth, J. L. (2004). Development of numerical estimation in young children. <i>Child Development</i>, 75(2), 428–444.</li>
+        <li>Siegler, R. S., &amp; Ramani, G. B. (2008). Playing linear numerical board games promotes low-income children’s numerical development. <i>Developmental Science</i>, 11(5), 655–661.</li>
+        <li>Witzel, B. S., Mercer, C. D., &amp; Miller, M. D. (2003). Teaching algebra to students with learning difficulties: An investigation of an explicit instruction model. <i>Learning Disabilities Research &amp; Practice</i>, 18(2), 121–131.</li>
+      </ul>
+    </article>
+  </section>
+
+
   <section id="brain">
     <div class="sheet brain3d">
-      <h2>🧠 Ζωντανός εγκέφαλος: από τη γάτα στη λέξη «γάτα»</h2>
+      <h2>🧠 Ζωντανός εγκέφαλος: από τη γάτα στη λέξη «γάτα» (και στον αριθμό «3»)</h2>
       <p class="hint">Τρισδιάστατο, απλοποιημένο μοντέλο. Δείτε πώς ταξιδεύει η πληροφορία στον εγκέφαλο όταν βλέπουμε κάτι, το αναγνωρίζουμε, το λέμε και το γράφουμε. Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο.</p>
       <div class="bctl">
         <label>Βλέπουμε: <select id="bObj">
@@ -535,6 +783,12 @@
           <option value="⚽|μπάλα">⚽ μπάλα</option>
           <option value="🐟|ψάρι">🐟 ψάρι</option>
           <option value="🌞|ήλιος">🌞 ήλιος</option>
+          <optgroup label="🔢 Αριθμοί: πόσα βλέπουμε;">
+            <option value="#|3|🐱">🐱🐱🐱 τρεις γάτες → «τρία» → 3</option>
+            <option value="#|2|🍎">🍎🍎 δύο μήλα → «δύο» → 2</option>
+            <option value="#|4|🐟">🐟🐟🐟🐟 τέσσερα ψάρια → «τέσσερα» → 4</option>
+            <option value="#|5|⚽">⚽×5 πέντε μπάλες → «πέντε» → 5</option>
+          </optgroup>
         </select></label>
         <button class="btn" id="bPlay">▶ Ξεκίνα</button>
         <button class="btn" id="bStep">⏭ Επόμενο βήμα</button>
@@ -870,7 +1124,7 @@ function updateHeads() {
   if (!$('headOn').checked) return;
   const name = $('studentName').value.trim();
   const today = new Date().toLocaleDateString('el-GR');
-  ['t2', 't3', 't4', 't5', 't6', 't7'].forEach(id => {
+  ['t2', 't3', 't4', 't5', 't6', 't7', 'n5'].forEach(id => {
     const sheet = $(id).querySelector('.sheet');
     if (!sheet) return;
     const h = document.createElement('div');
@@ -1123,7 +1377,8 @@ function showTab(id) {
     b.classList.toggle('off', b.dataset.group !== g);
   });
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-  $('settings').style.display = ['bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) ? 'none' : '';
+  $('settings').style.display = ['bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
+  if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -1453,8 +1708,11 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
     vwfa:   { p: [-0.44, -0.42, -0.5], t: 'Περιοχή οπτικής μορφής λέξεων', c: '#b197fc' },
     exner:  { p: [-0.53, 0.5, 0.32],  t: 'Περιοχή Exner (σχεδίαση γραφής)', c: '#9775fa' },
     mhand:  { p: [-0.5, 0.58, 0.02],  t: 'Κινητικός φλοιός: χέρι', c: '#845ef7' },
-    cereb:  { p: [-0.3, -0.56, -0.68], t: 'Παρεγκεφαλίδα (ακρίβεια κινήσεων)', c: '#d0a88a' }
+    cereb:  { p: [-0.3, -0.56, -0.68], t: 'Παρεγκεφαλίδα (ακρίβεια κινήσεων)', c: '#d0a88a' },
+    ips:    { p: [-0.45, 0.45, -0.35], t: 'Ενδοβρεγματική αύλακα (πόσα;)', c: '#63e6be', num: true },
+    ntf:    { p: [-0.6, -0.38, -0.3], t: 'Περιοχή μορφής αριθμών (ψηφία)', c: '#4dabf7', num: true }
   };
+  const WORD_ONLY = { it: 1, vwfa: 1 };
   const LOBES = {
     lf: { p: [-0.62, 0.38, 0.5], t: 'Μετωπιαίος λοβός' },
     lp: { p: [-0.5, 0.55, -0.4], t: 'Βρεγματικός λοβός' },
@@ -1465,7 +1723,7 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
 
   // Βήματα της ροής
   const SPEECH = '#ffa94d', WRITE = '#b197fc', SEE = '#7fd3ff';
-  const STEPS = [
+  const WSTEPS = [
     { to: 'eyes', path: [OUT.obj, R.eyes.p], col: SEE, txt: w => `Τα <b>μάτια</b> βλέπουν: ${w.e}. Ο αμφιβληστροειδής μετατρέπει το φως σε ηλεκτρικά σήματα.` },
     { to: 'thal', path: [R.eyes.p, [-0.08, -0.3, 0.6], [-0.1, -0.2, 0.25], R.thal.p], col: SEE, txt: () => 'Τα σήματα ταξιδεύουν από το <b>οπτικό νεύρο</b> στον <b>θάλαμο</b>, τον «σταθμό διαλογής» του εγκεφάλου.' },
     { to: 'v1', path: [R.thal.p, [-0.3, -0.05, -0.35], [-0.25, 0.0, -0.65], R.v1.p], col: SEE, txt: () => 'Ο <b>οπτικός φλοιός</b>, στο πίσω μέρος του κεφαλιού, αναλύει γραμμές, χρώματα και σχήματα.' },
@@ -1479,8 +1737,23 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
     { to: 'mhand', path: [R.exner.p, R.mhand.p, [-0.4, 0.0, -0.4], R.cereb.p, [-0.45, 0.1, -0.1], R.mhand.p], col: WRITE, tag: 'Γράφουμε', txt: () => 'Ο <b>κινητικός φλοιός του χεριού</b> κινεί το χέρι, και η <b>παρεγκεφαλίδα</b> διορθώνει τις κινήσεις για να είναι ακριβείς.' },
     { to: 'write', path: [R.mhand.p, [-0.9, 0.2, 0.4], OUT.hand], col: WRITE, tag: 'Γράφουμε', txt: w => `Το χέρι γράφει: <b>${w.w}</b> ✍️` }
   ];
+  // Σενάριο αριθμού: βλέπω 3 γάτες → ποσότητα → λέω «τρία» → γράφω «3»
+  const NUMC = '#63e6be';
+  const NSTEPS = [
+    { ...WSTEPS[0], txt: w => `Τα <b>μάτια</b> βλέπουν: ${w.e}.` },
+    WSTEPS[1], WSTEPS[2],
+    { to: 'ips', path: [R.v1.p, [-0.3, 0.3, -0.75], [-0.4, 0.45, -0.55], R.ips.p], col: NUMC, txt: w => `Η <b>ενδοβρεγματική αύλακα</b>, στον βρεγματικό λοβό, «νιώθει» την ποσότητα: είναι <b>${w.n}</b>! ` + (w.n <= 4 ? 'Τόσο λίγα τα βλέπουμε αμέσως, χωρίς μέτρημα.' : 'Για περισσότερα από 4, συνήθως μετράμε ένα ένα.') },
+    { to: 'wer', path: [R.ips.p, [-0.65, 0.3, -0.4], R.wer.p], col: '#ff7b72', txt: w => `Η <b>περιοχή Wernicke</b> βρίσκει τη λέξη του αριθμού: «${w.w}».` },
+    WSTEPS[5], WSTEPS[6], WSTEPS[7],
+    { to: 'ntf', path: [R.ips.p, [-0.6, 0.1, -0.45], [-0.65, -0.25, -0.35], R.ntf.p], col: '#4dabf7', tag: 'Γράφουμε', txt: w => `Η <b>περιοχή μορφής αριθμών</b>, στον κάτω κροταφικό λοβό, θυμάται το σχήμα του ψηφίου «${w.n}».` },
+    { to: 'exner', path: [R.ntf.p, [-0.68, 0.1, -0.1], [-0.6, 0.45, 0.1], R.exner.p], col: WRITE, tag: 'Γράφουμε', txt: () => 'Η <b>περιοχή Exner</b> σχεδιάζει την κίνηση του χεριού για το ψηφίο.' },
+    WSTEPS[10],
+    { ...WSTEPS[11], txt: w => `Το χέρι γράφει: <b>${w.n}</b> ✍️` }
+  ];
+  let STEPS = WSTEPS;
   // ομαλή καμπύλη (Catmull-Rom) για κάθε διαδρομή
-  STEPS.forEach(s => {
+  [...WSTEPS, ...NSTEPS].forEach(s => {
+    if (s.curve) return;
     const P = s.path, out = [];
     for (let i = 0; i < P.length - 1; i++) {
       const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
@@ -1540,16 +1813,25 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
   // Κατάσταση ροής
   let word = null, step = -1, t = 0, playing = false, waiting = false, last = 0;
   function readWord() {
-    const [e, w] = $('bObj').value.split('|');
-    const art = { 'γάτα': 'μια', 'μπάλα': 'μια', 'σκύλος': 'ένας', 'ήλιος': 'ένας' }[w] || 'ένα';
-    word = { e, w, art, L: letters(w) };
-    $('bIn').textContent = e;
+    const v = $('bObj').value.split('|');
+    if (v[0] === '#') {
+      const n = +v[1], e = v[2].repeat(n);
+      const w = ['μηδέν', 'ένα', 'δύο', 'τρία', 'τέσσερα', 'πέντε'][n];
+      word = { e, w, n, num: true, L: [String(n)], out: String(n) };
+      STEPS = NSTEPS;
+    } else {
+      const [e, w] = v;
+      const art = { 'γάτα': 'μια', 'μπάλα': 'μια', 'σκύλος': 'ένας', 'ήλιος': 'ένας' }[w] || 'ένα';
+      word = { e, w, art, L: letters(w), out: w };
+      STEPS = WSTEPS;
+    }
+    $('bIn').textContent = word.e;
   }
   function renderSteps() {
     const ol = $('bSteps'); ol.innerHTML = '';
     STEPS.forEach((s, i) => {
       const li = document.createElement('li');
-      li.innerHTML = `<span class="dot" style="background:${s.col}"></span>` + (s.tag ? `<i>${s.tag}:</i> ` : '') + (s.to === 'say' ? 'Λέμε τη λέξη' : s.to === 'write' ? 'Γράφουμε τη λέξη' : (R[s.to] ? R[s.to].t : s.to));
+      li.innerHTML = `<span class="dot" style="background:${s.col}"></span>` + (s.tag ? `<i>${s.tag}:</i> ` : '') + (s.to === 'say' ? 'Λέμε τη λέξη' : s.to === 'write' ? (word && word.num ? 'Γράφουμε τον αριθμό' : 'Γράφουμε τη λέξη') : (R[s.to] ? R[s.to].t : s.to));
       li.className = i < step ? 'done' : i === step ? 'cur' : '';
       li.onclick = () => { jumpTo(i); };
       ol.appendChild(li);
@@ -1683,7 +1965,7 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 26 * f, 0, 6.283); ctx.fill();
     }
     // περιοχές (με σειρά βάθους)
-    const items = Object.entries(R).map(([k, r]) => [k, r, proj(r.p)]).sort((a, b) => a[2][2] - b[2][2]);
+    const items = Object.entries(R).filter(([k, r]) => word && word.num ? !WORD_ONLY[k] : !r.num).map(([k, r]) => [k, r, proj(r.p)]).sort((a, b) => a[2][2] - b[2][2]);
     items.forEach(([k, r, [x, y, z, f]]) => {
       const on = (cur && cur.to === k && t >= 1) || regionGlow[k] > 0;
       const g = Math.max(regionGlow[k] || 0, cur && cur.to === k ? t : 0);
@@ -1699,16 +1981,16 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
     });
     // αντικείμενο, στόμα, χέρι
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    { const [x, y, , f] = proj(OUT.obj); ctx.font = `${Math.round(46 * f)}px serif`; ctx.fillText(word ? word.e : '🐱', x, y); }
+    { const [x, y, , f] = proj(OUT.obj); ctx.font = `${Math.round((word && word.num ? 24 : 46) * f)}px serif`; ctx.fillText(word ? word.e : '🐱', x, y); }
     { const [x, y, , f] = proj(OUT.mouth); ctx.font = `${Math.round(26 * f)}px serif`; ctx.fillText('👄', x, y);
-      if (step > 7 || (cur && cur.to === 'say' && t >= 1)) { ctx.font = `bold ${Math.round(18 * f)}px Arial`; ctx.fillStyle = '#ffd36e'; ctx.fillText('«' + word.w + '!»', x, y + 26 * f); } }
+      if (step > STEPS.findIndex(s => s.to === 'say') || (cur && cur.to === 'say' && t >= 1)) { ctx.font = `bold ${Math.round(18 * f)}px Arial`; ctx.fillStyle = '#ffd36e'; ctx.fillText('«' + word.w + '!»', x, y + 26 * f); } }
     { const [x, y, , f] = proj(OUT.hand); ctx.font = `${Math.round(30 * f)}px serif`; ctx.fillText('✍️', x, y);
-      if (step > 11 || (cur && cur.to === 'write' && t >= 1)) { ctx.font = `bold ${Math.round(18 * f)}px Arial`; ctx.fillStyle = '#d0bfff'; ctx.fillText(word.w, x, y + 28 * f); } }
+      if (step >= STEPS.length - 1 && (step > STEPS.length - 1 || t >= 1)) { ctx.font = `bold ${Math.round((word.num ? 30 : 18) * f)}px Arial`; ctx.fillStyle = '#d0bfff'; ctx.fillText(word.out, x, y + 28 * f); } }
     // ετικέτες
     if ($('bLabels').checked) {
       ctx.font = (W < 520 ? '10px' : '13px') + ' Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      const DY = { eyes: -16, thal: -18, v1: -14, it: 6, wer: -16, broca: 22, mmouth: -18, vwfa: -18, exner: -16, mhand: -18, cereb: 20, arc: -14, lf: -12, lp: 18, lt: 44, lo: -32 };
-      const SIDE = { broca: 'r', it: 'l', lt: 'l' };
+      const DY = { eyes: -16, thal: -18, v1: -14, it: 6, wer: -16, broca: 22, mmouth: -18, vwfa: -18, exner: -16, mhand: -18, cereb: 20, ips: -30, ntf: 0, arc: -14, lf: -12, lp: 18, lt: 44, lo: -32 };
+      const SIDE = { broca: 'r', it: 'l', lt: 'l', ntf: 'l', ips: 'r' };
       const lab = (k, p, txt, col) => {
         if (!labelOn[k]) return;
         const [x, y, z] = proj(p);
@@ -1723,7 +2005,7 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
         ctx.fillStyle = col || '#fff'; ctx.fillText(txt, lx + 5, ly);
         ctx.globalAlpha = 1;
       };
-      Object.entries(R).forEach(([k, r]) => lab(k, r.p, r.t, r.c));
+      Object.entries(R).forEach(([k, r]) => { if (word && word.num ? !WORD_ONLY[k] : !r.num) lab(k, r.p, r.t, r.c); });
       lab('arc', [-0.74, 0.32, 0.05], 'Τοξοειδής δεσμίδα', SPEECH);
       if ($('bLobes').checked) Object.entries(LOBES).forEach(([k, r]) => lab(k, r.p, r.t, '#e8eefc'));
     }
@@ -1731,6 +2013,338 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
   reset();
   requestAnimationFrame(draw);
 })();
+
+// ===== Αριθμοί =====
+const NUMW = ['μηδέν', 'ένα', 'δύο', 'τρία', 'τέσσερα', 'πέντε', 'έξι', 'επτά', 'οκτώ', 'εννέα', 'δέκα',
+  'έντεκα', 'δώδεκα', 'δεκατρία', 'δεκατέσσερα', 'δεκαπέντε', 'δεκαέξι', 'δεκαεπτά', 'δεκαοκτώ', 'δεκαεννέα'];
+const NUMW_FOLK = { 7: 'εφτά', 8: 'οχτώ', 9: 'εννιά', 16: 'δεκάξι', 17: 'δεκαεφτά', 18: 'δεκαοχτώ', 19: 'δεκαεννιά' };
+const TENS = { 20: 'είκοσι', 30: 'τριάντα', 40: 'σαράντα', 50: 'πενήντα', 60: 'εξήντα', 70: 'εβδομήντα', 80: 'ογδόντα', 90: 'ενενήντα', 100: 'εκατό' };
+function numWord(n) {
+  const folk = $('nFolk').checked;
+  const small = k => (folk && NUMW_FOLK[k]) || NUMW[k];
+  if (n < 20) return small(n);
+  if (TENS[n]) return TENS[n];
+  return TENS[n - n % 10] + ' ' + small(n % 10);
+}
+const nState = { from: 0, to: 10, step: 1, cur: 3 };
+function nRange() {
+  const out = [];
+  for (let k = nState.from; k <= nState.to; k += nState.step) out.push(k);
+  return out;
+}
+const randIn = arr => arr[Math.floor(Math.random() * arr.length)];
+function symCell(sym, cls) {
+  const d = document.createElement('div');
+  if (sym === 'dot') { const s = document.createElement('span'); s.className = 'dt'; d.appendChild(s); }
+  else d.textContent = sym;
+  return d;
+}
+// Ποσότητα: πλαίσια δεκάδας ως το 20, ράβδοι δεκάδων + κυβάκια μονάδων πάνω από το 20
+function quantityEl(n, size) {
+  const sym = $('nSym').value;
+  const wrap = document.createElement('div');
+  wrap.className = 'qwrap';
+  if (n <= 20) {
+    const frames = n <= 10 ? 1 : 2;
+    const box = document.createElement('div'); box.className = 'tfs';
+    for (let f = 0; f < frames; f++) {
+      const tf = document.createElement('div');
+      tf.className = 'tf' + (f ? ' t2' : '');
+      if (size) tf.style.setProperty('--c', size + 'px');
+      for (let i = 0; i < 10; i++) {
+        const filled = f * 10 + i < n;
+        tf.appendChild(filled ? symCell(sym) : document.createElement('div'));
+      }
+      box.appendChild(tf);
+    }
+    wrap.appendChild(box);
+    if (n === 0) { const c = document.createElement('div'); c.className = 'qcap'; c.textContent = 'άδειο: τίποτα'; wrap.appendChild(c); }
+  } else {
+    const b = document.createElement('div'); b.className = 'b10';
+    if (size) b.style.setProperty('--u', Math.round(size / 2.3) + 'px');
+    for (let t = 0; t < Math.floor(n / 10); t++) { const r = document.createElement('div'); r.className = 'rod'; for (let i = 0; i < 10; i++) r.appendChild(document.createElement('div')); b.appendChild(r); }
+    if (n % 10) { const c = document.createElement('div'); c.className = 'cubes'; for (let i = 0; i < n % 10; i++) { const q = document.createElement('div'); q.className = 'cube'; c.appendChild(q); } b.appendChild(c); }
+    wrap.appendChild(b);
+    const cap = document.createElement('div'); cap.className = 'qcap';
+    cap.textContent = Math.floor(n / 10) + (Math.floor(n / 10) === 1 ? ' δεκάδα' : ' δεκάδες') + (n % 10 ? ' και ' + (n % 10) + (n % 10 === 1 ? ' μονάδα' : ' μονάδες') : '');
+    wrap.appendChild(cap);
+  }
+  return wrap;
+}
+function digitEl(n) {
+  const d = document.createElement('div'); d.className = 'td';
+  const s = String(n);
+  if (n >= 10) { d.innerHTML = `<span class="tens">${s.slice(0, -1)}</span><span class="ones">${s.slice(-1)}</span>`; }
+  else d.textContent = s;
+  return d;
+}
+function wordEl(n) {
+  const d = document.createElement('div');
+  numWord(n).split(' ').forEach(w => {
+    const row = document.createElement('div'); row.className = 'word';
+    letters(w).forEach(ch => row.appendChild(makeBox(ch)));
+    d.appendChild(row);
+  });
+  return d;
+}
+
+// ---- 1. Ο αριθμός με 3 μορφές ----
+function renderN1() {
+  const R = nRange();
+  if (!R.includes(nState.cur)) nState.cur = R[0];
+  const n = nState.cur;
+  const chips = $('n1Chips'); chips.innerHTML = '';
+  if (R.length <= 21) R.forEach(k => {
+    const b = document.createElement('button'); b.textContent = k; b.className = k === n ? 'sel' : '';
+    b.onclick = () => { nState.cur = k; renderN1(); };
+    chips.appendChild(b);
+  });
+  else { const s = document.createElement('span'); s.className = 'hint'; s.textContent = `Αριθμός ${n} (από ${nState.from} έως ${nState.to}). Αλλάξτε με ◀ ▶ ή 🎲.`; chips.appendChild(s); }
+  $('n1Q').innerHTML = ''; $('n1Q').appendChild(quantityEl(n, R.length && nState.to > 10 ? 34 : 46));
+  $('n1D').innerHTML = ''; $('n1D').appendChild(digitEl(n));
+  $('n1W').innerHTML = ''; $('n1W').appendChild(wordEl(n));
+  const hints = { 11: '«Έντεκα» = 10 και 1. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαένα».', 12: '«Δώδεκα» = 10 και 2. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαδύο».', 0: 'Μηδέν = τίποτα. Το πλαίσιο είναι άδειο.', 10: 'Το πλαίσιο γέμισε: μία δεκάδα!' };
+  let h = hints[n] || '';
+  if (!h && n > 5 && n < 10) h = `${n} = 5 και ${n - 5}. Πόσα λείπουν για το 10; ${10 - n}.`;
+  if (!h && n > 12 && n < 20) h = `«${numWord(n)}» = δέκα και ${numWord(n - 10)}.`;
+  if (!h && n >= 20) h = `${n} = ${Math.floor(n / 10)} δεκάδες` + (n % 10 ? ` και ${n % 10} μονάδες.` : '.');
+  $('n1Hint').textContent = h;
+}
+$('n1Prev').onclick = () => { const R = nRange(); const i = R.indexOf(nState.cur); nState.cur = R[Math.max(0, i - 1)]; renderN1(); };
+$('n1Next').onclick = () => { const R = nRange(); const i = R.indexOf(nState.cur); nState.cur = R[Math.min(R.length - 1, i + 1)]; renderN1(); };
+$('n1Rand').onclick = () => { nState.cur = randIn(nRange()); renderN1(); };
+$('n1Say').onclick = () => speak(numWord(nState.cur), $('n1Say'));
+
+// ---- 2. Γρήγορη ματιά ----
+const DICE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function diceEl(k, sym) {
+  const d = document.createElement('div'); d.className = 'dice';
+  for (let i = 0; i < 9; i++) d.appendChild(DICE[k].includes(i) ? symCell(sym) : document.createElement('div'));
+  return d;
+}
+let n2 = { n: null, ok: 0, all: 0, answered: true, timer: null };
+function n2Pool() { const R = nRange().filter(k => k > 0); return R.length ? R : [1, 2, 3]; }
+function n2Show() {
+  clearTimeout(n2.timer);
+  const pool = n2Pool();
+  let n = randIn(pool); if (pool.length > 1) while (n === n2.n) n = randIn(pool);
+  n2.n = n; n2.answered = false;
+  const st = $('n2Stage'); st.innerHTML = '';
+  const lay = $('n2Lay').value, sym = $('nSym').value;
+  if (n > 20) st.appendChild(quantityEl(n, 40));
+  else if (lay === 'tf') st.appendChild(quantityEl(n, 44));
+  else if (lay === 'dice') {
+    const w = document.createElement('div');
+    let left = n; while (left > 0) { const k = Math.min(6, left > 6 && left < 12 ? Math.ceil(left / 2) : left); w.appendChild(diceEl(k, sym)); left -= k; }
+    st.appendChild(w);
+  } else {
+    const pts = [];
+    const W = st.clientWidth || 600, H = st.clientHeight || 260;
+    for (let i = 0; i < n; i++) {
+      let p, tries = 0;
+      do { p = [20 + Math.random() * (W - 74), 20 + Math.random() * (H - 74)]; tries++; } while (tries < 200 && pts.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 46));
+      pts.push(p);
+      const d = document.createElement('div'); d.className = 'rdot' + (sym === 'dot' ? '' : ' sym');
+      if (sym !== 'dot') d.textContent = sym;
+      d.style.left = p[0] + 'px'; d.style.top = p[1] + 'px';
+      st.appendChild(d);
+    }
+  }
+  $('n2Fb').textContent = ''; $('n2Ans').innerHTML = '';
+  n2.timer = setTimeout(() => {
+    st.innerHTML = '<div class="n2msg" style="font-size:40px">❓</div>';
+    n2Answers();
+  }, parseFloat($('n2Time').value) * 1000);
+}
+function n2Answers() {
+  const pool = n2Pool();
+  let opts = pool.length <= 12 ? pool.slice() : (() => { const s = new Set([n2.n]); while (s.size < 4) s.add(randIn(pool)); return [...s].sort((a, b) => a - b); })();
+  const A = $('n2Ans'); A.innerHTML = '';
+  opts.forEach(k => {
+    const b = document.createElement('button'); b.textContent = k;
+    b.onclick = () => {
+      if (n2.answered) return;
+      n2.answered = true; n2.all++;
+      const ok = k === n2.n; if (ok) n2.ok++;
+      b.classList.add(ok ? 'ok' : 'bad');
+      [...A.children].forEach(c => { if (+c.textContent === n2.n) c.classList.add('ok'); });
+      $('n2Fb').innerHTML = ok ? `✅ Μπράβο! Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}».` : `Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}». Δες ξανά:`;
+      const st = $('n2Stage'); st.innerHTML = ''; st.appendChild(quantityEl(n2.n, 44));
+      $('n2Score').textContent = `Σωστές: ${n2.ok} από ${n2.all}`;
+      speak(numWord(n2.n));
+    };
+    A.appendChild(b);
+  });
+}
+$('n2Go').onclick = n2Show;
+$('n2Time').oninput = () => { $('n2TimeV').textContent = $('n2Time').value.replace('.', ',') + ' δευτ.'; };
+$('n2Time').oninput();
+
+// ---- 3. Αριθμογραμμή ----
+let n3 = { n: null, ok: 0, all: 0, done: false };
+function n3X(v) { return 50 + (v - nState.from) / Math.max(1, nState.to - nState.from) * 900; }
+function n3Draw(extra) {
+  const svg = $('n3Svg'); const a = nState.from, b = nState.to, span = b - a;
+  const big = span > 20;
+  let h = `<line x1="40" y1="90" x2="960" y2="90" stroke="#333" stroke-width="4" stroke-linecap="round"/>`;
+  for (let v = a; v <= b; v++) {
+    const major = big ? v % 10 === 0 : true;
+    if (big && v % 5 && !major) continue;
+    const x = n3X(v), len = major ? 18 : 10;
+    h += `<line x1="${x}" y1="${90 - len}" x2="${x}" y2="${90 + len}" stroke="#333" stroke-width="${major ? 3 : 2}"/>`;
+    const show = v === a || v === b || ($('n3Ticks').checked && (!big || v % 10 === 0));
+    if (show) h += `<text x="${x}" y="140" text-anchor="middle" font-size="${big ? 22 : 26}" font-family="Arial" fill="#222">${v}</text>`;
+  }
+  svg.innerHTML = h + (extra || '');
+}
+function n3New() {
+  const R = nRange(); let n = randIn(R); if (R.length > 2) while (n === n3.n || n === nState.from) n = randIn(R);
+  n3.n = n; n3.done = false;
+  const T = $('n3T'); T.innerHTML = '';
+  const show = $('n3Show').value;
+  if (show === 'd') { const s = document.createElement('span'); s.className = 'big'; s.textContent = n; T.appendChild(s); }
+  else if (show === 'w') T.appendChild(wordEl(n));
+  else T.appendChild(quantityEl(n, 24));
+  $('n3Fb').textContent = 'Πατήστε πάνω στη γραμμή, στη θέση του αριθμού.';
+  n3Draw();
+}
+$('n3Svg').addEventListener('click', e => {
+  if (n3.done) return;
+  const svg = $('n3Svg'), r = svg.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * 1000;
+  const span = nState.to - nState.from;
+  let v = Math.round(nState.from + (x - 50) / 900 * span);
+  v = Math.max(nState.from, Math.min(nState.to, v));
+  n3.done = true; n3.all++;
+  const diff = Math.abs(v - n3.n), tol = span > 20 ? Math.round(span * 0.04) : 0;
+  const ok = diff <= tol; if (ok) n3.ok++;
+  const mark = (val, col, lab) => `<circle cx="${n3X(val)}" cy="90" r="13" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${n3X(val)}" y="50" text-anchor="middle" font-size="22" font-family="Arial" font-weight="bold" fill="${col}">${lab}</text>`;
+  n3Draw((ok ? '' : mark(v, '#c62828', v)) + mark(n3.n, '#2e8b57', n3.n));
+  $('n3Fb').innerHTML = diff === 0 ? `✅ Ακριβώς! Το <b>${n3.n}</b> είναι εκεί.` : ok ? `👍 Πολύ κοντά! Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.` : `Πάτησες το ${v}. Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.`;
+  $('n3Score').textContent = `Σωστές: ${n3.ok} από ${n3.all}`;
+  speak(numWord(n3.n));
+});
+$('n3Next').onclick = n3New;
+$('n3Ticks').onchange = () => n3Draw();
+$('n3Show').onchange = n3New;
+$('n3Say').onclick = () => n3.n !== null && speak(numWord(n3.n), $('n3Say'));
+
+// ---- 4. Ποιο είναι περισσότερο; ----
+let n4 = { a: null, b: null, ok: 0, all: 0, done: false };
+function n4Card(el, n, form) {
+  el.innerHTML = ''; el.className = 'n4c';
+  if (form === 'd') el.appendChild(digitEl(n)); else el.appendChild(quantityEl(n, 34));
+}
+function n4New() {
+  const R = nRange(); if (R.length < 2) return;
+  let a = randIn(R), b = randIn(R); while (b === a) b = randIn(R);
+  n4.a = a; n4.b = b; n4.done = false;
+  const f = $('n4F').value;
+  const fa = f === 'm' ? (Math.random() < .5 ? 'q' : 'd') : f, fb = f === 'm' ? (fa === 'q' ? 'd' : 'q') : f;
+  n4Card($('n4A'), a, fa); n4Card($('n4B'), b, fb);
+  $('n4Title').textContent = $('n4Q').value === 'more' ? 'Ποιο είναι περισσότερο;' : 'Ποιο είναι λιγότερο;';
+  $('n4Fb').textContent = '';
+}
+function n4Pick(which) {
+  if (n4.done) return; n4.done = true; n4.all++;
+  const more = $('n4Q').value === 'more';
+  const right = (more ? n4.a > n4.b : n4.a < n4.b) ? 'A' : 'B';
+  const ok = which === right; if (ok) n4.ok++;
+  $('n4' + which).classList.add(ok ? 'ok' : 'bad');
+  if (!ok) $('n4' + right).classList.add('ok');
+  const big = Math.max(n4.a, n4.b), small = Math.min(n4.a, n4.b);
+  $('n4Fb').innerHTML = (ok ? '✅ Μπράβο! ' : '') + `Το <b>${big}</b> είναι περισσότερο από το <b>${small}</b>.`;
+  $('n4Score').textContent = `Σωστές: ${n4.ok} από ${n4.all}`;
+  speak(numWord(big) + ', ' + numWord(small));
+}
+$('n4A').onclick = () => n4Pick('A'); $('n4B').onclick = () => n4Pick('B');
+$('n4Next').onclick = n4New; $('n4Q').onchange = n4New; $('n4F').onchange = n4New;
+
+// ---- 5. Κάρτες για κόψιμο ----
+function renderN5() {
+  const C = $('n5Cards'); C.innerHTML = '';
+  C.style.setProperty('--cw', $('n5Size').value + 'mm');
+  const cw = +$('n5Size').value;
+  let list = [];
+  nRange().forEach(n => {
+    if ($('n5Q').checked) list.push(['q', n]);
+    if ($('n5D').checked) list.push(['d', n]);
+    if ($('n5W').checked) list.push(['w', n]);
+  });
+  if ($('n5Mix').checked) shuffle(list);
+  list.forEach(([k, n]) => {
+    const c = document.createElement('div'); c.className = 'ncard';
+    if (k === 'q') c.appendChild(quantityEl(n, Math.round(cw * 3.78 * (n > 10 ? .12 : .16))));
+    else if (k === 'd') c.appendChild(digitEl(n));
+    else { const w = document.createElement('div'); w.className = 'cw'; w.textContent = numWord(n); c.appendChild(w); }
+    C.appendChild(c);
+  });
+  if (!list.length) C.innerHTML = '<p class="empty">Επιλέξτε τουλάχιστον ένα είδος κάρτας.</p>';
+}
+['n5Q', 'n5D', 'n5W', 'n5Mix', 'n5Size'].forEach(id => $(id).onchange = renderN5);
+$('n5Shuffle').onclick = renderN5;
+
+// ---- Κοινά: εύρος, σύμβολο, γραφή ----
+function nApply(from, to, step) {
+  from = Math.max(0, Math.min(100, from | 0)); to = Math.max(0, Math.min(100, to | 0));
+  if (to < from) [from, to] = [to, from];
+  if (to === from) to = Math.min(100, from + 1);
+  nState.from = from; nState.to = to; nState.step = step || 1;
+  $('nFrom').value = from; $('nTo').value = to;
+  localStorage.setItem('gk_nRange', JSON.stringify([from, to]));
+  nRenderAll();
+}
+function nRenderAll() { renderN1(); n3New(); n4New(); renderN5(); updateHeads(); }
+$('nFrom').onchange = $('nTo').onchange = () => nApply(+$('nFrom').value, +$('nTo').value);
+document.querySelectorAll('.nb-presets button').forEach(b => b.onclick = () => { const [a, c] = b.dataset.r.split(','); nApply(+a, +c); });
+$('nSym').onchange = () => { localStorage.setItem('gk_nSym', $('nSym').value); nRenderAll(); };
+$('nFolk').onchange = () => { localStorage.setItem('gk_nFolk', $('nFolk').checked ? '1' : '0'); nRenderAll(); };
+if (localStorage.getItem('gk_nSym')) $('nSym').value = localStorage.getItem('gk_nSym');
+$('nFolk').checked = localStorage.getItem('gk_nFolk') === '1';
+
+// ---- 6. Πλάνο μαθημάτων αριθμών ----
+const NLESSONS = [
+  { st: 'Α. Μικρές ποσότητες', t: 'Το 1 και το 2', g: 'Ένα και δύο: τα βλέπουμε αμέσως, χωρίς μέτρημα. Δείχνουμε και με τα δάχτυλα.', r: [1, 2], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το 3', g: 'Τρία: ακόμη το βλέπουμε «με μια ματιά». Ψάχνουμε τριάδες γύρω μας.', r: [1, 3], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το 4 και το 5', g: 'Το 5 γεμίζει μια σειρά του πλαισίου δεκάδας, όσα και τα δάχτυλα του ενός χεριού.', r: [1, 5], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το μηδέν', c: 0, g: 'Μηδέν σημαίνει «τίποτα». Το πλαίσιο είναι άδειο.', r: [0, 5], a: ['n1', 'n4', 'n5'] },
+  { t: 'Σύγκριση ως το 5', g: 'Πού είναι περισσότερα; Πού είναι λιγότερα; Πρώτα με ποσότητες, μετά με ψηφία.', r: [1, 5], a: ['n4', 'n2'] },
+  { st: 'Β. Ως το 10', t: 'Το 6 και το 7', g: 'Βλέπουμε το 6 ως «5 και 1» και το 7 ως «5 και 2» στο πλαίσιο δεκάδας.', r: [0, 7], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το 8 και το 9', g: '8 = 5 και 3, 9 = 5 και 4. Πόσα κουτάκια λείπουν για να γεμίσει το πλαίσιο;', r: [0, 9], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το 10', g: 'Το 10 γεμίζει όλο το πλαίσιο: μία δεκάδα! Όσα και τα δάχτυλα των δύο χεριών.', r: [0, 10], a: ['n1', 'n2', 'n5'] },
+  { t: 'Σύγκριση ως το 10', g: 'Ποιο είναι περισσότερο; Δοκιμάζουμε και «ποσότητα με ψηφίο».', r: [1, 10], a: ['n4', 'n2'] },
+  { t: 'Η αριθμογραμμή 0–10', g: 'Κάθε αριθμός έχει τη θέση του: όσο μεγαλύτερος, τόσο πιο δεξιά.', r: [0, 10], a: ['n3', 'n4'] },
+  { st: 'Γ. Από το 11 ως το 20', t: 'Έντεκα και δώδεκα', c: 11, g: 'Προσοχή: λέμε «έντεκα» και «δώδεκα», όχι «δεκαένα» και «δεκαδύο». Είναι 10 και 1, 10 και 2.', r: [10, 12], a: ['n1', 'n5'] },
+  { t: 'Από το 13 ως το 15', c: 13, g: '«Δεκατρία» = δέκα και τρία. Η λέξη μάς λέει πώς φτιάχνεται ο αριθμός!', r: [10, 15], a: ['n1', 'n2', 'n5'] },
+  { t: 'Από το 16 ως το 19', c: 16, g: 'Ένα γεμάτο πλαίσιο και άλλα 6, 7, 8 ή 9: «δεκαέξι», «δεκαεπτά»…', r: [10, 19], a: ['n1', 'n2', 'n5'] },
+  { t: 'Το 20', c: 20, g: 'Δύο γεμάτα πλαίσια: δύο δεκάδες, «είκοσι».', r: [10, 20], a: ['n1', 'n4', 'n5'] },
+  { t: 'Η αριθμογραμμή 0–20', g: 'Πού είναι το 15; Στη μέση ανάμεσα στο 10 και στο 20!', r: [0, 20], a: ['n3', 'n4'] },
+  { st: 'Δ. Δεκάδες ως το 100', t: 'Οι δεκάδες', g: '10, 20, 30… Κάθε ράβδος είναι μία δεκάδα.', r: [10, 100], step: 10, a: ['n1', 'n5', 'n3'] },
+  { t: 'Δεκάδες και μονάδες', c: 34, g: '34 = 3 δεκάδες και 4 μονάδες: «τριάντα τέσσερα». Το μπλε ψηφίο λέει τις δεκάδες, το πορτοκαλί τις μονάδες.', r: [21, 99], a: ['n1', 'n4', 'n5'] },
+  { t: 'Η αριθμογραμμή ως το 100', g: 'Εκτιμούμε: πού περίπου είναι το 70; Αρκεί να πλησιάσουμε!', r: [0, 100], a: ['n3', 'n4'] }
+];
+const NACT = { n1: '🔢 Δες', n2: '👀 Ματιά', n3: '📏 Γραμμή', n4: '⚖️ Σύγκρινε', n5: '✂️ Κάρτες' };
+let nDone = JSON.parse(localStorage.getItem('gk_nPlanDone') || '[]');
+function renderNPlan() {
+  const box = $('nLessons'); box.innerHTML = '';
+  NLESSONS.forEach((L, i) => {
+    if (L.st) { const h = document.createElement('h3'); h.className = 'stage'; h.textContent = L.st; box.appendChild(h); }
+    const c = document.createElement('div'); c.className = 'lesson' + (nDone.includes(i) ? ' done' : '');
+    c.innerHTML = `<div class="lh"><div class="n">${i + 1}</div><h4></h4></div><p class="goal"></p><div class="ex"></div><div class="acts"></div><label class="dn"><input type="checkbox" ${nDone.includes(i) ? 'checked' : ''}> ✓ Το κάναμε</label>`;
+    c.querySelector('h4').textContent = L.t;
+    c.querySelector('.goal').textContent = L.g;
+    c.querySelector('.ex').textContent = 'Αριθμοί: ' + L.r[0] + ' έως ' + L.r[1] + (L.step ? ' (ανά ' + L.step + ')' : '');
+    L.a.forEach(tab => { const b = document.createElement('button'); b.textContent = NACT[tab]; b.onclick = () => { nApply(L.r[0], L.r[1], L.step); nState.cur = L.c !== undefined ? L.c : (L.r[0] === 0 ? 1 : L.r[0]); renderN1(); showTab(tab); window.scrollTo(0, 0); }; c.querySelector('.acts').appendChild(b); });
+    c.querySelector('input').onchange = e => { nDone = nDone.filter(k => k !== i); if (e.target.checked) nDone.push(i); localStorage.setItem('gk_nPlanDone', JSON.stringify(nDone)); renderNPlan(); };
+    box.appendChild(c);
+  });
+  $('nPlanCount').textContent = 'Ολοκληρώθηκαν ' + nDone.length + ' από ' + NLESSONS.length;
+  $('nPlanBar').style.width = (100 * nDone.length / NLESSONS.length) + '%';
+}
+$('nPlanReset').onclick = () => { nDone = []; localStorage.setItem('gk_nPlanDone', '[]'); renderNPlan(); };
+
+{ const r = JSON.parse(localStorage.getItem('gk_nRange') || '[0,10]'); nApply(r[0], r[1]); }
+renderNPlan();
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
@@ -1747,7 +2361,7 @@ $('wipeBtn').onclick = () => {
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
   showTab('help');
-  const h = document.getElementById('h-' + cur) || document.getElementById('h-settings');
+  const h = document.getElementById('h-' + (/^n\d$/.test(cur) ? 'num' : cur)) || document.getElementById('h-settings');
   if (cur !== 'help' && cur !== 'bio') {
     h.scrollIntoView();
     h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
