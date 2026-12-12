@@ -45,6 +45,12 @@
   body { margin: 0; overflow-x: hidden; font-family: Arial, sans-serif; background: var(--bg); color: #222; }
   header { background: var(--head); color: var(--headtext); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 20px; }
   header h1 { margin: 0; font-size: 22px; }
+  .groups { display: flex; gap: 8px; padding: 10px 20px 0; background: var(--head); flex-wrap: wrap; }
+  .groups button { border: 0; border-radius: 18px; padding: 7px 14px; background: rgba(255,255,255,.5); color: var(--headtext);
+    font-size: 15px; cursor: pointer; }
+  .groups button:hover { background: rgba(255,255,255,.8); }
+  .groups button.active { background: #fff; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  nav button.off { display: none; }
   nav { display: flex; gap: 6px; padding: 10px 20px 0; background: var(--head); flex-wrap: wrap; }
   nav button { border: 0; padding: 10px 18px; font-size: 16px; border-radius: 8px 8px 0 0;
     background: var(--tab); color: var(--tabtext); cursor: pointer; }
@@ -125,6 +131,17 @@
   .why .icons div { display: flex; flex-direction: column; align-items: center; font-size: 15px; background: #fff; border-radius: 10px; padding: 8px 14px; border: 1px solid var(--line); }
   .why .icons span { font-size: 30px; }
   .why .refs li { font-size: 14px; margin-bottom: 4px; }
+  /* Κουμπί ήχου */
+  .speak { flex: 0 0 auto; align-self: center; width: calc(var(--box) * 0.8); height: calc(var(--box) * 0.8);
+    min-width: 34px; min-height: 34px; margin-right: calc(var(--box) * 0.3); border-radius: 50%;
+    border: 2px solid var(--p); background: #fff; cursor: pointer; font-size: calc(var(--box) * 0.38);
+    display: flex; align-items: center; justify-content: center; padding: 0; }
+  .speak:hover { background: var(--tab); }
+  .speak.on { background: var(--p); animation: pulse .8s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.08); } }
+  .task .speak { margin: 0; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #333; color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 50; max-width: 90vw; text-align: center; }
   .box.blank { background: #fff !important; }
   .box.blank.hv { background: #ffd3d3 !important; }
   .box.blank.hc { background: #cfe3ff !important; }
@@ -156,6 +173,8 @@
     header h1 { font-size: 18px; }
     nav { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px 0; -webkit-overflow-scrolling: touch; }
     nav button { white-space: nowrap; padding: 8px 12px; font-size: 14px; }
+    .groups { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px 0; }
+    .groups button { white-space: nowrap; font-size: 14px; padding: 6px 11px; }
     main { padding: 12px; }
     .sheet { padding: 14px; }
     .controls { padding: 10px 12px; gap: 10px 18px; }
@@ -182,6 +201,7 @@
     main { padding: 0; max-width: none; }
     .sheet { border: 0; padding: 0; border-radius: 0; overflow: visible; }
     .word { break-inside: avoid; }
+    .speak { display: none !important; }
     .box input { color: #000 !important; background: transparent !important; }
     .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
@@ -197,17 +217,26 @@
     <button data-theme="lavender" title="Λεβάντα" style="background:#e3d9f3"></button>
     <button data-theme="peach" title="Ροδακινί" style="background:#fde0cf"></button>
   </div></header>
+<div class="groups noprint" id="groups">
+  <button data-group="words">🔤 Λέξεις</button>
+  <button data-group="ex">✏️ Ασκήσεις</button>
+  <button data-group="dig">🟨 Δίφθογγοι &amp; δίψηφα</button>
+  <button data-group="plan">🎓 Μαθήματα</button>
+  <button data-group="info">ℹ️ Πληροφορίες</button>
+</div>
 <nav>
-  <button data-tab="t1" class="active">1. Κείμενο</button>
-  <button data-tab="t2">2. Λέξεις σε κουτάκια</button>
-  <button data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
-  <button data-tab="t4">4. Βρες τη λέξη</button>
-  <button data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
-  <button data-tab="t6">6. Δίφθογγοι</button>
-  <button data-tab="t7">7. Δίψηφα σύμφωνα</button>
-  <button data-tab="plan">🎓 Μαθήματα</button>
-  <button data-tab="help">❓ Βοήθεια</button>
-  <button data-tab="bio">👤 Βιογραφικό</button>
+  <button data-group="words" data-tab="t1" class="active">1. Κείμενο</button>
+  <button data-group="words" data-tab="t2">2. Λέξεις σε κουτάκια</button>
+  <button data-group="words" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+  <button data-group="ex" data-tab="t4">4. Βρες τη λέξη</button>
+  <button data-group="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
+  <button data-group="dig" data-tab="t6">6. Δίφθογγοι</button>
+  <button data-group="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
+  <button data-group="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
+  <button data-group="info" data-tab="why">💡 Γιατί κουτάκια;</button>
+  <button data-group="info" data-tab="help">❓ Βοήθεια</button>
+  <button data-group="info" data-tab="bio">👤 Βιογραφικό</button>
+  <button data-group="info" data-tab="privacy">🔒 Απόρρητο</button>
 </nav>
 
 <main>
@@ -237,6 +266,7 @@
         <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
       </select></label>
     <label><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
+    <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
     <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
   </div>
 
@@ -358,6 +388,17 @@
         <li><b>Ο έλεγχος μετράει τόνους και διαλυτικά</b>: αν είναι τσεκαρισμένο, στις ασκήσεις το «α» δεν περνάει για «ά».</li>
         <li><b>Κράτα σημεία στίξης</b>: αν το τσεκάρετε, οι τελείες, τα κόμματα κ.λπ. μπαίνουν κι αυτά σε κουτάκια.</li>
         <li><b>Θέμα</b> (πάνω δεξιά): αλλάζει τα χρώματα της σελίδας. Δεν επηρεάζει τις εκτυπώσεις.</li>
+      </ul>
+
+      <h3 id="h-sound">🔊 Ήχος</h3>
+      <ul>
+        <li>Στις καρτέλες 2, 4, 5, 6 και 7, κάθε λέξη έχει ένα κουμπί <b>🔊</b>. Το πατάτε και η συσκευή εκφωνεί τη λέξη. Στο «Συμπλήρωσε → όλα τα γράμματα» λειτουργεί σαν υπαγόρευση.</li>
+        <li>Με το <b>🐢 Αργή εκφώνηση</b> στις ρυθμίσεις, η λέξη ακούγεται πιο αργά.</li>
+        <li>Χρησιμοποιείται η ελληνική φωνή της συσκευής, χωρίς internet και χωρίς να στέλνεται τίποτα πουθενά. Αν δεν ακούγεται τίποτα ή ακούγεται με ξένη προφορά, προσθέστε ελληνική φωνή:
+          <b>Windows</b>: Ρυθμίσεις → Ώρα και γλώσσα → Ομιλία → Προσθήκη φωνών → Ελληνικά ·
+          <b>Android</b>: Ρυθμίσεις → Προσβασιμότητα → Μετατροπή κειμένου σε ομιλία → Ελληνικά ·
+          <b>iPhone/iPad</b>: Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά.</li>
+        <li>Οι μηχανικές φωνές διαβάζουν καλά ολόκληρες λέξεις. Μεμονωμένες συλλαβές μπορεί να ακουστούν λίγο «ρομποτικά», οπότε η φωνή του εκπαιδευτικού μένει πάντα η καλύτερη.</li>
       </ul>
 
       <h3 id="h-t1">1. Κείμενο</h3>
@@ -664,7 +705,7 @@ function setTheme(t) {
 }
 document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTheme(b.dataset.theme));
 setTheme(localStorage.getItem('gk_theme') || 'blue');
-const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos'];
+const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos','slowSpeech'];
 
 // Load saved settings
 els.forEach(id => {
@@ -728,6 +769,38 @@ function makeBox(ch) {
   return d;
 }
 
+// ===== Ήχος (ελληνική φωνή του browser) =====
+let greekVoice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  greekVoice = vs.find(v => /^el/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+}
+function speak(text, btn) {
+  if (!('speechSynthesis' in window)) { toast('Ο browser σας δεν υποστηρίζει εκφώνηση.'); return; }
+  pickVoice();
+  if (!greekVoice && speechSynthesis.getVoices().length) toast('Δεν βρέθηκε ελληνική φωνή στη συσκευή. Δείτε τη Βοήθεια για το πώς να την προσθέσετε.');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.normalize('NFC').toLocaleLowerCase('el'));
+  u.lang = 'el-GR';
+  if (greekVoice) u.voice = greekVoice;
+  u.rate = $('slowSpeech').checked ? 0.6 : 0.95;
+  if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+  speechSynthesis.speak(u);
+}
+function speakBtn(text) {
+  const b = document.createElement('button');
+  b.className = 'speak noprint'; b.type = 'button'; b.textContent = '🔊';
+  b.title = 'Άκουσε: ' + text;
+  b.onclick = () => speak(text, b);
+  return b;
+}
+
 function renderWords() {
   const box = $('words');
   box.innerHTML = '';
@@ -736,6 +809,7 @@ function renderWords() {
   words.forEach(w => {
     const row = document.createElement('div');
     row.className = 'word';
+    row.appendChild(speakBtn(w));
     letters(w).forEach(ch => row.appendChild(makeBox(ch)));
     box.appendChild(row);
   });
@@ -809,10 +883,11 @@ function makeRow(chars, blankMask) {
   });
   return row;
 }
-function makeTask(n, rows) {
+function makeTask(n, rows, word) {
   const t = document.createElement('div');
   t.className = 'task';
   t.innerHTML = '<div class="num">' + n + '.</div>';
+  if (word) t.appendChild(speakBtn(word));
   const st = document.createElement('div'); st.className = 'stack';
   rows.forEach(r => st.appendChild(r));
   t.appendChild(st);
@@ -861,7 +936,7 @@ function renderUnscramble() {
     const L = letters(w);
     let mix = L.slice();
     for (let tries = 0; tries < 10 && mix.join('') === L.join(''); tries++) shuffle(mix);
-    box.appendChild(makeTask(n + 1, [makeRow(mix), makeRow(L, L.map(() => true))]));
+    box.appendChild(makeTask(n + 1, [makeRow(mix), makeRow(L, L.map(() => true))], w));
   });
 }
 
@@ -889,20 +964,35 @@ function renderFill() {
         const k = kind(b.querySelector('input').dataset.answer);
         if (k) b.classList.add(k === 'v' ? 'hv' : 'hc');
       });
-    box.appendChild(makeTask(n + 1, [row]));
+    box.appendChild(makeTask(n + 1, [row], w));
   });
 }
 
 function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); }
 
 // Tabs
+const lastInGroup = {};
 function showTab(id) {
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  const btn = document.querySelector('nav button[data-tab="' + id + '"]');
+  const g = btn ? btn.dataset.group : null;
+  if (g) lastInGroup[g] = id;
+  document.querySelectorAll('.groups button').forEach(b => b.classList.toggle('active', b.dataset.group === g));
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === id);
+    b.classList.toggle('off', b.dataset.group !== g);
+  });
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
   $('settings').style.display = ['bio', 'help', 'plan', 'privacy', 'why'].includes(id) ? 'none' : '';
   fitBoxes();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('.groups button').forEach(b => b.onclick = () => {
+  const g = b.dataset.group;
+  const first = document.querySelector('nav button[data-group="' + g + '"]').dataset.tab;
+  showTab(lastInGroup[g] || first);
+  if (g === 'plan') renderPlan();
+});
+showTab('t1');
 // ===== Δίφθογγοι (καρτέλα 6) και δίψηφα σύμφωνα (καρτέλα 7) =====
 const DIG = {
   vd: ['αι', 'ει', 'οι', 'υι', 'ου'],
@@ -955,6 +1045,7 @@ function renderDigTab(cfg) {
   rows.forEach(r => {
     const row = document.createElement('div');
     row.className = 'word';
+    row.appendChild(speakBtn(r.map(x => x.t).join('')));
     r.forEach(x => {
       if (!x.g) { row.appendChild(makeBox(x.t)); return; }
       const d = document.createElement('div');
