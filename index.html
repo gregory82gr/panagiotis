@@ -706,6 +706,28 @@
     .mult td, .mult th { width: 28px; height: 28px; font-size: 13px; }
   }
   @media print { .opgrid { gap: 8mm 12mm; } .eqn .stp, .eqn .say { display: none !important; } }
+  /* ===== Βεδικά μαθηματικά (αριθμοί 12–14) ===== */
+  .vstage { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 18px 28px; align-items: start; }
+  .vsvg { width: 100%; height: auto; background: #fff; border: 2px solid var(--line); border-radius: 16px; display: block; }
+  .vsvg text { font-family: Arial, sans-serif; }
+  .vctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+  .vctl .btn { height: 40px; padding: 0 14px; }
+  .vdots { display: inline-flex; gap: 6px; margin-left: 6px; }
+  .vdots i { width: 10px; height: 10px; border-radius: 50%; background: #dadce0; }
+  .vdots i.on { background: var(--p); }
+  .vstep { background: var(--bg); border-left: 5px solid var(--vc, var(--p)); border-radius: 10px; padding: 12px 16px; font-size: 19px; line-height: 1.55; min-height: 96px; }
+  .vstep b.k { display: block; font-size: 14px; color: var(--vc, var(--pd)); text-transform: none; margin-bottom: 4px; }
+  .vwhy { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 16px; line-height: 1.6; }
+  .vwhy h3 { margin: 0 0 6px; font-size: 16px; color: var(--pd); }
+  .vgrid { border-collapse: separate; border-spacing: 4px; margin: 8px 0; font-size: 18px; }
+  .vgrid th { font-weight: bold; color: #555; padding: 4px 8px; }
+  .vgrid td { min-width: 70px; height: 46px; text-align: center; border-radius: 8px; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .vgrid td.g { background: #e6f4ea; color: #1e7a46; } .vgrid td.b { background: #e8f0fe; color: #174ea6; } .vgrid td.o { background: #fff4e6; color: #b04a00; }
+  .vsvg .vhl { animation: vfade .35s ease-out both; }
+  @keyframes vfade { from { opacity: 0; } }
+  .vnote { font-size: 14px; color: #555; margin-top: 10px; }
+  @media (max-width: 760px) { .vstage { grid-template-columns: 1fr; } .vstep { font-size: 17px; } }
+  @media print { .vstage { grid-template-columns: 1fr 1fr; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -764,10 +786,14 @@
   <button data-group="num" data-sub="ops" data-tab="n9">9. Αφαίρεση</button>
   <button data-group="num" data-sub="ops" data-tab="n10">10. Πολλαπλασιασμός</button>
   <button data-group="num" data-sub="ops" data-tab="n11">11. Διαίρεση</button>
+  <button data-group="num" data-sub="vedic" data-tab="n12">12. Κάθετα και χιαστί</button>
+  <button data-group="num" data-sub="vedic" data-tab="n13">13. Κοντά στο 10 και στο 100</button>
+  <button data-group="num" data-sub="vedic" data-tab="n14">14. Γρήγορα κόλπα</button>
   <button data-group="num" data-sub="nplan" data-tab="n6">🎓 Μαθήματα αριθμών</button>
   <button data-group="info" data-sub="sci" data-tab="brain">🧠 Ζωντανός εγκέφαλος</button>
   <button data-group="info" data-sub="sci" data-tab="why">💡 Γιατί κουτάκια;</button>
   <button data-group="info" data-sub="sci" data-tab="n7">🔢 Γιατί έτσι οι αριθμοί;</button>
+  <button data-group="info" data-sub="sci" data-tab="vedic">🧮 Βεδικά μαθηματικά</button>
   <button data-group="info" data-sub="guide" data-tab="help">❓ Βοήθεια</button>
   <button data-group="info" data-sub="about" data-tab="bio">👤 Βιογραφικό</button>
   <button data-group="info" data-sub="about" data-tab="privacy">🔒 Απόρρητο</button>
@@ -1027,8 +1053,8 @@
         <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες. Στο κινητό βρίσκονται στη μπάρα στο κάτω μέρος της οθόνης.</li>
         <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Ασκήσεις · Δίφθογγοι &amp; δίψηφα · Προχωρημένα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
         <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Ασκήσεις (4, 5) · Δίφθογγοι &amp; δίψηφα (6, 7) · 🚀 Προχωρημένα (8. Σημεία στίξης, 9. Κεφαλαία, 10. Συλλαβές, 11. Ο τόνος) · Μαθήματα (πλάνο 34 μαθημάτων).</li>
-        <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · ➕ Βασικές πράξεις (8. Πρόσθεση, 9. Αφαίρεση, 10. Πολλαπλασιασμός, 11. Διαίρεση) · Μαθήματα αριθμών.</li>
-        <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
+        <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · ➕ Βασικές πράξεις (8. Πρόσθεση, 9. Αφαίρεση, 10. Πολλαπλασιασμός, 11. Διαίρεση) · 🧮 Βεδικά μαθηματικά (12. Κάθετα και χιαστί, 13. Κοντά στο 10 και στο 100, 14. Γρήγορα κόλπα) · Μαθήματα αριθμών.</li>
+        <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;, Βεδικά μαθηματικά) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
         <li>Η εφαρμογή θυμάται σε ποια καρτέλα ήσασταν σε κάθε ενότητα, οπότε όταν επιστρέφετε συνεχίζετε από εκεί.</li>
       </ul>
 
@@ -1195,6 +1221,16 @@
         <li><b>Εύρος</b>: ως το 5, 10, 20 ή 100 για πρόσθεση και αφαίρεση· προπαίδεια ως το 5, ως το 10 ή μόνο ενός αριθμού για πολλαπλασιασμό και διαίρεση.</li>
       </ul>
 
+      <h3 id="h-vedic">🧮 Βεδικά μαθηματικά (καρτέλες 12 έως 14 των αριθμών)</h3>
+      <ul>
+        <li>Γρήγορες μέθοδοι πολλαπλασιασμού, για παιδιά που ήδη ξέρουν την προπαίδεια (περίπου από τη Γ΄–Δ΄ τάξη), ως εμπλουτισμός. Την ιστορία τους και τι λέει η επιστήμη θα τα βρείτε στις Πληροφορίες → «🧮 Βεδικά μαθηματικά».</li>
+        <li><b>12. Κάθετα και χιαστί</b>: πολλαπλασιασμός διψήφιων σε μία γραμμή, σε 3 χρωματιστά βήματα (πράσινο, μπλε, πορτοκαλί). Επιλέξτε «χωρίς» ή «με κρατούμενα».</li>
+        <li><b>13. Κοντά στο 10 και στο 100</b>: πολλαπλασιασμός με όσα «λείπουν» ως το 10 ή το 100 (π.χ. 8 × 7, 97 × 96).</li>
+        <li><b>14. Γρήγορα κόλπα</b>: × 11 και τετράγωνα αριθμών που τελειώνουν σε 5 (π.χ. 35 × 35).</li>
+        <li><b>👀 Δες</b>: πατήστε «▶» για κάθε βήμα, «◀» για πίσω και «⏩» για όλα μαζί. Γράψτε δικούς σας αριθμούς ή πατήστε «🎲 Νέα πράξη». Το κουτί «🤔 Γιατί δουλεύει;» εξηγεί τη μέθοδο με απλά μαθηματικά.</li>
+        <li><b>✏️ Άσκηση</b>: 10 πράξεις για την οθόνη ή για εκτύπωση. Η σωστή απάντηση γίνεται πράσινη.</li>
+      </ul>
+
       <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
       <ul>
         <li>Για άδειο φύλλο εργασίας, πατήστε πρώτα «Σβήσε ό,τι γράφτηκε».</li>
@@ -1336,6 +1372,82 @@
     </div>
     <p class="hint noprint advhint" id="n11hint"></p>
     <div class="sheet"><h2 class="title" id="n11title"></h2><div id="n11out"></div></div>
+  </section>
+  <section id="n12" class="vsec">
+    <div class="noprint advbar">
+      <div class="advseg vseg" data-for="n12" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="vRange" data-tab="n12"><option value="easy">χωρίς κρατούμενα</option><option value="carry">με κρατούμενα</option></select></label>
+      <button class="btn outline vNew" data-tab="n12">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n12hint"></p>
+    <div class="sheet"><h2 class="title" id="n12title"></h2><div id="n12out"></div></div>
+  </section>
+  <section id="n13" class="vsec">
+    <div class="noprint advbar">
+      <div class="advseg vseg" data-for="n13" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="vRange" data-tab="n13"><option value="10">κοντά στο 10 (6 έως 9)</option><option value="100">κοντά στο 100 (91 έως 99)</option></select></label>
+      <button class="btn outline vNew" data-tab="n13">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n13hint"></p>
+    <div class="sheet"><h2 class="title" id="n13title"></h2><div id="n13out"></div></div>
+  </section>
+  <section id="n14" class="vsec">
+    <div class="noprint advbar">
+      <div class="advseg vseg" data-for="n14" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="vRange" data-tab="n14"><option value="x11">× 11</option><option value="sq5">τετράγωνα που τελειώνουν σε 5</option></select></label>
+      <button class="btn outline vNew" data-tab="n14">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n14hint"></p>
+    <div class="sheet"><h2 class="title" id="n14title"></h2><div id="n14out"></div></div>
+  </section>
+  <section id="vedic">
+    <article class="sheet biotext why">
+      <h2>🧮 Βεδικά μαθηματικά: ιστορία και επιστήμη</h2>
+      <p class="hint">Τι είναι, από πού προέρχονται πραγματικά και τι λέει η επιστήμη για τον εγκέφαλο. Για εκπαιδευτικούς και γονείς.</p>
+
+      <h3>1. Τι λέμε «βεδικά μαθηματικά»</h3>
+      <p>Με αυτό το όνομα κυκλοφορεί μια συλλογή από γρήγορες μεθόδους νοερού υπολογισμού, οργανωμένη γύρω από <b>16 σύντομα «σούτρα»</b> (αποφθέγματα), όπως το «κάθετα και χιαστί» (Ūrdhva-tiryagbhyām) ή το «όλα από το 9 και το τελευταίο από το 10» (Nikhilam). Στην εφαρμογή θα βρείτε τρεις από αυτές: στις καρτέλες 12, 13 και 14 των Αριθμών.</p>
+
+      <h3>2. Από πού προέρχονται πραγματικά</h3>
+      <p>Οι μέθοδοι προέρχονται από το βιβλίο <i>Vedic Mathematics</i> του Ινδού μοναχού <b>Bharati Krishna Tirthaji</b> (1884–1960), που εκδόθηκε το <b>1965</b>, μετά τον θάνατό του. Ο συγγραφέας υποστήριζε ότι τα σούτρα βρίσκονται σε ένα παράρτημα της Atharva Veda, ενός από τα αρχαία ιερά κείμενα της Ινδίας.</p>
+      <p>Κανείς όμως δεν βρήκε ποτέ αυτά τα σούτρα στις Βέδες. Το παραδέχεται και ο ίδιος ο επιμελητής της έκδοσης, V. S. Agrawala, στον πρόλογο: δεν υπάρχουν στις γνωστές εκδοχές της Atharva Veda. Ο μαθηματικός <b>S. G. Dani</b> (1993) έδειξε ότι οι μέθοδοι είναι νεότερες και ότι η γλώσσα των σούτρα δεν είναι βεδική. Με απλά λόγια: είναι <b>έξυπνες μέθοδοι του 20ού αιώνα</b>, όχι αρχαία γνώση.</p>
+
+      <h3>3. Η πραγματική κληρονομιά της Ινδίας</h3>
+      <p>Αυτό δεν μειώνει καθόλου την ινδική συμβολή στα μαθηματικά, που είναι τεράστια και πραγματική (Plofker, 2009):</p>
+      <ul>
+        <li>Τα <b>Śulba-sūtras</b> (περίπου 800–200 π.Χ.) περιέχουν γεωμετρία για την κατασκευή βωμών.</li>
+        <li>Στην Ινδία γεννήθηκε το <b>δεκαδικό σύστημα θέσης με το μηδέν</b>, αυτό που χρησιμοποιούμε σήμερα. Ο <b>Brahmagupta</b> το <b>628 μ.Χ.</b> έγραψε κανόνες για πράξεις με το μηδέν.</li>
+        <li>Τα «ινδικά ψηφία» πέρασαν στον αραβικό κόσμο (al-Khwārizmī, 9ος αιώνας) και από εκεί στην Ευρώπη με το <i>Liber Abaci</i> του <b>Fibonacci</b> (1202). Γι’ αυτό τα λέμε σήμερα «αραβικά».</li>
+      </ul>
+      <p>Δηλαδή, κάθε φορά που ένα παιδί γράφει «305», χρησιμοποιεί την πραγματική ινδική εφεύρεση.</p>
+
+      <h3>4. Γιατί οι μέθοδοι δουλεύουν</h3>
+      <p>Οι μέθοδοι είναι μαθηματικά σωστές, και αυτό είναι το πιο ενδιαφέρον τους. Δεν είναι «μαγικά κόλπα»: όλες στηρίζονται στο <b>σύστημα θέσης</b> και στην <b>επιμεριστική ιδιότητα</b>. Για παράδειγμα, το «κάθετα και χιαστί» είναι ο ίδιος πολλαπλασιασμός με τον σχολικό, οργανωμένος αλλιώς: (20 + 3) × (10 + 2) = 200 + 40 + 30 + 6. Παρόμοιες μέθοδοι υπάρχουν και σε άλλους πολιτισμούς, όπως ο «πολλαπλασιασμός πλέγματος» της μεσαιωνικής Ευρώπης και του αραβικού κόσμου. Γι’ αυτό κάθε καρτέλα έχει και το κουτί «🤔 Γιατί δουλεύει;».</p>
+
+      <h3>5. Επηρεάζουν τη λειτουργία του εγκεφάλου;</h3>
+      <p>Στο διαδίκτυο θα διαβάσετε ότι τα βεδικά μαθηματικά «αναπτύσσουν και τα δύο ημισφαίρια» ή «ενεργοποιούν όλο τον εγκέφαλο». <b>Δεν βρήκαμε αξιόπιστες, ελεγχόμενες μελέτες</b> που να δείχνουν κάποιο ιδιαίτερο αποτέλεσμα των βεδικών μεθόδων στον εγκέφαλο.</p>
+      <p>Τι ξέρουμε πραγματικά: η εξάσκηση στον υπολογισμό αλλάζει τον τρόπο που ο εγκέφαλος λύνει τις πράξεις. Σε μελέτη με λειτουργική μαγνητική τομογραφία (Delazer κ.ά., 2003), μετά από εξάσκηση σε δύσκολους πολλαπλασιασμούς ο εγκέφαλος σταμάτησε να «υπολογίζει» με κόπο και άρχισε να <b>ανακαλεί</b> τα αποτελέσματα από τη μνήμη, με περισσότερη δραστηριότητα στην αριστερή γωνιώδη έλικα. Αυτό όμως ισχύει για κάθε συστηματική εξάσκηση, όχι ειδικά για τις βεδικές μεθόδους.</p>
+      <p>Τα πραγματικά οφέλη που μπορούμε να περιμένουμε είναι πιο απλά, αλλά πολύτιμα: ευχέρεια στον νοερό υπολογισμό, ευελιξία (το παιδί βλέπει ότι μια πράξη λύνεται με πολλούς τρόπους) και χαρά, όταν ένα «κόλπο» βγάζει γρήγορα το σωστό αποτέλεσμα. Ο κίνδυνος είναι ένας: <b>κόλπα χωρίς κατανόηση</b>. Το παιδί που ξέρει μόνο μηχανικά βήματα ξεχνάει εύκολα και δεν μπορεί να τα προσαρμόσει.</p>
+
+      <h3>6. Πώς να τα χρησιμοποιήσετε</h3>
+      <ul>
+        <li>Για παιδιά που <b>ήδη ξέρουν την προπαίδεια</b> και τον κάθετο πολλαπλασιασμό, περίπου από τη Γ΄–Δ΄ τάξη, ως <b>εμπλουτισμό</b>, όχι ως αντικατάσταση της σχολικής μεθόδου.</li>
+        <li>Πρώτα το «👀 Δες» βήμα βήμα, μετά το «🤔 Γιατί δουλεύει;», και μόνο στο τέλος η «✏️ Άσκηση».</li>
+        <li>Ζητήστε από το παιδί να ελέγξει το αποτέλεσμα και με τον τρόπο του σχολείου. Έτσι οι δύο μέθοδοι στηρίζουν η μία την άλλη.</li>
+        <li>Μην τα παρουσιάζετε ως «αρχαία μυστική γνώση». Η αληθινή ιστορία, το μηδέν και το σύστημα θέσης, είναι πιο εντυπωσιακή.</li>
+      </ul>
+
+      <h3>Βιβλιογραφία</h3>
+      <ul class="refs">
+        <li>Dani, S. G. (1993). Myths and reality: On “Vedic mathematics”. <i>Frontline</i>, 22 Οκτωβρίου και 5 Νοεμβρίου 1993.</li>
+        <li>Delazer, M., Domahs, F., Bartha, L., Brenneis, C., Lochy, A., Trieb, T., &amp; Benke, T. (2003). Learning complex arithmetic: An fMRI study. <i>Cognitive Brain Research</i>, 18(1), 76–88.</li>
+        <li>Plofker, K. (2009). <i>Mathematics in India</i>. Princeton: Princeton University Press.</li>
+        <li>Tirthaji, B. K. (1965). <i>Vedic Mathematics</i> (V. S. Agrawala, Ed.). Varanasi.</li>
+      </ul>
+    </article>
   </section>
   <section id="n6">
     <div class="sheet biotext" style="max-width:none">
@@ -1791,7 +1903,7 @@ function updateHeads() {
   if (!$('headOn').checked) return;
   const name = $('studentName').value.trim();
   const today = new Date().toLocaleDateString('el-GR');
-  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'n5', 'n8', 'n9', 'n10', 'n11'].forEach(id => {
+  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'n5', 'n8', 'n9', 'n10', 'n11', 'n12', 'n13', 'n14'].forEach(id => {
     const sheet = $(id).querySelector('.sheet');
     if (!sheet) return;
     const h = document.createElement('div');
@@ -2038,7 +2150,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 // ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
 const SUBS = {
   words: [['basic', '🔤', 'Βασικά'], ['ex', '✏️', 'Ασκήσεις'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['adv', '🚀', 'Προχωρημένα'], ['plan', '🎓', 'Μαθήματα']],
-  num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['ops', '➕', 'Βασικές πράξεις'], ['nplan', '🎓', 'Μαθήματα']],
+  num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['ops', '➕', 'Βασικές πράξεις'], ['vedic', '🧮', 'Βεδικά μαθηματικά'], ['nplan', '🎓', 'Μαθήματα']],
   info: [['sci', '🔬', 'Η επιστήμη'], ['guide', '❓', 'Οδηγίες'], ['about', '👤', 'Σχετικά']]
 };
 const lastInGroup = {}, lastInSub = {};
@@ -2085,7 +2197,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
-  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   fitBoxes();
@@ -3943,6 +4055,214 @@ OP_TABS.forEach(renderOpTab);
 // από τα μαθήματα αριθμών
 function opLesson(t, o) { Object.assign(opSt[t], o, { cur: null }); opSave(t); renderOpTab(t); }
 
+// ===== Βεδικά μαθηματικά: κάθετα και χιαστί (12), κοντά στο 10/100 (13), γρήγορα κόλπα (14) =====
+const V_TABS = ['n12', 'n13', 'n14'];
+const VC = { g: '#1e8e3e', b: '#1a73e8', o: '#e8590c', k: '#333' };
+const vSt = {};
+V_TABS.forEach(t => { const s = JSON.parse(localStorage.getItem('gk_v_' + t) || '{}');
+  vSt[t] = Object.assign({ mode: 'see', range: { n12: 'carry', n13: '10', n14: 'x11' }[t] }, s, { k: 0 }); });
+const vSave = t => { const { mode, range } = vSt[t]; localStorage.setItem('gk_v_' + t, JSON.stringify({ mode, range })); };
+const vT = (x, y, s, col, size, anchor, cls) => `<text${cls ? ` class="${cls}"` : ''} x="${x}" y="${y}" font-size="${size || 56}" text-anchor="${anchor || 'middle'}" fill="${col || VC.k}" font-weight="bold">${s}</text>`;
+const vC = (x, y, col) => `<circle class="vhl" cx="${x}" cy="${y - 20}" r="30" fill="${col}" fill-opacity=".16"/>`;
+const vL = (x1, y1, x2, y2, col, dash) => `<line class="vhl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="5" stroke-linecap="round"${dash ? ' stroke-dasharray="8 7"' : ''}/>`;
+const pad2 = n => String(n).padStart(2, '0');
+const V = {
+  n12: {
+    title: { see: 'Κάθετα και χιαστί: πολλαπλασιασμός σε μία γραμμή', do: 'Πολλαπλασίασε κάθετα και χιαστί' },
+    fields: () => [['x', 11, 99], ['y', 11, 99]], sign: '×',
+    gen(r) { for (let i = 0; i < 500; i++) { const x = rnd(11, 99), y = rnd(11, 99), c = this.calc({ x, y });
+        if (x % 10 && y % 10 && (r === 'easy' ? (c.k1 === 0 && c.k2 === 0 && c.s3 < 10) : (c.k1 + c.k2 > 0))) return { x, y }; } return { x: 23, y: 12 }; },
+    calc({ x, y }) { const a = Math.floor(x / 10), b = x % 10, c = Math.floor(y / 10), d = y % 10, s1 = b * d, u = s1 % 10, k1 = Math.floor(s1 / 10),
+      s2 = a * d + b * c + k1, t = s2 % 10, k2 = Math.floor(s2 / 10), s3 = a * c + k2; return { a, b, c, d, s1, u, k1, s2, t, k2, s3, r: x * y }; },
+    ans: p => p.x * p.y, label: p => `${p.x} × ${p.y}`, steps: () => 4,
+    draw(p, k) {
+      const q = this.calc(p), Y1 = 95, Y2 = 180, R = 290; let h = '';
+      if (k === 1) h += vC(260, Y1, VC.g) + vC(260, Y2, VC.g) + vL(260, Y1 + 10, 260, Y2 - 50, VC.g);
+      if (k === 2) h += [180, 260].map(x => vC(x, Y1, VC.b) + vC(x, Y2, VC.b)).join('') + vL(185, Y1 + 10, 255, Y2 - 50, VC.b) + vL(255, Y1 + 10, 185, Y2 - 50, VC.b);
+      if (k === 3) h += vC(180, Y1, VC.o) + vC(180, Y2, VC.o) + vL(180, Y1 + 10, 180, Y2 - 50, VC.o);
+      h += vT(180, Y1, q.a) + vT(260, Y1, q.b) + vT(180, Y2, q.c) + vT(260, Y2, q.d) + vT(95, Y2, '×', '#555', 46);
+      h += `<line x1="70" y1="208" x2="300" y2="208" stroke="#333" stroke-width="3"/>`;
+      if (k >= 1) h += vT(260, R, q.u, VC.g, 56, 'middle', k === 1 ? 'vhl' : '');
+      if (k >= 2) { h += vT(180, R, q.t, VC.b, 56, 'middle', k === 2 ? 'vhl' : ''); if (q.k1) h += vT(180, 234, '+' + q.k1, VC.g, 20); }
+      if (k >= 3) { h += vT(q.s3 > 9 ? 142 : 100, R, q.s3, VC.o, 56, q.s3 > 9 ? 'end' : 'middle', k === 3 ? 'vhl' : ''); if (q.k2) h += vT(q.s3 > 9 ? 112 : 100, 234, '+' + q.k2, VC.b, 20); }
+      return `<svg class="vsvg" viewBox="0 0 340 320" role="img" aria-label="${p.x} × ${p.y}">${h}</svg>`;
+    },
+    text(p, k) {
+      const q = this.calc(p);
+      return [
+        ['', VC.k, `Πολλαπλασιάζουμε ${p.x} × ${p.y} σε μία γραμμή, από τα δεξιά προς τα αριστερά, σε 3 βήματα.`],
+        ['Βήμα 1 · κάθετα δεξιά (μονάδες)', VC.g, `${q.b} × ${q.d} = ${q.s1}. ` + (q.k1 ? `Γράφω <b>${q.u}</b> και κρατώ <b>${q.k1}</b>.` : `Γράφω <b>${q.u}</b>.`)],
+        ['Βήμα 2 · χιαστί (δεκάδες)', VC.b, `${q.a} × ${q.d} + ${q.b} × ${q.c} = ${q.a * q.d} + ${q.b * q.c} = ${q.a * q.d + q.b * q.c}` + (q.k1 ? `, και το κρατούμενο ${q.k1}: ${q.s2}` : '') + '. ' + (q.k2 ? `Γράφω <b>${q.t}</b> και κρατώ <b>${q.k2}</b>.` : `Γράφω <b>${q.t}</b>.`)],
+        ['Βήμα 3 · κάθετα αριστερά (εκατοντάδες)', VC.o, `${q.a} × ${q.c} = ${q.a * q.c}` + (q.k2 ? `, και το κρατούμενο ${q.k2}: ${q.s3}` : '') + `. Γράφω <b>${q.s3}</b>.`],
+        ['Αποτέλεσμα', VC.g, `${p.x} × ${p.y} = <b>${q.r}</b>. Σε μία γραμμή, χωρίς ενδιάμεσες σειρές!`]][k];
+    },
+    why(p) {
+      const q = this.calc(p), A = q.a * 10, C = q.c * 10;
+      return `<h3>🤔 Γιατί δουλεύει;</h3>Χωρίζουμε σε δεκάδες και μονάδες: ${p.x} = ${A} + ${q.b} και ${p.y} = ${C} + ${q.d}. Το ορθογώνιο ${p.x} × ${p.y} κόβεται σε 4 κομμάτια:
+        <table class="vgrid"><tr><th>×</th><th>${A}</th><th>${q.b}</th></tr><tr><th>${C}</th><td class="o">${A * C}</td><td class="b">${q.b * C}</td></tr><tr><th>${q.d}</th><td class="b">${A * q.d}</td><td class="g">${q.b * q.d}</td></tr></table>
+        Το «κάθετα δεξιά» είναι το <b style="color:${VC.g}">πράσινο</b> κομμάτι, το «χιαστί» τα δύο <b style="color:${VC.b}">μπλε</b> και το «κάθετα αριστερά» το <b style="color:${VC.o}">πορτοκαλί</b>: ${A * C} + ${q.b * C} + ${A * q.d} + ${q.b * q.d} = ${q.r}. Είναι ο ίδιος πολλαπλασιασμός με τον δικό μας, απλώς οργανωμένος αλλιώς.`;
+    }
+  },
+  n13: {
+    title: { see: 'Κοντά στο 10 και στο 100: με όσα «λείπουν»', do: 'Πολλαπλασίασε με όσα λείπουν' },
+    fields: r => r === '100' ? [['x', 91, 99], ['y', 91, 99]] : [['x', 6, 9], ['y', 6, 9]], sign: '×',
+    gen(r) { return r === '100' ? { x: rnd(91, 99), y: rnd(91, 99) } : { x: rnd(6, 9), y: rnd(6, 9) }; },
+    calc({ x, y }) { const B = x > 10 ? 100 : 10, da = B - x, db = B - y, left = x - db, right = da * db; return { B, da, db, left, right, r: x * y }; },
+    ans: p => p.x * p.y, label: p => `${p.x} × ${p.y}`, steps: () => 4,
+    draw(p, k) {
+      const q = this.calc(p), Y1 = 105, Y2 = 190, R = 290; let h = '';
+      h += vT(130, 42, 'αριθμός', '#666', 16) + vT(272, 42, `λείπουν ως το ${q.B}`, '#666', 16);
+      if (k === 1) h += vC(272, Y1, VC.o) + vC(272, Y2, VC.o);
+      if (k === 2) h += vC(130, Y1, VC.b) + vC(272, Y2, VC.b) + vL(245, Y2 - 30, 160, Y1 - 12, VC.b, 1);
+      if (k === 3) h += vC(272, Y1, VC.g) + vC(272, Y2, VC.g) + vL(272, Y1 + 10, 272, Y2 - 50, VC.g);
+      h += vT(130, Y1, p.x) + vT(130, Y2, p.y) + vT(50, Y2, '×', '#555', 46);
+      if (k >= 1) h += vT(272, Y1, '−' + q.da, VC.o, 46) + vT(272, Y2, '−' + q.db, VC.o, 46);
+      h += `<line x1="30" y1="216" x2="330" y2="216" stroke="#333" stroke-width="3"/>`;
+      if (k >= 2) h += vT(130, R, q.left, VC.b, 56, 'middle', k === 2 ? 'vhl' : '') + vT(203, R - 4, '|', '#aaa', 50);
+      if (k >= 3) h += vT(272, R, q.B === 100 ? pad2(q.right) : q.right, VC.g, 56, 'middle', k === 3 ? 'vhl' : '');
+      if (k >= 4) h += vT(180, 345, '= ' + q.r, '#1e7a46', 40, 'middle', 'vhl');
+      return `<svg class="vsvg" viewBox="0 0 360 365" role="img" aria-label="${p.x} × ${p.y}">${h}</svg>`;
+    },
+    text(p, k) {
+      const q = this.calc(p);
+      const r3 = q.B === 100 ? (q.right < 10 ? `, που γράφεται με δύο ψηφία: <b>${pad2(q.right)}</b>` : '') + '. Με βάση το 100, το δεξί μέρος έχει πάντα δύο ψηφία.'
+        : q.right >= 10 ? `. Έχει δύο ψηφία, οπότε το ${Math.floor(q.right / 10)} πάει στο αριστερό μέρος: ${q.left} + ${Math.floor(q.right / 10)} = ${q.left + Math.floor(q.right / 10)}, και μένει δεξιά το ${q.right % 10}.` : '.';
+      return [
+        ['', VC.k, `${p.x} × ${p.y}: και οι δύο αριθμοί είναι κοντά στο ${q.B}. Θα το λύσουμε με όσα «λείπουν» ως το ${q.B}.`],
+        [`Βήμα 1 · πόσο λείπει ως το ${q.B};`, VC.o, `Στο ${p.x} λείπουν <b>${q.da}</b> και στο ${p.y} λείπουν <b>${q.db}</b>.`],
+        ['Βήμα 2 · χιαστί (αριστερό μέρος)', VC.b, `${p.x} − ${q.db} = <b>${q.left}</b>. Δοκιμάστε και το άλλο χιαστί: ${p.y} − ${q.da} = ${p.y - q.da}. Βγαίνει πάντα το ίδιο!`],
+        ['Βήμα 3 · κάθετα (δεξί μέρος)', VC.g, `${q.da} × ${q.db} = <b>${q.right}</b>` + r3],
+        ['Αποτέλεσμα', VC.g, `Ενώνω τα δύο μέρη: ${p.x} × ${p.y} = <b>${q.r}</b>.`]][k];
+    },
+    why(p) {
+      const q = this.calc(p);
+      return `<h3>🤔 Γιατί δουλεύει;</h3>${p.x} × ${p.y} = ${q.B} × ${q.left} + ${q.da} × ${q.db} = ${q.B * q.left} + ${q.right} = <b>${q.r}</b>.<br>
+        Το αριστερό μέρος μετράει ${q.B === 10 ? 'δεκάδες' : 'εκατοντάδες'} και το δεξί μονάδες. Ισχύει πάντα, γιατί ${p.x} × ${p.y} = ${q.B} × (${p.x} − ${q.db}) + ${q.da} × ${q.db}: είναι η επιμεριστική ιδιότητα.
+        ${q.B === 10 ? `<p class="vnote">💡 Για την προπαίδεια του 6, 7, 8 και 9 αρκεί το παιδί να ξέρει την προπαίδεια ως το 5 και τους «φίλους του 10».</p>` : ''}`;
+    }
+  },
+  n14: {
+    title: { see: 'Γρήγορα κόλπα', do: 'Λύσε με το κόλπο' },
+    fields: r => r === 'sq5' ? [['x', 15, 95, 10]] : [['x', 11, 99]], sign: '×',
+    gen(r) { return r === 'sq5' ? { x: rnd(1, 9) * 10 + 5 } : { x: rnd(11, 99) }; },
+    sq: p => p.x % 10 === 5 && p.y === undefined,
+    ans: p => p.x * (p.x % 10 === 5 && vSt.n14.range === 'sq5' ? p.x : 11),
+    label: p => vSt.n14.range === 'sq5' ? `${p.x} × ${p.x}` : `${p.x} × 11`,
+    steps: () => vSt.n14.range === 'sq5' ? 3 : 4,
+    draw(p, k) {
+      let h = '';
+      if (vSt.n14.range === 'sq5') {
+        const n = Math.floor(p.x / 10), L = n * (n + 1);
+        h += vT(180, 62, `${p.x} × ${p.x}`, '#333', 42);
+        if (k >= 1) h += vT(196, 180, '25', VC.g, 64, 'start', k === 1 ? 'vhl' : '');
+        if (k >= 2) h += vT(188, 180, L, VC.b, 64, 'end', k === 2 ? 'vhl' : '');
+        if (k === 2) h += vT(180, 235, `${n} × ${n + 1}`, VC.b, 24);
+        if (k >= 3) h += vT(180, 290, '= ' + p.x * p.x, '#1e7a46', 44, 'middle', 'vhl');
+      } else {
+        const a = Math.floor(p.x / 10), b = p.x % 10, s = a + b;
+        h += vT(180, 62, `${p.x} × 11`, '#333', 42);
+        if (k >= 1) { h += vT(90, 180, k >= 3 && s >= 10 ? a + 1 : a, k >= 3 && s >= 10 ? VC.o : VC.k, 64) + vT(270, 180, b, VC.k, 64);
+          if (k === 1) h += `<rect class="vhl" x="146" y="120" width="68" height="76" rx="12" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="8 6"/>`; }
+        if (k >= 2) { h += vT(180, 180, k >= 3 ? s % 10 : s, VC.b, 64, 'middle', k === 2 ? 'vhl' : '');
+          if (k === 2) h += `<path class="vhl" d="M100,118 Q140,80 168,112" fill="none" stroke="${VC.b}" stroke-width="4"/><path class="vhl" d="M260,118 Q220,80 192,112" fill="none" stroke="${VC.b}" stroke-width="4"/>`; }
+        if (k >= 4) h += vT(180, 290, '= ' + p.x * 11, '#1e7a46', 44, 'middle', 'vhl');
+      }
+      return `<svg class="vsvg" viewBox="0 0 360 320" role="img" aria-label="${this.label(p)}">${h}</svg>`;
+    },
+    text(p, k) {
+      if (vSt.n14.range === 'sq5') {
+        const n = Math.floor(p.x / 10), L = n * (n + 1);
+        return [['', VC.k, `${p.x} × ${p.x}: ένας αριθμός που τελειώνει σε 5, επί τον εαυτό του.`],
+          ['Βήμα 1 · το τέλος', VC.g, `Το αποτέλεσμα τελειώνει πάντα σε <b>25</b>, γιατί 5 × 5 = 25.`],
+          ['Βήμα 2 · η αρχή', VC.b, `Παίρνω τις δεκάδες (${n}) και τις πολλαπλασιάζω με τον επόμενο αριθμό: ${n} × ${n + 1} = <b>${L}</b>.`],
+          ['Αποτέλεσμα', VC.g, `Ενώνω: ${L} και 25 → <b>${p.x * p.x}</b>.`]][k];
+      }
+      const a = Math.floor(p.x / 10), b = p.x % 10, s = a + b;
+      return [['', VC.k, `${p.x} × 11: ένα κόλπο για κάθε διψήφιο αριθμό.`],
+        ['Βήμα 1 · ανοίγω τον αριθμό', VC.k, `Χωρίζω το ${p.x} στα δύο: <b>${a}</b> … <b>${b}</b>. Στη μέση θα μπει ένα νέο ψηφίο.`],
+        ['Βήμα 2 · στη μέση το άθροισμα', VC.b, `${a} + ${b} = <b>${s}</b>.` + (s >= 10 ? ' Έχει δύο ψηφία!' : '')],
+        ['Βήμα 3 · κρατούμενο;', VC.o, s >= 10 ? `Γράφω στη μέση το ${s % 10} και το 1 πάει αριστερά: ${a} + 1 = <b>${a + 1}</b>.` : 'Δεν υπάρχει κρατούμενο, οπότε τελειώσαμε.'],
+        ['Αποτέλεσμα', VC.g, `${p.x} × 11 = <b>${p.x * 11}</b>.`]][k];
+    },
+    why(p) {
+      if (vSt.n14.range === 'sq5') { const n = Math.floor(p.x / 10);
+        return `<h3>🤔 Γιατί δουλεύει;</h3>Αν «πάρω» 5 από τον έναν αριθμό και τα «δώσω» στον άλλον, έχω ${p.x - 5} × ${p.x + 5} = ${(p.x - 5) * (p.x + 5)}, δηλαδή ${n} × ${n + 1} εκατοντάδες. Το γινόμενο όμως μίκρυνε ακριβώς κατά 5 × 5 = 25, γι’ αυτό τα προσθέτουμε: ${(p.x - 5) * (p.x + 5)} + 25 = <b>${p.x * p.x}</b>.`; }
+      return `<h3>🤔 Γιατί δουλεύει;</h3>${p.x} × 11 = ${p.x} × 10 + ${p.x} = ${p.x * 10} + ${p.x} = <b>${p.x * 11}</b>. Όταν κάνουμε αυτή την πρόσθεση, στη μέση συναντιούνται τα δύο ψηφία του ${p.x}, γι’ αυτό το μεσαίο ψηφίο είναι το άθροισμά τους.`;
+    }
+  }
+};
+function renderVSee(t) {
+  const D = V[t], s = vSt[t], out = $(t + 'out');
+  if (!s.cur) s.cur = D.gen(s.range);
+  const p = s.cur, n = D.steps(p); s.k = Math.max(0, Math.min(s.k, n));
+  out.innerHTML = '';
+  const st = document.createElement('div'); st.className = 'vstage';
+  const L = document.createElement('div'); L.innerHTML = D.draw(p, s.k);
+  const ctl = document.createElement('div'); ctl.className = 'vctl noprint';
+  const mk = (txt, fn, cls, dis) => { const b = document.createElement('button'); b.className = 'btn ' + (cls || 'outline'); b.textContent = txt; b.onclick = fn; b.disabled = !!dis; ctl.appendChild(b); return b; };
+  mk('◀', () => { s.k--; renderVSee(t); }, 'outline', s.k === 0).title = 'Προηγούμενο βήμα';
+  mk(s.k === 0 ? '▶ Ξεκίνα' : s.k < n ? '▶ Επόμενο βήμα' : '↺ Από την αρχή', () => { s.k = s.k < n ? s.k + 1 : 0; renderVSee(t); }, '');
+  mk('⏩', () => { s.k = n; renderVSee(t); }, 'outline', s.k === n).title = 'Όλα τα βήματα';
+  const dots = document.createElement('span'); dots.className = 'vdots';
+  for (let i = 0; i <= n; i++) { const d = document.createElement('i'); if (i === s.k) d.className = 'on'; dots.appendChild(d); }
+  ctl.appendChild(dots);
+  // δικοί μου αριθμοί
+  const own = document.createElement('div'); own.className = 'vctl noprint';
+  own.innerHTML = '<span class="hint">Δικοί σας αριθμοί:</span>';
+  const F = D.fields(s.range), ins = {};
+  F.forEach(([k, mn, mx, stp], i) => {
+    const inp = document.createElement('input'); inp.type = 'number'; inp.min = mn; inp.max = mx; if (stp) inp.step = stp; inp.value = p[k]; inp.style.width = '84px';
+    inp.onchange = () => { const v = Math.round(+inp.value); if (v >= mn && v <= mx && (!stp || (v - mn) % stp === 0)) { s.cur = Object.assign({}, s.cur, { [k]: v }); s.k = 0; renderVSee(t); } else inp.value = p[k]; };
+    ins[k] = inp; if (i) own.append(' × '); own.appendChild(inp);
+  });
+  if (t === 'n14') own.append(s.range === 'sq5' ? ` × ${p.x}` : ' × 11');
+  L.append(ctl, own);
+  const Rt = document.createElement('div');
+  const [key, col, txt] = D.text(p, s.k);
+  const box = document.createElement('div'); box.className = 'vstep'; box.style.setProperty('--vc', col);
+  box.innerHTML = (key ? `<b class="k">${key}</b>` : '') + txt;
+  const why = document.createElement('div'); why.className = 'vwhy'; why.innerHTML = D.why(p);
+  Rt.append(box, why);
+  st.append(L, Rt); out.appendChild(st);
+  advSetHint(t, 'Πατήστε «▶» για να δείτε τη μέθοδο βήμα βήμα. Για παιδιά που ήδη ξέρουν την προπαίδεια (περίπου από τη Γ΄–Δ΄ τάξη), ως εμπλουτισμός δίπλα στην κλασική μέθοδο.');
+}
+function renderVDo(t) {
+  const D = V[t], s = vSt[t], out = $(t + 'out'); out.innerHTML = '';
+  const seen = new Set(), P = [];
+  for (let i = 0; P.length < 10 && i < 300; i++) { const p = D.gen(s.range), key = JSON.stringify(p); if (seen.has(key) && i < 200) continue; seen.add(key); P.push(p); }
+  const g = document.createElement('div'); g.className = 'opgrid'; const inputs = [];
+  P.forEach((p, i) => {
+    const row = document.createElement('div'); row.className = 'oprob';
+    row.innerHTML = `<span class="num">${i + 1}.</span>`;
+    const ex = document.createElement('span'); ex.className = 'oex'; ex.textContent = D.label(p) + ' = ';
+    const inp = document.createElement('input'); inp.className = 'opin'; inp.inputMode = 'numeric'; inp.maxLength = 5; inp.dataset.ans = D.ans(p);
+    inp.style.width = '3.4em'; inp.setAttribute('aria-label', 'Απάντηση'); inputs.push(inp); ex.appendChild(inp);
+    row.appendChild(ex); g.appendChild(row);
+  });
+  out.appendChild(g);
+  const score = () => advScore(t, inputs.filter(x => x.classList.contains('ok')).length, inputs.length);
+  inputs.forEach((inp, k) => inp.addEventListener('input', () => {
+    inp.value = inp.value.replace(/\D/g, ''); const v = inp.value, ans = inp.dataset.ans;
+    inp.classList.remove('ok', 'bad'); if (!v) { score(); return; }
+    if (v === ans) { inp.classList.add('ok'); const nx = inputs.slice(k + 1).find(x => !x.classList.contains('ok')); if (nx) nx.focus(); }
+    else if (v.length >= ans.length) inp.classList.add('bad');
+    score();
+  }));
+  advSetHint(t, 'Το παιδί λύνει με τη μέθοδο, στο χαρτί ή νοερά, και γράφει το αποτέλεσμα. Η σωστή απάντηση γίνεται πράσινη.');
+}
+function renderVTab(t) {
+  const s = vSt[t], sec = $(t);
+  sec.querySelectorAll('.vseg button').forEach(b => { const on = b.dataset.mode === s.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  sec.querySelector('.vRange').value = s.range;
+  sec.querySelector('.vNew').textContent = s.mode === 'see' ? '🎲 Νέα πράξη' : '🔄 Νέο φύλλο';
+  $(t + 'title').textContent = t === 'n14' ? (s.range === 'sq5' ? 'Τετράγωνα που τελειώνουν σε 5' : 'Πολλαπλασιασμός με το 11') + (s.mode === 'do' ? ': άσκηση' : '') : V[t].title[s.mode];
+  if (s.mode === 'see') renderVSee(t); else renderVDo(t);
+}
+document.querySelectorAll('.vseg button').forEach(b => b.onclick = () => { const t = b.parentNode.dataset.for; vSt[t].mode = b.dataset.mode; vSave(t); renderVTab(t); });
+document.querySelectorAll('.vRange').forEach(el => el.onchange = () => { const t = el.dataset.tab; vSt[t].range = el.value; vSt[t].cur = null; vSt[t].k = 0; vSave(t); renderVTab(t); });
+document.querySelectorAll('.vNew').forEach(el => el.onclick = () => { const t = el.dataset.tab; vSt[t].cur = V[t].gen(vSt[t].range); vSt[t].k = 0; renderVTab(t); });
+V_TABS.forEach(renderVTab);
+
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
@@ -3958,7 +4278,7 @@ $('wipeBtn').onclick = () => {
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
   showTab('help');
-  const h = document.getElementById('h-' + (/^n(8|9|10|11)$/.test(cur) ? 'ops' : /^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
+  const h = document.getElementById('h-' + (/^n(8|9|10|11)$/.test(cur) ? 'ops' : /^n1[234]$/.test(cur) ? 'vedic' : /^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
   if (cur !== 'help' && cur !== 'bio') {
     h.scrollIntoView();
     h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
