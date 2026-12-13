@@ -618,6 +618,93 @@
     .advlegend .lg { border-color: #bbb; }
     .toast, .pmpop { display: none !important; }
   }
+  /* ===== Βασικές πράξεις (αριθμοί 8–11) ===== */
+  .opchk { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+  .opchk select { height: 40px; border-radius: 8px; border: 1px solid var(--outline, #79747e); padding: 0 10px; font: inherit; background: #fff; }
+  .opsec.see .doOnly { display: none; }
+  .eqn { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 40px 0 11mm; font-family: Arial, sans-serif; }
+  .eqn .en { position: relative; min-width: 76px; height: 86px; padding: 0 12px; border: 3px solid #333; border-radius: 14px; background: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .eqn .en.a { color: #c0560b; border-color: #e8590c; background: #fff4e6; }
+  .eqn .en.b { color: #1e4fa8; border-color: #1a73e8; background: #e8f0fe; }
+  .eqn .en.c { color: #1e7a46; border-color: #1e8e3e; background: #e6f4ea; }
+  .eqn .en.r { font-size: 34px; min-width: 60px; height: 64px; color: #8a4b00; border-color: #f9ab00; background: #fef7e0; }
+  .eqn .op { font-size: 52px; font-weight: bold; color: #444; }
+  .eqn .rl { font-size: 22px; color: #8a4b00; }
+  .eqn .stp { position: absolute; left: 50%; transform: translateX(-50%); width: 34px; height: 26px; border: 0; border-radius: 13px; background: var(--tab); color: var(--tabtext); font-size: 16px; line-height: 1; cursor: pointer; }
+  .eqn .stp:hover { background: var(--p); color: #fff; }
+  .eqn .stp.up { top: -30px; } .eqn .stp.dn { bottom: -30px; }
+  .eqn .say { margin-left: 6px; }
+  .eqn .say .speak { --box: 15mm; }
+  .opblk { margin: 0 0 7mm; }
+  .opblk > h3 { margin: 0 0 8px; font-size: 16px; color: var(--pd); }
+  .opq { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .opq .sign { font-size: 40px; font-weight: bold; color: #555; }
+  .opq .tf { --c: 40px; }
+  .tf .dt.a { background: #e8590c; } .tf .dt.b { background: #1a73e8; }
+  .tf .dt.x { background: #fff; border: 3px solid #e8590c; position: relative; opacity: .75; }
+  .tf .dt.x::after { content: '✕'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #c5221f; font-weight: bold; font-size: calc(var(--c, 40px) * .5); }
+  .opcap { text-align: center; font-size: 17px; color: #333; margin-top: 8px; }
+  .opcap b.a { color: #c0560b; } .opcap b.b { color: #1e4fa8; } .opcap b.c { color: #1e7a46; }
+  .arr { display: inline-grid; gap: 6px 6px; padding: 10px; background: #fff; border: 2px solid var(--line); border-radius: 12px; align-items: center; }
+  .arr i { width: 26px; height: 26px; border-radius: 50%; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .arr i.r0 { background: #e8590c; } .arr i.r1 { background: #f59f00; }
+  .arr span { font-size: 15px; color: #1e7a46; font-weight: bold; padding-left: 8px; min-width: 2.2em; }
+  .plates { display: flex; flex-wrap: wrap; gap: 34px 14px; justify-content: center; align-items: flex-start; padding-bottom: 26px; }
+  .plate { width: 132px; min-height: 132px; border-radius: 50%; background: radial-gradient(circle, #fff 58%, #e8f0fe 60%); border: 3px solid #8ab4f8; display: flex; flex-wrap: wrap;
+    align-content: center; justify-content: center; gap: 5px; padding: 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; }
+  .plate i, .rembox i { width: 18px; height: 18px; border-radius: 50%; background: #e8590c; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plate b { position: absolute; bottom: -26px; left: 0; right: 0; text-align: center; color: #1e7a46; font-size: 18px; }
+  .plates.anim i { animation: dropin .35s both; }
+  @keyframes dropin { from { transform: translateY(-24px) scale(.4); opacity: 0; } }
+  .rembox { min-width: 110px; min-height: 80px; border: 2px dashed #f9ab00; border-radius: 14px; background: #fef7e0; display: flex; flex-wrap: wrap; gap: 5px; padding: 26px 10px 10px; position: relative; align-content: center; justify-content: center; }
+  .rembox::before { content: 'περισσεύει'; position: absolute; top: 4px; left: 0; right: 0; text-align: center; font-size: 13px; color: #8a4b00; }
+  .opline { width: 100%; height: auto; display: block; }
+  .olwrap { overflow-x: auto; }
+  .oprob { flex-wrap: nowrap; } .oprob .oex { flex-shrink: 0; }
+  .opline .hop { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: hopdraw .45s forwards; }
+  .opline .hl { opacity: 0; animation: hopfade .3s forwards; }
+  @keyframes hopdraw { to { stroke-dashoffset: 0; } }
+  @keyframes hopfade { to { opacity: 1; } }
+  @media print { .opline .hop { animation: none; stroke-dashoffset: 0; } .opline .hl { opacity: 1; animation: none; } .plates.anim i { animation: none; } }
+  .optip { background: var(--bg); border-left: 5px solid var(--p); border-radius: 10px; padding: 10px 14px; font-size: 16px; line-height: 1.6; }
+  .optip .say { display: flex; align-items: center; gap: 10px; }
+  .optip .speak { --box: 11mm; margin: 0; }
+  .mult { border-collapse: collapse; margin: 0 auto; font-size: 16px; break-inside: avoid; }
+  .mult td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mult td, .mult th { width: 40px; height: 34px; text-align: center; border: 1px solid var(--line); cursor: pointer; }
+  .mult th { background: var(--tab); color: var(--tabtext); cursor: default; }
+  .mult td.sq { background: #f8f9fa; }
+  .mult td.hl { background: #fef7e0; }
+  .mult td.on { background: #1e8e3e; color: #fff; font-weight: bold; }
+  .mult td:hover { outline: 2px solid var(--p); outline-offset: -2px; }
+  .opgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm 10mm; }
+  .oprob { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; break-inside: avoid; }
+  .oprob .num { font-size: 15px; color: #666; min-width: 1.8em; }
+  .oprob .oex { font-family: Arial, sans-serif; font-size: 30px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .opin { width: 2.3em; height: 1.5em; font-family: Arial, sans-serif; font-size: 28px !important; min-height: 0 !important; padding: 0 !important; font-weight: bold; text-align: center; border: 2px solid #333; border-radius: 8px; background: #fff; padding: 0; }
+  .opin:focus { outline: none; background: #fff8d6; }
+  .opin.ok { border-color: #1e8e3e; background: #e6f4ea; color: #1e8e3e; }
+  .opin.bad { border-color: #d93025; background: #fce8e6; color: #d93025; }
+  .oprob .rl { font-size: 18px; color: #8a4b00; }
+  .mini { display: inline-flex; flex-wrap: wrap; gap: 3px; flex: 0 0 140px; width: 140px; align-items: center; align-content: center; }
+  .mini i { width: 10px; height: 10px; border-radius: 50%; background: #e8590c; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mini i.b { background: #1a73e8; } .mini i.x { background: #fff; box-shadow: inset 0 0 0 2px #e8590c; opacity: .6; }
+  .mini i.g { width: 4px; background: transparent; }
+  .mini.grid { display: inline-grid; justify-content: start; }
+  @media (max-width: 600px) {
+    .eqn { gap: 8px; } .eqn .en { min-width: 54px; height: 64px; font-size: 38px; padding: 0 8px; } .eqn .op { font-size: 34px; }
+    .opq .tf { --c: 28px; } .opq .sign { font-size: 30px; }
+    .arr i { width: 18px; height: 18px; } .arr { gap: 4px; }
+    .plate { width: 104px; min-height: 104px; padding: 16px; } .plate i, .rembox i { width: 14px; height: 14px; }
+    .opgrid { grid-template-columns: 1fr; }
+    .oprob .oex { font-size: 24px; }
+    .opline { min-width: 640px; }
+    .mini { flex-basis: 92px; width: 92px; gap: 2px; } .mini i { width: 7px; height: 7px; } .mini i.g { width: 3px; }
+    .opin { font-size: 22px !important; }
+    .mult td, .mult th { width: 28px; height: 28px; font-size: 13px; }
+  }
+  @media print { .opgrid { gap: 8mm 12mm; } .eqn .stp, .eqn .say { display: none !important; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -672,6 +759,10 @@
   <button data-group="num" data-sub="games" data-tab="n2">2. Γρήγορη ματιά</button>
   <button data-group="num" data-sub="games" data-tab="n3">3. Αριθμογραμμή</button>
   <button data-group="num" data-sub="games" data-tab="n4">4. Ποιο είναι περισσότερο;</button>
+  <button data-group="num" data-sub="ops" data-tab="n8">8. Πρόσθεση</button>
+  <button data-group="num" data-sub="ops" data-tab="n9">9. Αφαίρεση</button>
+  <button data-group="num" data-sub="ops" data-tab="n10">10. Πολλαπλασιασμός</button>
+  <button data-group="num" data-sub="ops" data-tab="n11">11. Διαίρεση</button>
   <button data-group="num" data-sub="nplan" data-tab="n6">🎓 Μαθήματα αριθμών</button>
   <button data-group="info" data-sub="sci" data-tab="brain">🧠 Ζωντανός εγκέφαλος</button>
   <button data-group="info" data-sub="sci" data-tab="why">💡 Γιατί κουτάκια;</button>
@@ -744,7 +835,7 @@
       </button>
       <button class="path p3" data-go="plan">
         <span class="pi">🎓</span><b>Έτοιμα μαθήματα</b>
-        <span>34 μαθήματα γραμμάτων και 18 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.</span>
+        <span>34 μαθήματα γραμμάτων και 27 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.</span>
         <i>Πάμε →</i>
       </button>
     </div>
@@ -935,7 +1026,7 @@
         <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες. Στο κινητό βρίσκονται στη μπάρα στο κάτω μέρος της οθόνης.</li>
         <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Ασκήσεις · Δίφθογγοι &amp; δίψηφα · Προχωρημένα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
         <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Ασκήσεις (4, 5) · Δίφθογγοι &amp; δίψηφα (6, 7) · 🚀 Προχωρημένα (8. Σημεία στίξης, 9. Κεφαλαία, 10. Συλλαβές, 11. Ο τόνος) · Μαθήματα (πλάνο 34 μαθημάτων).</li>
-        <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · Μαθήματα αριθμών.</li>
+        <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · ➕ Βασικές πράξεις (8. Πρόσθεση, 9. Αφαίρεση, 10. Πολλαπλασιασμός, 11. Διαίρεση) · Μαθήματα αριθμών.</li>
         <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
         <li>Η εφαρμογή θυμάται σε ποια καρτέλα ήσασταν σε κάθε ενότητα, οπότε όταν επιστρέφετε συνεχίζετε από εκεί.</li>
       </ul>
@@ -1088,8 +1179,19 @@
         <li><b>3. Αριθμογραμμή</b>: το παιδί πατάει πάνω στη γραμμή στη θέση του αριθμού. Ως το 20 ζητείται η ακριβής θέση, ενώ σε μεγάλες γραμμές (π.χ. 0–100) αρκεί να πλησιάσει. Ο αριθμός μπορεί να φαίνεται ως ψηφίο, λέξη ή ποσότητα.</li>
         <li><b>4. Ποιο είναι περισσότερο;</b>: δύο κάρτες, το παιδί πατάει όποια έχει τα περισσότερα (ή τα λιγότερα). Μπορείτε να συγκρίνετε ποσότητες, ψηφία ή ποσότητα με ψηφίο.</li>
         <li><b>5. Κάρτες για κόψιμο</b>: τυπώνει κάρτες ποσότητας, ψηφίου και λέξης για να τις κόψετε και να τις ταιριάξει το παιδί (π.χ. παιχνίδι μνήμης). Έχει γραμμή «Όνομα / Ημερομηνία».</li>
-        <li><b>🎓 Μαθήματα αριθμών</b>: 18 μαθήματα σε 4 ενότητες: Α. μικρές ποσότητες (1–5 και 0) · Β. ως το 10 · Γ. από το 11 ως το 20 (με προσοχή στα «έντεκα» και «δώδεκα») · Δ. δεκάδες ως το 100. Τα κουμπιά βάζουν μόνα τους το σωστό εύρος και ανοίγουν την καρτέλα. Η πρόοδος αποθηκεύεται σε αυτή τη συσκευή.</li>
+        <li><b>🎓 Μαθήματα αριθμών</b>: 27 μαθήματα σε 5 ενότητες: Α. μικρές ποσότητες (1–5 και 0) · Β. ως το 10 · Γ. από το 11 ως το 20 (με προσοχή στα «έντεκα» και «δώδεκα») · Δ. δεκάδες ως το 100 · Ε. βασικές πράξεις. Τα κουμπιά βάζουν μόνα τους το σωστό εύρος και ανοίγουν την καρτέλα. Η πρόοδος αποθηκεύεται σε αυτή τη συσκευή.</li>
         <li>Στον <b>🧠 Ζωντανό εγκέφαλο</b>, στο «Βλέπουμε», υπάρχουν και σενάρια αριθμών: π.χ. βλέπουμε 3 γάτες → ο βρεγματικός λοβός «νιώθει» την ποσότητα → λέμε «τρία» → γράφουμε «3».</li>
+      </ul>
+
+      <h3 id="h-ops">➕ Βασικές πράξεις (καρτέλες 8 έως 11 των αριθμών)</h3>
+      <ul>
+        <li>Πρόσθεση, αφαίρεση, πολλαπλασιασμός και διαίρεση, πάντα με την ίδια σειρά: πρώτα <b>ποσότητες</b> (τελείες), μετά <b>αριθμογραμμή</b>, μετά <b>σύμβολα και λέξεις</b>.</li>
+        <li><b>👀 Δες</b>: μία πράξη σε μεγάλα κουτάκια. Με τα ▲ ▼ αλλάζετε τους αριθμούς και όλη η σελίδα ενημερώνεται. Το 🔊 διαβάζει την πράξη («πέντε συν τρία ίσον οκτώ») και τι σημαίνει. Κάθε πράξη έχει και μια συμβουλή στρατηγικής (φτιάχνω δεκάδα, διπλά, ελέγχω με την αντίστροφη πράξη).</li>
+        <li><b>Πρόσθεση και αφαίρεση</b>: ως το 20 φαίνονται σε πλαίσια δεκάδας (στην αφαίρεση, όσα βγάζουμε διαγράφονται με ✕) και η αριθμογραμμή δείχνει βήματα μπροστά ή πίσω. Ως το 100 φαίνονται ράβδοι δεκάδων και κυβάκια, και η αριθμογραμμή δείχνει ένα άλμα για τις δεκάδες και ένα για τις μονάδες.</li>
+        <li><b>Πολλαπλασιασμός</b>: πίνακας με σειρές από τελείες, με το άθροισμα στο τέλος κάθε σειράς (μέτρημα ανά 4: 4, 8, 12…), άλματα στην αριθμογραμμή και η προπαίδεια. Πατώντας έναν αριθμό της προπαίδειας, τον βλέπετε.</li>
+        <li><b>Διαίρεση</b>: δίκαιη μοιρασιά σε πιάτα. Το «▶ Μοίρασε ξανά ένα-ένα» δείχνει τη μοιρασιά βήμα βήμα. Με το «Με υπόλοιπο», ό,τι περισσεύει μπαίνει σε ξεχωριστό κουτί. Σημειώνουμε τη διαίρεση με «:», όπως στο σχολείο.</li>
+        <li><b>✏️ Άσκηση</b>: φύλλο με 12 πράξεις για την οθόνη ή για εκτύπωση. Μπορείτε να ζητάτε το αποτέλεσμα ή «ό,τι λείπει» (π.χ. 5 + __ = 8), με ή χωρίς μικρή εικόνα δίπλα. Η σωστή απάντηση γίνεται πράσινη. Το «🔄 Νέο φύλλο» φτιάχνει νέες πράξεις.</li>
+        <li><b>Εύρος</b>: ως το 5, 10, 20 ή 100 για πρόσθεση και αφαίρεση· προπαίδεια ως το 5, ως το 10 ή μόνο ενός αριθμού για πολλαπλασιασμό και διαίρεση.</li>
       </ul>
 
       <h3 id="h-print">🖨️ Συμβουλές εκτύπωσης</h3>
@@ -1185,13 +1287,63 @@
     <div class="sheet"><div class="cards" id="n5Cards"></div></div>
   </section>
 
+  <section id="n8" class="opsec" data-op="add">
+    <div class="noprint advbar">
+      <div class="advseg opseg" data-for="n8" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="opRange" data-tab="n8"><option value="5">ως το 5</option><option value="10">ως το 10</option><option value="20">ως το 20</option><option value="100">ως το 100</option></select></label>
+      <label class="opchk doOnly"><select class="opAsk" data-tab="n8"><option value="res">Ζητάμε το αποτέλεσμα</option><option value="mix">Ζητάμε ό,τι λείπει</option></select></label>
+      <label class="opchk doOnly"><input type="checkbox" class="opPics" data-tab="n8" checked> Με εικόνα</label>
+      <button class="btn outline opNew" data-tab="n8">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n8hint"></p>
+    <div class="sheet"><h2 class="title" id="n8title"></h2><div id="n8out"></div></div>
+  </section>
+  <section id="n9" class="opsec" data-op="sub">
+    <div class="noprint advbar">
+      <div class="advseg opseg" data-for="n9" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="opRange" data-tab="n9"><option value="5">ως το 5</option><option value="10">ως το 10</option><option value="20">ως το 20</option><option value="100">ως το 100</option></select></label>
+      <label class="opchk doOnly"><select class="opAsk" data-tab="n9"><option value="res">Ζητάμε το αποτέλεσμα</option><option value="mix">Ζητάμε ό,τι λείπει</option></select></label>
+      <label class="opchk doOnly"><input type="checkbox" class="opPics" data-tab="n9" checked> Με εικόνα</label>
+      <button class="btn outline opNew" data-tab="n9">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n9hint"></p>
+    <div class="sheet"><h2 class="title" id="n9title"></h2><div id="n9out"></div></div>
+  </section>
+  <section id="n10" class="opsec" data-op="mul">
+    <div class="noprint advbar">
+      <div class="advseg opseg" data-for="n10" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="opRange" data-tab="n10"><option value="a5">προπαίδεια ως το 5</option><option value="a10">προπαίδεια ως το 10</option><option value="2">μόνο του 2</option><option value="3">μόνο του 3</option><option value="4">μόνο του 4</option><option value="5">μόνο του 5</option><option value="6">μόνο του 6</option><option value="7">μόνο του 7</option><option value="8">μόνο του 8</option><option value="9">μόνο του 9</option><option value="10">μόνο του 10</option></select></label>
+      <label class="opchk doOnly"><select class="opAsk" data-tab="n10"><option value="res">Ζητάμε το αποτέλεσμα</option><option value="mix">Ζητάμε ό,τι λείπει</option></select></label>
+      <label class="opchk doOnly"><input type="checkbox" class="opPics" data-tab="n10" checked> Με εικόνα</label>
+      <button class="btn outline opNew" data-tab="n10">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n10hint"></p>
+    <div class="sheet"><h2 class="title" id="n10title"></h2><div id="n10out"></div></div>
+  </section>
+  <section id="n11" class="opsec" data-op="div">
+    <div class="noprint advbar">
+      <div class="advseg opseg" data-for="n11" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <label class="opchk"><select class="opRange" data-tab="n11"><option value="a5">προπαίδεια ως το 5</option><option value="a10">προπαίδεια ως το 10</option><option value="2">μόνο του 2</option><option value="3">μόνο του 3</option><option value="4">μόνο του 4</option><option value="5">μόνο του 5</option><option value="6">μόνο του 6</option><option value="7">μόνο του 7</option><option value="8">μόνο του 8</option><option value="9">μόνο του 9</option><option value="10">μόνο του 10</option></select></label>
+      <label class="opchk"><input type="checkbox" class="opRem" data-tab="n11"> Με υπόλοιπο</label>
+      <label class="opchk doOnly"><select class="opAsk" data-tab="n11"><option value="res">Ζητάμε το αποτέλεσμα</option><option value="mix">Ζητάμε ό,τι λείπει</option></select></label>
+      <label class="opchk doOnly"><input type="checkbox" class="opPics" data-tab="n11" checked> Με εικόνα</label>
+      <button class="btn outline opNew" data-tab="n11">🎲 Νέα πράξη</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="n11hint"></p>
+    <div class="sheet"><h2 class="title" id="n11title"></h2><div id="n11out"></div></div>
+  </section>
   <section id="n6">
     <div class="sheet biotext" style="max-width:none">
       <h2>🎓 Πλάνο μαθημάτων αριθμών</h2>
-      <p>Μαθήματα με αργό ρυθμό για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τις μικρές ποσότητες (1, 2, 3) και φτάνουμε ως το 100, συνδέοντας κάθε φορά <b>ποσότητα, ψηφίο και λέξη</b>.</p>
+      <p>Μαθήματα με αργό ρυθμό για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τις μικρές ποσότητες (1, 2, 3), φτάνουμε ως το 100 συνδέοντας κάθε φορά <b>ποσότητα, ψηφίο και λέξη</b>, και καταλήγουμε στις τέσσερις πράξεις.</p>
       <div class="ex" style="font-size:15px;line-height:1.7;margin-bottom:14px;background:var(--bg);border-radius:8px;padding:8px 12px">
         <b>Τι σημαίνει κάθε κουμπί:</b><br>
-        🔢 <b>Δες</b>: ο αριθμός με τρεις μορφές · 👀 <b>Ματιά</b>: πόσα είναι, με μια γρήγορη ματιά · 📏 <b>Γραμμή</b>: βρες τη θέση του στην αριθμογραμμή · ⚖️ <b>Σύγκρινε</b>: ποιο είναι περισσότερο; · ✂️ <b>Κάρτες</b>: τύπωσε κάρτες για κόψιμο και αντιστοίχιση
+        🔢 <b>Δες</b>: ο αριθμός με τρεις μορφές · 👀 <b>Ματιά</b>: πόσα είναι, με μια γρήγορη ματιά · 📏 <b>Γραμμή</b>: βρες τη θέση του στην αριθμογραμμή · ⚖️ <b>Σύγκρινε</b>: ποιο είναι περισσότερο; · ✂️ <b>Κάρτες</b>: τύπωσε κάρτες για κόψιμο και αντιστοίχιση<br>
+        ➕ ➖ ✖️ ➗ <b>Πράξεις</b>: ανοίγει την καρτέλα της πράξης με το σωστό εύρος (καρτέλες 8 έως 11)
       </div>
       <div class="planbar"><span id="nPlanCount"></span><div class="progress"><div id="nPlanBar"></div></div>
         <button class="btn" id="nPlanReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
@@ -1237,6 +1389,10 @@
       <h3>5. Οι λέξεις των αριθμών στα ελληνικά</h3>
       <p>Στις γλώσσες όπου οι λέξεις των αριθμών «δείχνουν» το δεκαδικό σύστημα, τα παιδιά μαθαίνουν ευκολότερα να μετρούν πέρα από το 10 (Miller κ.ά., 1995). Στα ελληνικά, οι λέξεις από το 13 ως το 19 είναι διάφανες: «δεκα-τρία» σημαίνει δέκα και τρία. Εξαίρεση είναι το <b>έντεκα</b> και το <b>δώδεκα</b>, γι’ αυτό το πλάνο μαθημάτων τους αφιερώνει ξεχωριστό μάθημα.</p>
 
+      <h3>6. Οι τέσσερις πράξεις: από το συγκεκριμένο στο σύμβολο</h3>
+      <p>Τα παιδιά κατανοούν καλύτερα μια πράξη όταν περνούν με τη σειρά από τρία στάδια: πρώτα χειρίζονται <b>πραγματικά αντικείμενα</b>, μετά <b>εικόνες</b> (τελείες, αριθμογραμμή) και τελικά τα <b>σύμβολα</b>. Η διδασκαλία με αυτή τη σειρά (συγκεκριμένο, αναπαράσταση, αφηρημένο) έχει βοηθήσει ιδιαίτερα μαθητές με μαθησιακές δυσκολίες, σε σύγκριση με τη διδασκαλία μόνο με σύμβολα (Witzel κ.ά., 2003). Γι’ αυτό κάθε πράξη στην εφαρμογή εμφανίζεται ταυτόχρονα με τελείες, στην αριθμογραμμή και με σύμβολα και λέξεις.</p>
+      <p>Στην πρόσθεση και την αφαίρεση, το πλαίσιο δεκάδας κάνει ορατές τις <b>στρατηγικές</b> που χρησιμοποιούν τα παιδιά που υπολογίζουν με άνεση: «φτιάχνω δεκάδα» (8 + 5 = 8 + 2 + 3), τα διπλά και τη σχέση πρόσθεσης και αφαίρεσης. Τα παιδιά δεν χρειάζεται να απομνημονεύσουν κάθε αποτέλεσμα χωριστά, αλλά να συνδέσουν τα αποτελέσματα μεταξύ τους (National Research Council, 2001). Στον πολλαπλασιασμό, ο <b>πίνακας σε σειρές και στήλες</b> δείχνει ότι 3 × 4 είναι 3 σειρές των 4, και ότι αν τον γυρίσουμε βλέπουμε 4 σειρές των 3. Έρευνα σε μαθητές δημοτικού έδειξε ότι ο πίνακας στηρίζει τη συλλογιστική των παιδιών για τον πολλαπλασιασμό, αν και χρειάζεται καθοδήγηση για να τον αξιοποιήσουν (Barmby κ.ά., 2009). Η διαίρεση παρουσιάζεται ως <b>δίκαιη μοιρασιά</b>, μια εμπειρία που τα παιδιά γνωρίζουν από την καθημερινότητα, και συνδέεται πάντα με τον πολλαπλασιασμό.</p>
+
       <h3>Τι πρέπει να έχουμε υπόψη</h3>
       <ul>
         <li>Η εφαρμογή είναι <b>εκπαιδευτικό εργαλείο</b>. Αν ένα παιδί δυσκολεύεται επίμονα με τους αριθμούς, π.χ. σε πιθανή δυσαριθμησία, χρειάζεται αξιολόγηση από ειδικό.</li>
@@ -1246,12 +1402,14 @@
 
       <h3>Βιβλιογραφία</h3>
       <ul class="refs">
+        <li>Barmby, P., Harries, T., Higgins, S., &amp; Suggate, J. (2009). The array representation and primary children’s understanding and reasoning in multiplication. <i>Educational Studies in Mathematics</i>, 70(3), 217–241.</li>
         <li>Clements, D. H. (1999). Subitizing: What is it? Why teach it? <i>Teaching Children Mathematics</i>, 5(7), 400–405.</li>
         <li>Dehaene, S. (1992). Varieties of numerical abilities. <i>Cognition</i>, 44(1–2), 1–42.</li>
         <li>Dehaene, S., Piazza, M., Pinel, P., &amp; Cohen, L. (2003). Three parietal circuits for number processing. <i>Cognitive Neuropsychology</i>, 20(3–6), 487–506.</li>
         <li>Halberda, J., Mazzocco, M. M. M., &amp; Feigenson, L. (2008). Individual differences in non-verbal number acuity correlate with maths achievement. <i>Nature</i>, 455, 665–668.</li>
         <li>Kaufman, E. L., Lord, M. W., Reese, T. W., &amp; Volkmann, J. (1949). The discrimination of visual number. <i>The American Journal of Psychology</i>, 62(4), 498–525.</li>
         <li>Miller, K. F., Smith, C. M., Zhu, J., &amp; Zhang, H. (1995). Preschool origins of cross-national differences in mathematical competence: The role of number-naming systems. <i>Psychological Science</i>, 6(1), 56–60.</li>
+        <li>National Research Council (2001). <i>Adding It Up: Helping Children Learn Mathematics</i> (J. Kilpatrick, J. Swafford, &amp; B. Findell, Eds.). Washington, DC: National Academy Press.</li>
         <li>Shum, J., Hermes, D., Foster, B. L., Dastjerdi, M., Rangarajan, V., Winawer, J., Miller, K. J., &amp; Parvizi, J. (2013). A brain area for visual numerals. <i>Journal of Neuroscience</i>, 33(16), 6709–6715.</li>
         <li>Siegler, R. S., &amp; Booth, J. L. (2004). Development of numerical estimation in young children. <i>Child Development</i>, 75(2), 428–444.</li>
         <li>Siegler, R. S., &amp; Ramani, G. B. (2008). Playing linear numerical board games promotes low-income children’s numerical development. <i>Developmental Science</i>, 11(5), 655–661.</li>
@@ -1632,7 +1790,7 @@ function updateHeads() {
   if (!$('headOn').checked) return;
   const name = $('studentName').value.trim();
   const today = new Date().toLocaleDateString('el-GR');
-  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'n5'].forEach(id => {
+  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'n5', 'n8', 'n9', 'n10', 'n11'].forEach(id => {
     const sheet = $(id).querySelector('.sheet');
     if (!sheet) return;
     const h = document.createElement('div');
@@ -1879,7 +2037,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 // ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
 const SUBS = {
   words: [['basic', '🔤', 'Βασικά'], ['ex', '✏️', 'Ασκήσεις'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['adv', '🚀', 'Προχωρημένα'], ['plan', '🎓', 'Μαθήματα']],
-  num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['nplan', '🎓', 'Μαθήματα']],
+  num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['ops', '➕', 'Βασικές πράξεις'], ['nplan', '🎓', 'Μαθήματα']],
   info: [['sci', '🔬', 'Η επιστήμη'], ['guide', '❓', 'Οδηγίες'], ['about', '👤', 'Σχετικά']]
 };
 const lastInGroup = {}, lastInSub = {};
@@ -1926,7 +2084,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
-  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   fitBoxes();
@@ -2878,9 +3036,19 @@ const NLESSONS = [
   { t: 'Η αριθμογραμμή 0–20', g: 'Πού είναι το 15; Στη μέση ανάμεσα στο 10 και στο 20!', r: [0, 20], a: ['n3', 'n4'] },
   { st: 'Δ. Δεκάδες ως το 100', t: 'Οι δεκάδες', g: '10, 20, 30… Κάθε ράβδος είναι μία δεκάδα.', r: [10, 100], step: 10, a: ['n1', 'n5', 'n3'] },
   { t: 'Δεκάδες και μονάδες', c: 34, g: '34 = 3 δεκάδες και 4 μονάδες: «τριάντα τέσσερα». Το μπλε ψηφίο λέει τις δεκάδες, το πορτοκαλί τις μονάδες.', r: [21, 99], a: ['n1', 'n4', 'n5'] },
-  { t: 'Η αριθμογραμμή ως το 100', g: 'Εκτιμούμε: πού περίπου είναι το 70; Αρκεί να πλησιάσουμε!', r: [0, 100], a: ['n3', 'n4'] }
+  { t: 'Η αριθμογραμμή ως το 100', g: 'Εκτιμούμε: πού περίπου είναι το 70; Αρκεί να πλησιάσουμε!', r: [0, 100], a: ['n3', 'n4'] },
+  // Ε. Βασικές πράξεις
+  { st: 'Ε. Βασικές πράξεις', t: 'Πρόσθεση ως το 5', g: 'Προσθέτω σημαίνει «βάζω μαζί». Πρώτα με πραγματικά αντικείμενα, μετά με τελείες, στο τέλος με σύμβολα.', x: 'Πρόσθεση ως το 5', op: { n8: { range: '5' } }, a: ['n8'] },
+  { t: 'Πρόσθεση ως το 10 και οι φίλοι του 10', g: 'Ποια ζευγάρια κάνουν 10; 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Τα βλέπουμε στο πλαίσιο δεκάδας.', x: 'Πρόσθεση ως το 10', op: { n8: { range: '10' } }, a: ['n8'] },
+  { t: 'Αφαίρεση ως το 10', g: 'Αφαιρώ σημαίνει «βγάζω» ή «δίνω». Ελέγχουμε πάντα με πρόσθεση: 8 − 3 = 5 γιατί 5 + 3 = 8.', x: 'Αφαίρεση ως το 10', op: { n9: { range: '10' } }, a: ['n9', 'n8'] },
+  { t: 'Ως το 20: φτιάχνω δεκάδα', g: '8 + 5: πρώτα γεμίζω τη δεκάδα (8 + 2 = 10) και μετά βάζω τα υπόλοιπα 3. Στην αφαίρεση κατεβαίνω πρώτα στο 10.', x: 'Πρόσθεση και αφαίρεση ως το 20', op: { n8: { range: '20' }, n9: { range: '20' } }, a: ['n8', 'n9'] },
+  { t: 'Ως το 100: δεκάδες και μονάδες', g: 'Προσθέτω δεκάδες με δεκάδες και μονάδες με μονάδες. Στην αριθμογραμμή κάνω πρώτα ένα μεγάλο άλμα και μετά ένα μικρό.', x: 'Πρόσθεση και αφαίρεση ως το 100', op: { n8: { range: '100' }, n9: { range: '100' } }, a: ['n8', 'n9'] },
+  { t: 'Πολλαπλασιασμός: «φορές»', g: '3 × 4 σημαίνει 3 φορές το 4: 4 + 4 + 4. Το βλέπουμε ως 3 σειρές με 4 τελείες. Ξεκινάμε από τα εύκολα: του 2, του 5, του 10.', x: 'Η προπαίδεια του 2', op: { n10: { range: '2' } }, a: ['n10'] },
+  { t: 'Η προπαίδεια ως το 5', g: 'Μετράμε ανά 2, ανά 3, ανά 5 στην αριθμογραμμή. Θυμόμαστε ότι 3 × 4 = 4 × 3: μισή δουλειά!', x: 'Προπαίδεια ως το 5', op: { n10: { range: 'a5' } }, a: ['n10'] },
+  { t: 'Διαίρεση: δίκαιη μοιρασιά', g: 'Μοιράζω 12 μπισκότα σε 3 παιδιά: ένα-ένα, γύρω-γύρω, ώσπου να τελειώσουν. Κάθε παιδί παίρνει 4.', x: 'Διαίρεση με την προπαίδεια ως το 5', op: { n11: { range: 'a5', rem: false } }, a: ['n11', 'n10'] },
+  { t: 'Η προπαίδεια ως το 10 και η διαίρεση με υπόλοιπο', g: 'Όταν η μοιρασιά δεν βγαίνει ακριβώς, κάτι περισσεύει: 13 : 3 = 4, υπόλοιπο 1. Το υπόλοιπο είναι πάντα μικρότερο από αυτό που διαιρώ.', x: 'Προπαίδεια ως το 10, διαίρεση με υπόλοιπο', op: { n10: { range: 'a10' }, n11: { range: 'a5', rem: true } }, a: ['n10', 'n11'] }
 ];
-const NACT = { n1: '🔢 Δες', n2: '👀 Ματιά', n3: '📏 Γραμμή', n4: '⚖️ Σύγκρινε', n5: '✂️ Κάρτες' };
+const NACT = { n1: '🔢 Δες', n2: '👀 Ματιά', n3: '📏 Γραμμή', n4: '⚖️ Σύγκρινε', n5: '✂️ Κάρτες', n8: '➕ Πρόσθεση', n9: '➖ Αφαίρεση', n10: '✖️ Πολλαπλασιασμός', n11: '➗ Διαίρεση' };
 let nDone = JSON.parse(localStorage.getItem('gk_nPlanDone') || '[]');
 function renderNPlan() {
   const box = $('nLessons'); box.innerHTML = '';
@@ -2890,8 +3058,8 @@ function renderNPlan() {
     c.innerHTML = `<div class="lh"><div class="n">${i + 1}</div><h4></h4></div><p class="goal"></p><div class="ex"></div><div class="acts"></div><label class="dn"><input type="checkbox" ${nDone.includes(i) ? 'checked' : ''}> ✓ Το κάναμε</label>`;
     c.querySelector('h4').textContent = L.t;
     c.querySelector('.goal').textContent = L.g;
-    c.querySelector('.ex').textContent = 'Αριθμοί: ' + L.r[0] + ' έως ' + L.r[1] + (L.step ? ' (ανά ' + L.step + ')' : '');
-    L.a.forEach(tab => { const b = document.createElement('button'); b.textContent = NACT[tab]; b.onclick = () => { nApply(L.r[0], L.r[1], L.step); nState.cur = L.c !== undefined ? L.c : (L.r[0] === 0 ? 1 : L.r[0]); renderN1(); showTab(tab); window.scrollTo(0, 0); }; c.querySelector('.acts').appendChild(b); });
+    c.querySelector('.ex').textContent = L.x || ('Αριθμοί: ' + L.r[0] + ' έως ' + L.r[1] + (L.step ? ' (ανά ' + L.step + ')' : ''));
+    L.a.forEach(tab => { const b = document.createElement('button'); b.textContent = NACT[tab]; b.onclick = () => { if (L.op) { Object.entries(L.op).forEach(([t, o]) => opLesson(t, o)); showTab(tab); window.scrollTo(0, 0); return; } nApply(L.r[0], L.r[1], L.step); nState.cur = L.c !== undefined ? L.c : (L.r[0] === 0 ? 1 : L.r[0]); renderN1(); showTab(tab); window.scrollTo(0, 0); }; c.querySelector('.acts').appendChild(b); });
     c.querySelector('input').onchange = e => { nDone = nDone.filter(k => k !== i); if (e.target.checked) nDone.push(i); localStorage.setItem('gk_nPlanDone', JSON.stringify(nDone)); renderNPlan(); };
     box.appendChild(c);
   });
@@ -3438,7 +3606,7 @@ function renderAdvTab(tab) {
   ADV_RENDER[tab]();
 }
 function renderAdv() { ADV_TABS.forEach(renderAdvTab); }
-document.querySelectorAll('.advseg button').forEach(b => b.onclick = () => {
+document.querySelectorAll('.advseg[data-for^="t"] button').forEach(b => b.onclick = () => {
   const tab = b.parentNode.dataset.for; advMode[tab] = b.dataset.mode;
   localStorage.setItem('gk_mode_' + tab, b.dataset.mode); renderAdvTab(tab); fitBoxes();
 });
@@ -3461,6 +3629,319 @@ $('text').addEventListener('input', renderAdv);
 ['caseMode', 'family', 'colorMode'].forEach(id => $(id).addEventListener('change', renderAdv));
 renderAdv();
 
+// ===== Βασικές πράξεις: πρόσθεση (8), αφαίρεση (9), πολλαπλασιασμός (10), διαίρεση (11) =====
+const OP_TABS = ['n8', 'n9', 'n10', 'n11'];
+const OP_OF = { n8: 'add', n9: 'sub', n10: 'mul', n11: 'div' };
+const OP_SIGN = { add: '+', sub: '−', mul: '×', div: ':' };
+const OP_WORD = { add: 'συν', sub: 'μείον', mul: 'επί', div: 'διά' };
+const OP_TITLE = {
+  add: { see: 'Πρόσθεση: βάζω μαζί', do: 'Κάνε τις προσθέσεις' },
+  sub: { see: 'Αφαίρεση: βγάζω, παίρνω', do: 'Κάνε τις αφαιρέσεις' },
+  mul: { see: 'Πολλαπλασιασμός: πολλές φορές το ίδιο', do: 'Κάνε τους πολλαπλασιασμούς' },
+  div: { see: 'Διαίρεση: μοιράζω δίκαια', do: 'Κάνε τις διαιρέσεις' }
+};
+const opSt = {};
+OP_TABS.forEach(t => {
+  const s = JSON.parse(localStorage.getItem('gk_op_' + t) || '{}');
+  opSt[t] = Object.assign({ mode: 'see', range: OP_OF[t] === 'add' || OP_OF[t] === 'sub' ? '10' : 'a5', ask: 'res', pics: true, rem: false }, s);
+});
+const opSave = t => { const { mode, range, ask, pics, rem } = opSt[t]; localStorage.setItem('gk_op_' + t, JSON.stringify({ mode, range, ask, pics, rem })); };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function opGen(t) {
+  const op = OP_OF[t], s = opSt[t];
+  if (op === 'add' || op === 'sub') {
+    const M = +s.range;
+    let a, b;
+    if (op === 'add') { a = rnd(1, M - 1); b = rnd(1, M - a); }
+    else { a = rnd(2, M); b = rnd(1, a - 1); }
+    return { a, b };
+  }
+  const tb = s.range[0] === 'a' ? rnd(2, +s.range.slice(1)) : +s.range;
+  const k = rnd(1, 10);
+  if (op === 'mul') return Math.random() < .5 ? { a: k, b: tb } : { a: tb, b: k };
+  const r = s.rem ? rnd(0, tb - 1) : 0;
+  return { a: tb * k + r, b: tb };
+}
+function opCalc(op, a, b) {
+  if (op === 'add') return { c: a + b };
+  if (op === 'sub') return { c: a - b };
+  if (op === 'mul') return { c: a * b };
+  return { c: Math.floor(a / b), r: a % b };
+}
+const nw = n => numWord(n);
+function opSpeech(op, a, b, c, r) {
+  return `${nw(a)} ${OP_WORD[op]} ${nw(b)} ίσον ${nw(c)}` + (r ? `, υπόλοιπο ${nw(r)}` : '');
+}
+// μία φορά, δύο φορές, τρεις φορές, τέσσερις φορές
+const FEM = { 1: 'μία', 3: 'τρεις', 4: 'τέσσερις' };
+const times = n => n === 1 ? 'μία φορά' : (FEM[n] || nw(n)) + ' φορές';
+
+// --- Ποσότητες ---
+function opFrames(cells) {
+  const n = Math.max(1, Math.ceil(cells.length / 10)), box = document.createElement('div'); box.className = 'tfs';
+  for (let f = 0; f < n; f++) {
+    const tf = document.createElement('div'); tf.className = 'tf';
+    for (let i = 0; i < 10; i++) {
+      const c = cells[f * 10 + i], d = document.createElement('div');
+      if (c) { const s = document.createElement('span'); s.className = 'dt ' + c; s.style.animation = `dropin .3s ${(.04 * (f * 10 + i)).toFixed(2)}s both`; d.appendChild(s); }
+      tf.appendChild(d);
+    }
+    box.appendChild(tf);
+  }
+  return box;
+}
+const sign = ch => { const s = document.createElement('span'); s.className = 'sign'; s.textContent = ch; return s; };
+function opArray(a, b) {
+  const g = document.createElement('div'); g.className = 'arr'; g.style.gridTemplateColumns = `repeat(${b}, auto) auto`;
+  for (let r = 0; r < a; r++) {
+    for (let c = 0; c < b; c++) { const i = document.createElement('i'); i.className = 'r' + (r % 2); i.style.animation = `dropin .3s ${(.12 * r + .02 * c).toFixed(2)}s both`; g.appendChild(i); }
+    const s = document.createElement('span'); s.textContent = (r + 1) * b; g.appendChild(s);
+  }
+  return g;
+}
+function opPlates(a, b, animate) {
+  const q = Math.floor(a / b), r = a % b, w = document.createElement('div'); w.className = 'plates' + (animate ? ' anim' : '');
+  const P = [];
+  for (let p = 0; p < b; p++) { const d = document.createElement('div'); d.className = 'plate'; const lab = document.createElement('b'); lab.textContent = q; d.appendChild(lab); P.push(d); w.appendChild(d); }
+  let k = 0;
+  for (let round = 0; round < q; round++) P.forEach(d => { const i = document.createElement('i'); if (animate) i.style.animationDelay = (k++ * Math.min(.25, 6 / a)).toFixed(2) + 's'; d.insertBefore(i, d.lastChild); });
+  if (r) { const rb = document.createElement('div'); rb.className = 'rembox'; for (let j = 0; j < r; j++) { const i = document.createElement('i'); if (animate) i.style.animationDelay = (k++ * Math.min(.25, 6 / a)).toFixed(2) + 's'; rb.appendChild(i); } w.appendChild(rb); }
+  return w;
+}
+function opQuantity(op, a, b, c, r, animate) {
+  const q = document.createElement('div'); q.className = 'opq';
+  let cap = '';
+  if (op === 'add') {
+    if (c <= 20) { q.appendChild(opFrames([...Array(a).fill('a'), ...Array(b).fill('b')])); cap = `<b class="a">${a}</b> και άλλα <b class="b">${b}</b> κάνουν <b class="c">${c}</b>.` + (a < 10 && c > 10 ? ' Πρώτα γεμίζει η δεκάδα!' : ''); }
+    else { q.append(quantityEl(a, 26), sign('+'), quantityEl(b, 26), sign('='), quantityEl(c, 26));
+      cap = `Δεκάδες με δεκάδες: ${Math.floor(a / 10) * 10} + ${Math.floor(b / 10) * 10} = ${Math.floor(a / 10) * 10 + Math.floor(b / 10) * 10}. Μονάδες με μονάδες: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}.`; }
+  } else if (op === 'sub') {
+    if (a <= 20) { q.appendChild(opFrames([...Array(c).fill('a'), ...Array(b).fill('x')])); cap = `Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`; }
+    else { q.append(quantityEl(a, 26), sign('−'), quantityEl(b, 26), sign('='), quantityEl(c, 26)); cap = `Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`; }
+  } else if (op === 'mul') {
+    q.appendChild(opArray(a, b));
+    cap = `<b class="a">${a}</b> ${a === 1 ? 'σειρά' : 'σειρές'} με <b class="b">${b}</b>: ` + (a <= 6 ? Array(a).fill(b).join(' + ') + ' = ' : '') + `<b class="c">${c}</b>. Μετράμε ανά ${b}: ` + Array.from({ length: Math.min(a, 10) }, (_, k) => (k + 1) * b).join(', ') + '.';
+  } else {
+    q.appendChild(opPlates(a, b, animate));
+    cap = `Μοιράζω <b class="a">${a}</b> σε <b class="b">${b}</b> ${b === 1 ? 'πιάτο' : 'πιάτα'}: <b class="c">${c}</b> στο καθένα` + (r ? `, και ${r === 1 ? 'περισσεύει <b>1</b>' : 'περισσεύουν <b>' + r + '</b>'}.` : '.');
+  }
+  const w = document.createElement('div'); w.append(q);
+  const p = document.createElement('p'); p.className = 'opcap'; p.innerHTML = cap; w.appendChild(p);
+  return w;
+}
+// --- Αριθμογραμμή με άλματα ---
+function opLine(op, a, b, c, r) {
+  const cols = { add: '#1a73e8', sub: '#d93025', mul: '#e8590c', div: '#1e8e3e' };
+  const top = op === 'add' ? c : op === 'sub' ? a : op === 'mul' ? c : a;
+  const max = top <= 10 ? 10 : top <= 20 ? 20 : Math.ceil(top / 10) * 10;
+  const X = v => 40 + v / max * 920, Y = 120;
+  let h = `<line x1="28" y1="${Y}" x2="972" y2="${Y}" stroke="#333" stroke-width="3" stroke-linecap="round"/>`;
+  const lab = max <= 20 ? 1 : max <= 50 ? 5 : 10;
+  for (let v = 0; v <= max; v++) {
+    const big = v % lab === 0, len = big ? 12 : max > 50 ? 4 : 7;
+    if (max > 50 && v % 5 && !big) { h += `<line x1="${X(v)}" y1="${Y - 3}" x2="${X(v)}" y2="${Y + 3}" stroke="#999" stroke-width="1"/>`; continue; }
+    h += `<line x1="${X(v)}" y1="${Y - len}" x2="${X(v)}" y2="${Y + len}" stroke="#333" stroke-width="${big ? 2.5 : 1.5}"/>`;
+    if (big) h += `<text x="${X(v)}" y="${Y + 34}" text-anchor="middle" font-size="${max <= 20 ? 22 : 20}" font-family="Arial" fill="#333">${v}</text>`;
+  }
+  const hops = [];
+  if (op === 'add' || op === 'sub') {
+    const dir = op === 'add' ? 1 : -1;
+    if (max <= 20) for (let k = 0; k < b; k++) hops.push([a + dir * k, a + dir * (k + 1), '']);
+    else { const t = Math.floor(b / 10) * 10, u = b % 10; if (t) hops.push([a, a + dir * t, (dir > 0 ? '+' : '−') + t]); if (u) hops.push([a + dir * t, a + dir * b, (dir > 0 ? '+' : '−') + u]); }
+  } else if (op === 'mul') for (let k = 0; k < a; k++) hops.push([k * b, (k + 1) * b, String(k + 1)]);
+  else for (let k = 0; k < c; k++) hops.push([k * b, (k + 1) * b, String(k + 1)]);
+  const col = cols[op], step = Math.min(.35, 4 / Math.max(1, hops.length));
+  let maxH = 0;
+  hops.forEach(([f, t2, l], k) => {
+    const x1 = X(f), x2 = X(t2), hh = Math.min(85, 16 + Math.abs(x2 - x1) * .38), m = (x1 + x2) / 2, d = (k * step).toFixed(2);
+    maxH = Math.max(maxH, hh);
+    h += `<path class="hop" pathLength="1" d="M${x1},${Y - 4} Q${m},${Y - 4 - 2 * hh} ${x2},${Y - 4}" stroke="${col}" style="animation-delay:${d}s"/>`;
+    h += `<path class="hl" d="M${x2 - 7},${Y - 16} L${x2},${Y - 5} L${x2 + (x2 > x1 ? -12 : 12)},${Y - 9}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" style="animation-delay:${(+d + .35).toFixed(2)}s"/>`;
+    if (l) h += `<text class="hl" x="${m}" y="${Y - 10 - hh}" text-anchor="middle" font-size="18" font-weight="bold" font-family="Arial" fill="${col}" style="animation-delay:${(+d + .3).toFixed(2)}s">${l}</text>`;
+  });
+  const start = op === 'mul' || op === 'div' ? 0 : a, end = op === 'add' || op === 'sub' ? c : op === 'mul' ? c : c * b;
+  h += `<circle cx="${X(start)}" cy="${Y}" r="9" fill="#fff" stroke="#333" stroke-width="3"/>`;
+  h += `<circle class="hl" cx="${X(end)}" cy="${Y}" r="11" fill="#1e8e3e" stroke="#fff" stroke-width="3" style="animation-delay:${(hops.length * step + .3).toFixed(2)}s"/>`;
+  if (op === 'div' && r) h += `<rect x="${X(c * b)}" y="${Y - 8}" width="${X(a) - X(c * b)}" height="16" rx="8" fill="#f9ab00" opacity=".55"/>`;
+  const vTop = Math.floor(Y - maxH - 36);
+  return `<svg class="opline" viewBox="0 ${vTop} 1000 ${Y + 46 - vTop}" role="img" aria-label="Αριθμογραμμή">${h}</svg>`;
+}
+const opJumps = (sg, b) => [Math.floor(b / 10) * 10, b % 10].filter(Boolean).map(v => 'ένα άλμα ' + sg + v).join(' και ');
+const OP_LINECAP = {
+  add: (a, b, c) => c > 20 ? `Ξεκινάω από το ${a} και κάνω ${opJumps('+', b)}: φτάνω στο ${c}.` : `Ξεκινάω από το ${a} και κάνω ${b === 1 ? '1 βήμα' : b + ' βήματα'} μπροστά: φτάνω στο ${c}.`,
+  sub: (a, b, c) => a > 20 ? `Ξεκινάω από το ${a} και κάνω ${opJumps('−', b)} πίσω: φτάνω στο ${c}.` : `Ξεκινάω από το ${a} και κάνω ${b === 1 ? '1 βήμα' : b + ' βήματα'} πίσω: φτάνω στο ${c}.`,
+  mul: (a, b, c) => `${a} ${a === 1 ? 'άλμα' : 'άλματα'} των ${b}, από το 0: φτάνω στο ${c}.`,
+  div: (a, b, c, r) => `Πόσα άλματα των ${b} χωράνε ως το ${a}; ${c}` + (r ? `, και μένουν ${r}.` : '.')
+};
+function opTip(op, a, b, c, r, M) {
+  if (op === 'add') {
+    if (a < 10 && b < 10 && c > 10) { const k = 10 - a; return `💡 <b>Φτιάχνω δεκάδα:</b> ${a} + ${b} = ${a} + ${k} + ${b - k} = 10 + ${b - k} = ${c}.`; }
+    if (a === b) return `💡 <b>Διπλά:</b> ${a} + ${a} = ${c}. Τα διπλά τα θυμόμαστε εύκολα!`;
+    if (a >= 10 && b >= 10) return `💡 <b>Πρώτα οι δεκάδες, μετά οι μονάδες:</b> ${a - a % 10} + ${b - b % 10} = ${a - a % 10 + b - b % 10}, ${a % 10} + ${b % 10} = ${a % 10 + b % 10}, άρα ${c}.`;
+    if (b > a) return `💡 <b>Ξεκινάω από το μεγαλύτερο:</b> ${a} + ${b} = ${b} + ${a}. Είναι πιο εύκολο να ξεκινήσω από το ${b} και να πάω ${a} μπροστά.`;
+    return `💡 <b>Οι φίλοι του 10:</b> 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Αν τους ξέρω, προσθέτω πιο γρήγορα.`;
+  }
+  if (op === 'sub') {
+    if (a > 10 && c < 10 && a < 20) { const k = a - 10; return `💡 <b>Κατεβαίνω στο 10:</b> ${a} − ${b} = ${a} − ${k} − ${b - k} = 10 − ${b - k} = ${c}.`; }
+    return `💡 <b>Ελέγχω με πρόσθεση:</b> ${c} + ${b} = ${a}. Η αφαίρεση και η πρόσθεση είναι «αδέρφια».`;
+  }
+  if (op === 'mul') return `💡 <b>Αλλάζω τη σειρά, ίδιο αποτέλεσμα:</b> ${a} × ${b} = ${b} × ${a} = ${c}. Γυρίστε τον πίνακα με τις τελείες: ${b} σειρές με ${a}!`;
+  return `💡 <b>Ελέγχω με πολλαπλασιασμό:</b> ${b} × ${c} = ${b * c}` + (r ? ` και ${b * c} + ${r} = ${a}.` : '.') + (r ? ' Το υπόλοιπο είναι πάντα μικρότερο από αυτό που διαιρώ.' : '');
+}
+const OP_MEAN = {
+  add: (a, b, c) => `Έχω ${a} και παίρνω άλλα ${b}: τώρα έχω ${c}.`,
+  sub: (a, b, c) => `Έχω ${a} και δίνω ${b}: μένουν ${c}.`,
+  mul: (a, b, c) => `${a} ${a === 1 ? 'φορά' : 'φορές'} το ${b}: ${c}.`,
+  div: (a, b, c, r) => `Μοιράζω ${a} σε ${b} ίσα μέρη: ${c} στο καθένα` + (r ? `, περισσεύουν ${r}.` : '.')
+};
+const OP_MEAN_SAY = {
+  add: (a, b, c) => `Έχω ${nw(a)} και παίρνω άλλα ${nw(b)}. Τώρα έχω ${nw(c)}.`,
+  sub: (a, b, c) => `Έχω ${nw(a)} και δίνω ${nw(b)}. Μένουν ${nw(c)}.`,
+  mul: (a, b, c) => `${times(a)} το ${nw(b)}, κάνουν ${nw(c)}.`,
+  div: (a, b, c, r) => `Μοιράζω ${nw(a)} σε ${nw(b)} ίσα μέρη. ${nw(c)} στο καθένα.` + (r ? ` Περισσεύουν ${nw(r)}.` : '')
+};
+
+// --- Δες ---
+function opLimits(t) {
+  const op = OP_OF[t], s = opSt[t];
+  if (op === 'add') return { a: [0, +s.range], b: [0, +s.range], ok: (a, b) => a + b <= +s.range };
+  if (op === 'sub') return { a: [1, +s.range], b: [0, +s.range], ok: (a, b) => b <= a };
+  if (op === 'mul') return { a: [1, 10], b: [1, 10], ok: () => true };
+  return { a: [1, 100], b: [1, 10], ok: (a, b) => a / b <= 10 && (s.rem || a % b === 0) };
+}
+function renderOpSee(t) {
+  const out = $(t + 'out'), op = OP_OF[t], s = opSt[t];
+  if (!s.cur || !opLimits(t).ok(s.cur.a, s.cur.b)) s.cur = opGen(t);
+  const { a, b } = s.cur, { c, r } = opCalc(op, a, b);
+  out.innerHTML = '';
+  // ισότητα με κουμπιά ▲▼
+  const eq = document.createElement('div'); eq.className = 'eqn';
+  const L = opLimits(t);
+  const numBox = (v, cls, key) => {
+    const d = document.createElement('div'); d.className = 'en ' + cls; d.textContent = v;
+    if (key) [['up', '▲', 1], ['dn', '▼', -1]].forEach(([k, ch, dv]) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'stp noprint ' + k; bt.textContent = ch; bt.title = dv > 0 ? 'Ένα παραπάνω' : 'Ένα λιγότερο';
+      bt.onclick = () => {
+        const n = { a: s.cur.a, b: s.cur.b };
+        if (op === 'div') {
+          if (key === 'a') n.a += dv * (s.rem ? 1 : n.b);
+          else { const q = Math.floor(n.a / n.b), r0 = n.a % n.b; n.b += dv; n.a = n.b * q + (r0 < n.b ? r0 : 0); }
+        } else n[key] += dv;
+        if (n.a < L.a[0] || n.a > L.a[1] || n.b < L.b[0] || n.b > L.b[1] || !L.ok(n.a, n.b)) return;
+        s.cur = n; renderOpTab(t);
+      };
+      d.appendChild(bt);
+    });
+    return d;
+  };
+  const opS = document.createElement('span'); opS.className = 'op'; opS.textContent = OP_SIGN[op];
+  const eqS = document.createElement('span'); eqS.className = 'op'; eqS.textContent = '=';
+  eq.append(numBox(a, 'a', 'a'), opS, numBox(b, 'b', 'b'), eqS, numBox(c, 'c'));
+  if (r) { const rl = document.createElement('span'); rl.className = 'rl'; rl.textContent = 'υπόλοιπο'; eq.append(rl, numBox(r, 'r')); }
+  const say = document.createElement('span'); say.className = 'say noprint'; say.appendChild(speakBtn(opSpeech(op, a, b, c, r))); eq.appendChild(say);
+  out.appendChild(eq);
+  const blk = (title, el) => { const d = document.createElement('div'); d.className = 'opblk'; const h = document.createElement('h3'); h.textContent = title; d.append(h, el); out.appendChild(d); return d; };
+  blk(op === 'div' ? '🍽️ Με ποσότητες: η μοιρασιά' : op === 'mul' ? '🔴 Με ποσότητες: σειρές με τελείες' : '🔴 Με ποσότητες', opQuantity(op, a, b, c, r, true));
+  if (op === 'div') { const bt = document.createElement('button'); bt.className = 'btn outline noprint'; bt.textContent = '▶ Μοίρασε ξανά ένα-ένα'; bt.style.margin = '22px auto 0'; bt.style.display = 'block';
+    bt.onclick = () => { const old = out.querySelector('.plates'); old.replaceWith(opPlates(a, b, true)); }; out.lastChild.appendChild(bt); }
+  const ln = document.createElement('div'); ln.innerHTML = '<div class="olwrap">' + opLine(op, a, b, c, r) + `</div><p class="opcap">${OP_LINECAP[op](a, b, c, r)}</p>`;
+  blk('📏 Στην αριθμογραμμή', ln);
+  const tip = document.createElement('div'); tip.className = 'optip';
+  const sayRow = document.createElement('div'); sayRow.className = 'say';
+  const sp = document.createElement('span'); sp.innerHTML = `<b>Διαβάζουμε:</b> ${opSpeech(op, a, b, c, r)}.<br><b>Σημαίνει:</b> ${OP_MEAN[op](a, b, c, r)}`;
+  sayRow.append(speakBtn(OP_MEAN_SAY[op](a, b, c, r)), sp);
+  const tp = document.createElement('p'); tp.style.margin = '8px 0 0'; tp.innerHTML = opTip(op, a, b, c, r);
+  tip.append(sayRow, tp);
+  blk('🗣️ Με λέξεις', tip);
+  if (op === 'mul' || op === 'div') {
+    const N = 10, tb = document.createElement('table'); tb.className = 'mult';
+    const B = op === 'mul' ? b : b, A = op === 'mul' ? a : c;
+    let html = '<tr><th>×</th>' + Array.from({ length: N }, (_, k) => `<th>${k + 1}</th>`).join('') + '</tr>';
+    for (let i = 1; i <= N; i++) { html += `<tr><th>${i}</th>`; for (let j = 1; j <= N; j++) html += `<td data-i="${i}" data-j="${j}" class="${i === A && j === B ? 'on' : (i === A || j === B) ? 'hl' : i === j ? 'sq' : ''}">${i * j}</td>`; html += '</tr>'; }
+    tb.innerHTML = html;
+    tb.onclick = e => { const td = e.target.closest('td'); if (!td) return; const i = +td.dataset.i, j = +td.dataset.j;
+      s.cur = op === 'mul' ? { a: i, b: j } : { a: i * j, b: j }; if (op === 'div') s.rem = false; renderOpTab(t); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    const w = document.createElement('div'); w.style.overflowX = 'auto'; w.appendChild(tb);
+    const p = document.createElement('p'); p.className = 'opcap'; p.textContent = op === 'mul' ? 'Η προπαίδεια: πατήστε έναν αριθμό για να τον δείτε. Η διαγώνιος δείχνει τα «τετράγωνα» (2 × 2, 3 × 3…).' : 'Η διαίρεση είναι ο πολλαπλασιασμός ανάποδα: βρίσκω στη στήλη το ' + b + ' και κατεβαίνω ως το ' + (b * c) + '.';
+    w.appendChild(p);
+    blk(op === 'mul' ? '🔢 Προπαίδεια' : '🔢 Με την προπαίδεια', w);
+  }
+  advSetHint(t, 'Αλλάξτε τους αριθμούς με τα ▲ ▼ ή πατήστε «🎲 Νέα πράξη». Το 🔊 διαβάζει την πράξη.');
+}
+
+// --- Άσκηση (φύλλο εργασίας) ---
+function opMini(op, a, b, c) {
+  const m = document.createElement('span'); m.className = 'mini';
+  const dot = cls => { const i = document.createElement('i'); if (cls) i.className = cls; return i; };
+  if (op === 'add') { for (let k = 0; k < a; k++) { m.appendChild(dot()); if (k % 5 === 4) m.appendChild(dot('g')); } m.appendChild(dot('g')); for (let k = 0; k < b; k++) m.appendChild(dot('b')); }
+  else if (op === 'sub') { for (let k = 0; k < a; k++) { m.appendChild(dot(k >= c ? 'x' : '')); if (k % 5 === 4) m.appendChild(dot('g')); } }
+  else { const cols = op === 'mul' ? b : b, rows = op === 'mul' ? a : Math.ceil(a / b); m.classList.add('grid'); m.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+    for (let k = 0; k < (op === 'mul' ? a * b : a); k++) m.appendChild(dot(Math.floor(k / cols) % 2 ? 'b' : '')); }
+  return m;
+}
+function renderOpDo(t) {
+  const out = $(t + 'out'), op = OP_OF[t], s = opSt[t];
+  out.innerHTML = '';
+  const N = 12, seen = new Set(), P = [];
+  for (let tries = 0; P.length < N && tries < 400; tries++) { const p = opGen(t), k = p.a + '|' + p.b; if (seen.has(k) && tries < 300) continue; seen.add(k); P.push(p); }
+  const big = (op === 'add' || op === 'sub') && +s.range > 20;
+  const g = document.createElement('div'); g.className = 'opgrid';
+  const inputs = [];
+  P.forEach((p, i) => {
+    const { a, b } = p, { c, r } = opCalc(op, a, b);
+    const row = document.createElement('div'); row.className = 'oprob';
+    row.innerHTML = `<span class="num">${i + 1}.</span>`;
+    if (s.pics && !big) row.appendChild(opMini(op, a, b, c));
+    const ex = document.createElement('span'); ex.className = 'oex';
+    let hide = 'c';
+    if (s.ask === 'mix' && !r) hide = op === 'div' ? (Math.random() < .5 ? 'c' : 'b') : ['a', 'b', 'c'][rnd(0, 2)];
+    const vals = { a, b, c };
+    const part = k => {
+      if (k !== hide) { const x = document.createElement('span'); x.textContent = vals[k]; return x; }
+      const inp = document.createElement('input'); inp.className = 'opin'; inp.inputMode = 'numeric'; inp.maxLength = 3; inp.dataset.ans = vals[k];
+      inp.setAttribute('aria-label', 'Απάντηση'); inputs.push(inp); return inp;
+    };
+    ex.append(part('a'), ' ' + OP_SIGN[op] + ' ', part('b'), ' = ', part('c'));
+    if (op === 'div' && s.rem) { const rl = document.createElement('span'); rl.className = 'rl'; rl.textContent = 'υπ.'; const ri = document.createElement('input'); ri.className = 'opin'; ri.inputMode = 'numeric'; ri.maxLength = 2; ri.dataset.ans = r; ri.setAttribute('aria-label', 'Υπόλοιπο'); inputs.push(ri); ex.append(rl, ri); }
+    row.appendChild(ex);
+    g.appendChild(row);
+  });
+  out.appendChild(g);
+  const score = () => advScore(t, inputs.filter(x => x.classList.contains('ok')).length, inputs.length);
+  inputs.forEach((inp, k) => inp.addEventListener('input', () => {
+    inp.value = inp.value.replace(/\D/g, '');
+    const v = inp.value, ans = inp.dataset.ans;
+    inp.classList.remove('ok', 'bad');
+    if (!v) { score(); return; }
+    if (v === ans) { inp.classList.add('ok'); const nx = inputs.slice(k + 1).find(x => !x.classList.contains('ok')); if (nx) nx.focus(); }
+    else if (v.length >= ans.length) inp.classList.add('bad');
+    score();
+  }));
+  advSetHint(t, 'Το παιδί γράφει την απάντηση στο κουτάκι: γίνεται πράσινο όταν είναι σωστή. Στο χαρτί, γράφει με το μολύβι.' + (big && s.pics ? ' (Για αριθμούς πάνω από 20 δεν μπαίνει εικόνα.)' : ''));
+}
+function renderOpTab(t) {
+  const s = opSt[t], sec = $(t);
+  sec.classList.toggle('see', s.mode === 'see');
+  sec.querySelectorAll('.opseg button').forEach(b => { const on = b.dataset.mode === s.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  sec.querySelector('.opRange').value = s.range;
+  sec.querySelector('.opAsk').value = s.ask;
+  sec.querySelector('.opPics').checked = s.pics;
+  if (sec.querySelector('.opRem')) sec.querySelector('.opRem').checked = s.rem;
+  sec.querySelector('.opNew').textContent = s.mode === 'see' ? '🎲 Νέα πράξη' : '🔄 Νέο φύλλο';
+  $(t + 'title').textContent = OP_TITLE[OP_OF[t]][s.mode];
+  if (s.mode === 'see') renderOpSee(t); else renderOpDo(t);
+}
+document.querySelectorAll('.opseg button').forEach(b => b.onclick = () => { const t = b.parentNode.dataset.for; opSt[t].mode = b.dataset.mode; opSave(t); renderOpTab(t); });
+document.querySelectorAll('.opRange').forEach(el => el.onchange = () => { const t = el.dataset.tab; opSt[t].range = el.value; opSt[t].cur = null; opSave(t); renderOpTab(t); });
+document.querySelectorAll('.opAsk').forEach(el => el.onchange = () => { const t = el.dataset.tab; opSt[t].ask = el.value; opSave(t); renderOpTab(t); });
+document.querySelectorAll('.opPics').forEach(el => el.onchange = () => { const t = el.dataset.tab; opSt[t].pics = el.checked; opSave(t); renderOpTab(t); });
+document.querySelectorAll('.opRem').forEach(el => el.onchange = () => { const t = el.dataset.tab; opSt[t].rem = el.checked; opSt[t].cur = null; opSave(t); renderOpTab(t); });
+document.querySelectorAll('.opNew').forEach(el => el.onclick = () => { const t = el.dataset.tab; opSt[t].cur = opGen(t); renderOpTab(t); });
+$('nFolk').addEventListener('change', () => OP_TABS.forEach(renderOpTab));
+OP_TABS.forEach(renderOpTab);
+// από τα μαθήματα αριθμών
+function opLesson(t, o) { Object.assign(opSt[t], o, { cur: null }); opSave(t); renderOpTab(t); }
+
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
@@ -3476,7 +3957,7 @@ $('wipeBtn').onclick = () => {
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
   showTab('help');
-  const h = document.getElementById('h-' + (/^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
+  const h = document.getElementById('h-' + (/^n(8|9|10|11)$/.test(cur) ? 'ops' : /^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
   if (cur !== 'help' && cur !== 'bio') {
     h.scrollIntoView();
     h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
