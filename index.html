@@ -517,6 +517,107 @@
   @keyframes dfloat { from { transform: translateY(0) rotate(var(--r, 0deg)); } to { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); } }
   @media (prefers-reduced-motion: reduce) { #doodles span { animation: none; transform: rotate(var(--r, 0deg)); } }
   @media print { #doodles { display: none !important; } }
+  /* ===== Προχωρημένα (καρτέλες 8–11) ===== */
+  .advbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .advseg { display: inline-flex; border: 1px solid var(--outline, #79747e); border-radius: 20px; overflow: hidden; background: #fff; }
+  .advseg button { border: 0; background: transparent; padding: 0 16px; height: 40px; font: inherit; font-size: 15px; color: #333; cursor: pointer; }
+  .advseg button + button { border-left: 1px solid var(--outline, #79747e); }
+  .advseg button.on { background: var(--tab); color: var(--tabtext); font-weight: 600; }
+  .advseg button.on::before { content: '✓ '; }
+  .advhint { margin: 0 0 12px; }
+  .advhint b.score { color: #1e7a46; }
+  .advlegend { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 7mm; }
+  .advlegend .lg { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 20px; background: var(--bg); border: 1px solid var(--line); font-size: 14.5px; }
+  .advlegend .lg small { color: #555; }
+  .advstats { margin: -4mm 0 6mm; font-size: 15px; color: #444; }
+  /* Σημεία στίξης */
+  .sent { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+  .sent .speak { --box: 14mm; }
+  .stx { font-family: var(--family); font-size: 30px; line-height: 2.1; }
+  .pm { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 1.15em; height: 1.15em;
+    padding: 0 .18em; margin: 0 .1em 0 .14em; border-radius: 999px; border: 2px solid var(--c); color: var(--c);
+    background: color-mix(in srgb, var(--c) 13%, #fff); font-weight: bold; line-height: 1; vertical-align: .05em;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pm i { position: absolute; top: -.62em; right: -.55em; font-style: normal; font-size: .46em; line-height: 1; }
+  .pm.blank { --c: #8a8f98; background: #fff; border-style: dashed; min-width: 1.3em; height: 1.3em; cursor: pointer; font: inherit; font-weight: bold; line-height: 1; color: #333; }
+  .pm.blank:hover { background: var(--tab); }
+  .pm.blank.ok { --c: #1e8e3e; border-style: solid; background: #e6f4ea; color: #1e8e3e; }
+  .pm.blank.bad { --c: #d93025; border-style: solid; background: #fce8e6; color: #d93025; animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .stx .nw { white-space: nowrap; }
+  .pmpop { position: absolute; z-index: 60; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); background: #fff; border-radius: 14px; box-shadow: var(--e3, 0 6px 20px rgba(0,0,0,.2)); padding: 8px; display: flex; gap: 6px; }
+  .pmpop button { border: 0; background: var(--bg); border-radius: 10px; padding: 6px 8px; cursor: pointer; font: inherit; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; }
+  .pmpop button:hover { background: var(--tab); }
+  .pmpop .pm { font-size: 26px; }
+  .prosody { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 8mm; }
+  .prosody > div { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .prosody .ph { display: flex; align-items: center; gap: 10px; font-size: 19px; font-family: var(--family); }
+  .prosody .ph .speak { --box: 11mm; margin: 0; }
+  .prosody svg { width: 100%; height: 38px; }
+  .prosody small { color: #555; font-size: 13.5px; }
+  /* Κεφαλαία */
+  .capw { position: relative; display: inline-block; }
+  .capw .cl { border-radius: .2em; padding: 0 .06em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .capw.start .cl { background: #d2e3fc; color: #174ea6; box-shadow: inset 0 -3px 0 #1a73e8; }
+  .capw.prop .cl { background: #feefc3; color: #8a4b00; box-shadow: inset 0 -3px 0 #f9ab00; }
+  .capw.prop::before { content: '👑'; position: absolute; left: 0; top: -.72em; font-size: .5em; line-height: 1; }
+  .capbtn { display: inline; min-height: 0; border: 0; background: transparent; font: inherit; color: inherit; padding: 0 .05em; border-radius: .2em; cursor: pointer; }
+  .capbtn:hover { background: var(--tab); }
+  .capbtn.on .cl { background: #feefc3; box-shadow: inset 0 -3px 0 #f9ab00; border-radius: .2em; }
+  .capbtn.ok { background: #e6f4ea; color: #1e8e3e; }
+  .capbtn.bad { background: #fce8e6; color: #d93025; }
+  .capbtn.miss { box-shadow: inset 0 -3px 0 #d93025; }
+  .pncards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4mm; }
+  .pncard { border: 1.5px dashed #888; margin: -0.75px; min-height: 34mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: var(--family); font-size: 26px; }
+  .pncard span { font-size: 34px; }
+  .sortrow { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 6mm; }
+  .sortrow div { flex: 1 1 200px; border: 2px solid; border-radius: 14px; padding: 10px 14px; font-size: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sortrow .k1 { border-color: #f9ab00; background: #fef7e0; }
+  .sortrow .k2 { border-color: #9aa0a6; background: #f8f9fa; }
+  /* Συλλαβές και τόνος */
+  .sylrow { align-items: center; flex-wrap: wrap; row-gap: 6px; }
+  .syl { display: flex; padding: calc(var(--box) * 0.09); border-radius: calc(var(--box) * 0.22); margin-right: calc(var(--box) * 0.14); cursor: pointer;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .syl.s0 { background: #ffd8a8; } .syl.s1 { background: #b2e5dc; }
+  .syl .box { margin-right: -1.5px; }
+  .syl:hover { filter: brightness(.96); }
+  .syl.mute { background: #e8eaed; }
+  .syl.st { background: #f28b82; box-shadow: 0 0 0 2px #c5221f; }
+  .syl.st .box { color: #b3261e !important; font-weight: bold; }
+  .sylrow.ex { flex-wrap: nowrap; }
+  .clap, .stchip { display: inline-flex; align-items: center; gap: 6px; margin-left: calc(var(--box) * 0.2); padding: 4px 12px; border-radius: 16px; font-size: 16px; white-space: nowrap;
+    background: var(--bg); border: 1px solid var(--line); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stchip .pos { display: inline-flex; gap: 3px; }
+  .stchip .pos i { width: 11px; height: 11px; border-radius: 50%; background: #dadce0; }
+  .stchip .pos i.on { background: #d93025; }
+  .stchip.warn { background: #fef7e0; border-color: #f9ab00; }
+  .nbtns { display: inline-flex; gap: 6px; margin-left: calc(var(--box) * 0.3); align-items: center; }
+  .nbtns b { font-weight: normal; font-size: 15px; color: #555; margin-right: 4px; }
+  .nbtns button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--outline, #79747e); background: #fff; font-size: 18px; cursor: pointer; }
+  .nbtns button:hover { background: var(--tab); }
+  .nbtns button.ok { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+  .nbtns button.bad { background: #fce8e6; border-color: #d93025; color: #d93025; animation: shake .35s; }
+  .box.vt { cursor: pointer; }
+  .box.vt:hover { outline: 3px solid #f9ab00; outline-offset: -4px; }
+  .task.ok .num, .task.ok .res { color: #1e8e3e; }
+  .task.bad .num, .task.bad .res { color: #d93025; }
+  .task .res { font-size: 28px; font-weight: bold; align-self: center; margin-left: 12px; }
+  .advwide .task { align-items: center; }
+  @media (max-width: 600px) {
+    .stx { font-size: 22px; }
+    .prosody { grid-template-columns: 1fr; }
+    .pncards { grid-template-columns: repeat(2, 1fr); }
+    .advseg button { padding: 0 11px; font-size: 14px; }
+    .nbtns button { width: 34px; height: 34px; font-size: 16px; }
+    .sylrow.ex { flex-wrap: wrap; }
+    .advbar { gap: 8px; }
+    .advbar .btn { padding: 0 12px; height: 36px; font-size: 13.5px; }
+  }
+  @media print {
+    .stx { font-size: 18pt; }
+    .advlegend .lg { border-color: #bbb; }
+    .toast, .pmpop { display: none !important; }
+  }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -561,7 +662,11 @@
   <button data-group="words" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-group="words" data-sub="dig" data-tab="t6">6. Δίφθογγοι</button>
   <button data-group="words" data-sub="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
-  <button data-group="words" data-sub="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
+  <button data-group="words" data-sub="adv" data-tab="t8">8. Σημεία στίξης</button>
+  <button data-group="words" data-sub="adv" data-tab="t9">9. Κεφαλαία</button>
+  <button data-group="words" data-sub="adv" data-tab="t10">10. Συλλαβές</button>
+  <button data-group="words" data-sub="adv" data-tab="t11">11. Ο τόνος</button>
+  <button data-group="words" data-sub="plan" data-tab="plan">🎓 Πλάνο μαθημάτων</button>
   <button data-group="num" data-sub="intro" data-tab="n1">1. Ο αριθμός</button>
   <button data-group="num" data-sub="intro" data-tab="n5">5. Κάρτες για κόψιμο</button>
   <button data-group="num" data-sub="games" data-tab="n2">2. Γρήγορη ματιά</button>
@@ -639,7 +744,7 @@
       </button>
       <button class="path p3" data-go="plan">
         <span class="pi">🎓</span><b>Έτοιμα μαθήματα</b>
-        <span>28 μαθήματα γραμμάτων και 18 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.</span>
+        <span>34 μαθήματα γραμμάτων και 18 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.</span>
         <i>Πάμε →</i>
       </button>
     </div>
@@ -748,10 +853,58 @@
     <div class="sheet"><p class="digStats" id="digStats2"></p><div id="digWords2"></div></div>
   </section>
 
+  <section id="t8">
+    <div class="noprint advbar">
+      <div class="advseg" data-for="t8" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
+      <button class="btn outline advEx" data-tab="t8">📝 Βάλε παράδειγμα</button>
+      <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
+      <button class="btn outline advAgain" data-tab="t8">🔄 Ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="t8hint"></p>
+    <div class="sheet"><h2 class="title" id="t8title"></h2><div id="t8out"></div></div>
+  </section>
+
+  <section id="t9">
+    <div class="noprint advbar">
+      <div class="advseg" data-for="t9" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">👑 Βάλε κορώνα</button><button data-mode="cards">🃏 Κάρτες</button></div>
+      <button class="btn outline advEx" data-tab="t9">📝 Βάλε παράδειγμα</button>
+      <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
+      <button class="btn outline advAgain" data-tab="t9">🔄 Ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="t9hint"></p>
+    <div class="sheet"><h2 class="title" id="t9title"></h2><div id="t9out"></div></div>
+  </section>
+
+  <section id="t10">
+    <div class="noprint advbar">
+      <div class="advseg" data-for="t10" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Πόσες συλλαβές;</button></div>
+      <button class="btn outline advEx" data-tab="t10">📝 Βάλε παράδειγμα</button>
+      <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
+      <button class="btn outline advAgain" data-tab="t10">🔄 Ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="t10hint"></p>
+    <div class="sheet"><h2 class="title" id="t10title"></h2><div id="t10out"></div></div>
+  </section>
+
+  <section id="t11">
+    <div class="noprint advbar">
+      <div class="advseg" data-for="t11" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Βάλε τον τόνο</button></div>
+      <button class="btn outline advEx" data-tab="t11">📝 Βάλε παράδειγμα</button>
+      <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
+      <button class="btn outline advAgain" data-tab="t11">🔄 Ξανά</button>
+      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+    </div>
+    <p class="hint noprint advhint" id="t11hint"></p>
+    <div class="sheet"><h2 class="title" id="t11title"></h2><div id="t11out"></div></div>
+  </section>
+
   <section id="plan">
     <div class="sheet biotext" style="max-width:none">
       <h2>🎓 Πλάνο μαθημάτων</h2>
-      <p>Μαθήματα με σειρά δυσκολίας για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τη συλλαβή «τα» και φτάνουμε σε φράσεις με δίφθογγους και δίψηφα σύμφωνα. Κάθε μάθημα έχει δραστηριότητες: πατήστε μία και η εφαρμογή βάζει μόνη της το κείμενο και σας πηγαίνει στη σωστή καρτέλα.</p>
+      <p>Μαθήματα με σειρά δυσκολίας για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τη συλλαβή «τα», φτάνουμε σε φράσεις με δίφθογγους και δίψηφα σύμφωνα και καταλήγουμε στα σημεία στίξης, τα κεφαλαία, τις συλλαβές και τον τόνο. Κάθε μάθημα έχει δραστηριότητες: πατήστε μία και η εφαρμογή βάζει μόνη της το κείμενο και σας πηγαίνει στη σωστή καρτέλα.</p>
       <div class="planbar noprint">
         <label><input type="checkbox" id="planKid" checked> Προσαρμογή για μικρά παιδιά (μεγάλα κουτάκια, χρωματιστά φωνήεντα/σύμφωνα)</label>
         <button class="btn" id="planRestore" style="display:none">↩ Επαναφορά του δικού μου κειμένου</button>
@@ -765,7 +918,8 @@
         ✂️ <b>Κόψε</b>: τυπώνουμε τα γράμματα ανακατεμένα, το παιδί τα κόβει με ψαλίδι και φτιάχνει ξανά τις λέξεις (καρτέλα 3)<br>
         🔤 <b>Βρες</b>: τα γράμματα κάθε λέξης είναι ανακατεμένα και το παιδί γράφει τη σωστή λέξη (καρτέλα 4)<br>
         ✏️ <b>Συμπλήρωσε</b>: λείπουν γράμματα από τις λέξεις και το παιδί τα συμπληρώνει (καρτέλα 5)<br>
-        🟨 <b>Δίφθογγοι</b>: οι δίφθογγοι φαίνονται χρωματιστοί (καρτέλα 6) · 🟪 <b>Δίψηφα</b>: τα δίψηφα σύμφωνα φαίνονται χρωματιστά (καρτέλα 7)
+        🟨 <b>Δίφθογγοι</b>: οι δίφθογγοι φαίνονται χρωματιστοί (καρτέλα 6) · 🟪 <b>Δίψηφα</b>: τα δίψηφα σύμφωνα φαίνονται χρωματιστά (καρτέλα 7)<br>
+        ❗ <b>Στίξη</b> (καρτέλα 8) · 👑 <b>Κεφαλαία</b> (καρτέλα 9) · 👏 <b>Συλλαβές</b> (καρτέλα 10) · 🎯 <b>Τόνος</b> (καρτέλα 11)
       </div>
       <div class="lessons" id="lessons"></div>
     </div>
@@ -779,8 +933,8 @@
       <h3 id="h-nav">🧭 Πώς είναι οργανωμένη η εφαρμογή</h3>
       <ul>
         <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες. Στο κινητό βρίσκονται στη μπάρα στο κάτω μέρος της οθόνης.</li>
-        <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Ασκήσεις · Δίφθογγοι &amp; δίψηφα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
-        <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Ασκήσεις (4, 5) · Δίφθογγοι &amp; δίψηφα (6, 7) · Μαθήματα (πλάνο 28 μαθημάτων).</li>
+        <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Ασκήσεις · Δίφθογγοι &amp; δίψηφα · Προχωρημένα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
+        <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Ασκήσεις (4, 5) · Δίφθογγοι &amp; δίψηφα (6, 7) · 🚀 Προχωρημένα (8. Σημεία στίξης, 9. Κεφαλαία, 10. Συλλαβές, 11. Ο τόνος) · Μαθήματα (πλάνο 34 μαθημάτων).</li>
         <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · Μαθήματα αριθμών.</li>
         <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
         <li>Η εφαρμογή θυμάται σε ποια καρτέλα ήσασταν σε κάθε ενότητα, οπότε όταν επιστρέφετε συνεχίζετε από εκεί.</li>
@@ -794,14 +948,14 @@
         <li><b>Γραμματοσειρά</b>: Arial, Verdana, Comic Sans ή Times New Roman.</li>
         <li><b>Χρώματα</b>: χωρίς χρώμα, χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε) ή χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια).</li>
         <li><b>Ο έλεγχος μετράει τόνους και διαλυτικά</b>: αν είναι τσεκαρισμένο, στις ασκήσεις το «α» δεν περνάει για «ά».</li>
-        <li><b>Όνομα μαθητή / Γραμμή «Όνομα / Ημερομηνία»</b>: στην κορυφή κάθε φύλλου (καρτέλες 2 έως 7) υπάρχει γραμμή «Όνομα: ____ Ημερομηνία: ____». Αν γράψετε όνομα, τυπώνεται συμπληρωμένο. Αν το αφήσετε κενό, μένει γραμμή για να γράψει το παιδί. Με το «Σημερινή ημερομηνία» μπαίνει αυτόματα η σημερινή ημερομηνία. Για λόγους απορρήτου, το όνομα δεν αποθηκεύεται και χάνεται όταν κλείσει η σελίδα.</li>
+        <li><b>Όνομα μαθητή / Γραμμή «Όνομα / Ημερομηνία»</b>: στην κορυφή κάθε φύλλου (καρτέλες 2 έως 11) υπάρχει γραμμή «Όνομα: ____ Ημερομηνία: ____». Αν γράψετε όνομα, τυπώνεται συμπληρωμένο. Αν το αφήσετε κενό, μένει γραμμή για να γράψει το παιδί. Με το «Σημερινή ημερομηνία» μπαίνει αυτόματα η σημερινή ημερομηνία. Για λόγους απορρήτου, το όνομα δεν αποθηκεύεται και χάνεται όταν κλείσει η σελίδα.</li>
         <li><b>Κράτα σημεία στίξης</b>: αν το τσεκάρετε, οι τελείες, τα κόμματα κ.λπ. μπαίνουν κι αυτά σε κουτάκια.</li>
         <li><b>Θέμα</b> (πάνω δεξιά): αλλάζει τα χρώματα της σελίδας. Δεν επηρεάζει τις εκτυπώσεις.</li>
       </ul>
 
       <h3 id="h-sound">🔊 Ήχος</h3>
       <ul>
-        <li>Στις καρτέλες 2, 4, 5, 6 και 7, κάθε λέξη έχει ένα κουμπί <b>🔊</b>. Το πατάτε και η συσκευή εκφωνεί τη λέξη. Στο «Συμπλήρωσε → όλα τα γράμματα» λειτουργεί σαν υπαγόρευση.</li>
+        <li>Στις καρτέλες 2, 4, 5, 6, 7, 10 και 11, κάθε λέξη έχει ένα κουμπί <b>🔊</b>. Στις καρτέλες 8 και 9 ακούγεται ολόκληρη η πρόταση, με τον επιτονισμό που δίνουν τα σημεία στίξης. Το πατάτε και η συσκευή εκφωνεί τη λέξη. Στο «Συμπλήρωσε → όλα τα γράμματα» λειτουργεί σαν υπαγόρευση.</li>
         <li>Με το <b>🐢 Αργή εκφώνηση</b> στις ρυθμίσεις, η λέξη ακούγεται πιο αργά.</li>
         <li>Χρησιμοποιείται <b>μόνο ελληνική φωνή</b> της συσκευής ή του browser. Αν η συσκευή δεν έχει, η εφαρμογή δεν μιλάει με ξένη προφορά, αλλά εμφανίζει μήνυμα. Για να προσθέσετε ελληνική φωνή:
           <b>Πιο εύκολο σε υπολογιστή</b>: ανοίξτε την εφαρμογή στον <b>Microsoft Edge</b>, που έχει ήδη ελληνικές φωνές (Αθηνά, Νέστορας) · 
@@ -869,10 +1023,47 @@
         <li><b>Μόνο λέξεις με δίψηφο σύμφωνο</b>: κρύβει τις υπόλοιπες λέξεις. Υπάρχουν εκτύπωση και PowerPoint.</li>
       </ul>
 
+      <h3 id="h-adv">🚀 Προχωρημένα (καρτέλες 8 έως 11)</h3>
+      <ul>
+        <li>Για παιδιά που ήδη διαβάζουν λέξεις: πώς διαβάζουμε μια πρόταση με τη σωστή φωνή, πού μπαίνει κεφαλαίο, πώς χωρίζεται η λέξη σε συλλαβές και πού μπαίνει ο τόνος.</li>
+        <li>Κάθε καρτέλα έχει δύο τρόπους: <b>👀 Δες</b> (παρουσίαση) και <b>✏️ Άσκηση</b> (το παιδί απαντά στην οθόνη ή στο χαρτί).</li>
+        <li><b>📝 Βάλε παράδειγμα</b>: βάζει έτοιμο κείμενο που ταιριάζει στην καρτέλα. Το δικό σας κείμενο δεν χάνεται: επιστρέφει με το <b>↩ Το δικό μου κείμενο</b>.</li>
+        <li><b>🔄 Ξανά</b>: καθαρίζει τις απαντήσεις της άσκησης.</li>
+      </ul>
+
+      <h3 id="h-t8">8. Σημεία στίξης</h3>
+      <ul>
+        <li>Κάθε πρόταση σε δική της γραμμή, με κουμπί 🔊. Τα σημεία στίξης φαίνονται σε χρωματιστά κυκλάκια με ένα μικρό σύμβολο που λέει τι κάνει η φωνή: <b>.</b> σταματώ · <b>,</b> μικρή ανάσα · <b>;</b> η φωνή ανεβαίνει · <b>!</b> φωνή με συναίσθημα · <b>·</b> μεγαλύτερη ανάσα · <b>:</b> ακολουθούν λόγια ή εξήγηση · <b>« »</b> κάποιος μιλάει · <b>…</b> κάτι μένει στη μέση · <b>—</b> αλλάζει αυτός που μιλάει.</li>
+        <li>Η κάρτα «Άκου τη διαφορά» δείχνει την ίδια φράση με τελεία, ερωτηματικό και θαυμαστικό, και πώς αλλάζει η μελωδία της φωνής.</li>
+        <li><b>✏️ Άσκηση</b>: οι τελείες, τα κόμματα, τα ερωτηματικά, τα θαυμαστικά και οι άνω τελείες γίνονται άδεια κυκλάκια. Το παιδί πατάει ένα κυκλάκι και διαλέγει. Το σωστό γίνεται πράσινο, το λάθος κόκκινο και μπορεί να το αλλάξει.</li>
+      </ul>
+
+      <h3 id="h-t9">9. Κεφαλαία και κύρια ονόματα</h3>
+      <ul>
+        <li><b>👀 Δες</b>: το κεφαλαίο στην αρχή κάθε πρότασης φαίνεται <span style="background:#d2e3fc;padding:0 6px;border-radius:4px">γαλάζιο</span> και τα κύρια ονόματα <span style="background:#feefc3;padding:0 6px;border-radius:4px">κίτρινα</span> με κορώνα 👑.</li>
+        <li><b>👑 Βάλε κορώνα</b>: όλο το κείμενο γράφεται με μικρά. Το παιδί πατάει τις λέξεις που θέλουν κεφαλαίο και μετά «✔ Έλεγχος».</li>
+        <li><b>🃏 Κάρτες</b>: ζευγάρια κύριου και κοινού ονόματος (Μαρία και κορίτσι, Αθήνα και πόλη…) για κόψιμο και ταξινόμηση.</li>
+        <li>Η καρτέλα δείχνει πάντα τα γράμματα όπως τα γράψατε, ανεξάρτητα από τη ρύθμιση «Γράμματα». Η εφαρμογή καταλαβαίνει ως κύριο όνομα κάθε λέξη με κεφαλαίο που δεν είναι στην αρχή πρότασης.</li>
+      </ul>
+
+      <h3 id="h-t10">10. Συλλαβές</h3>
+      <ul>
+        <li>Κάθε λέξη χωρίζεται σε συλλαβές με εναλλασσόμενα χρώματα, και δίπλα φαίνεται πόσα παλαμάκια (👏) χρειάζονται. Πατώντας μια συλλαβή, την ακούτε.</li>
+        <li>Ο χωρισμός ακολουθεί τους κανόνες της σχολικής γραμματικής: οι δίφθογγοι μένουν μαζί, τα σύμφωνα πάνε στην επόμενη συλλαβή όταν με αυτά αρχίζει ελληνική λέξη (ά-στρο, αλλά άν-θρω-πος, αγ-γού-ρι), και το άτονο «ι» πριν από φωνήεν ενώνεται μαζί του (παι-διά). Σε λίγες λέξεις υπάρχουν δύο αποδεκτοί χωρισμοί.</li>
+        <li><b>✏️ Πόσες συλλαβές;</b>: το παιδί ακούει τη λέξη, χτυπάει παλαμάκια και πατάει τον αριθμό. Κάθε λέξη εμφανίζεται μία φορά.</li>
+      </ul>
+
+      <h3 id="h-t11">11. Ο τόνος</h3>
+      <ul>
+        <li>Η συλλαβή που τονίζεται φαίνεται κόκκινη, με ετικέτα <b>λήγουσα</b>, <b>παραλήγουσα</b> ή <b>προπαραλήγουσα</b>. Οι λέξεις με μία συλλαβή σημειώνονται ότι δεν χρειάζονται τόνο, και όσες έχουν πολλές συλλαβές χωρίς τόνο σημειώνονται με ⚠.</li>
+        <li><b>✏️ Βάλε τον τόνο</b>: η λέξη εμφανίζεται χωρίς τόνο. Το παιδί πατάει το φωνήεν που ακούγεται πιο δυνατά. Σε δίψηφο φωνήεν (αι, ει, οι, ου, αυ, ευ) ο τόνος μπαίνει αυτόματα στο δεύτερο γράμμα, όπως στην ορθογραφία.</li>
+        <li>Με τη ρύθμιση «ΚΕΦΑΛΑΙΑ χωρίς τόνους», η καρτέλα δείχνει κεφαλαία με τόνους, γιατί εδώ ο τόνος είναι το θέμα.</li>
+      </ul>
+
       <h3 id="h-plan">🎓 Μαθήματα</h3>
       <ul>
-        <li>Έτοιμο πλάνο 28 μαθημάτων με αργό ρυθμό, ένα νέο γράμμα κάθε φορά, σε 7 ενότητες: Α. Πρώτες συλλαβές (τα, το, μα, πα…) · Β. Πρώτες λέξεις (μαμά, τόνος, λ, κ, ρ) · Γ. Νέα γράμματα και άρθρα (η, ω, υ, σ, ς, ο/η/το/τα) · Δ. Μικρές φράσεις · Ε. Δίφθογγοι (ου, αι, ει, οι, αυ, ευ) · ΣΤ. Δίψηφα σύμφωνα (μπ, ντ, γκ, γγ, τσ, τζ) · Ζ. Όλα μαζί.</li>
-        <li>Κάθε μάθημα γράφει τον στόχο του για τον εκπαιδευτικό και ένα παράδειγμα. Τα κουμπιά δραστηριοτήτων (👀 Δες, ✂️ Κόψε, 🔤 Βρες, ✏️ Συμπλήρωσε, 🟨 Δίφθογγοι, 🟪 Δίψηφα) βάζουν το κείμενο του μαθήματος και ανοίγουν την καρτέλα.</li>
+        <li>Έτοιμο πλάνο 34 μαθημάτων με αργό ρυθμό, ένα νέο γράμμα κάθε φορά, σε 8 ενότητες: Α. Πρώτες συλλαβές (τα, το, μα, πα…) · Β. Πρώτες λέξεις (μαμά, τόνος, λ, κ, ρ) · Γ. Νέα γράμματα και άρθρα (η, ω, υ, σ, ς, ο/η/το/τα) · Δ. Μικρές φράσεις · Ε. Δίφθογγοι (ου, αι, ει, οι, αυ, ευ) · ΣΤ. Δίψηφα σύμφωνα (μπ, ντ, γκ, γγ, τσ, τζ) · Ζ. Όλα μαζί · Η. Προχωρημένα (τελεία και κόμμα, ερωτηματικό και θαυμαστικό, κεφαλαία, κύρια ονόματα, συλλαβές, τόνος).</li>
+        <li>Κάθε μάθημα γράφει τον στόχο του για τον εκπαιδευτικό και ένα παράδειγμα. Τα κουμπιά δραστηριοτήτων (👀 Δες, ✂️ Κόψε, 🔤 Βρες, ✏️ Συμπλήρωσε, 🟨 Δίφθογγοι, 🟪 Δίψηφα, ❗ Στίξη, 👑 Κεφαλαία, 👏 Συλλαβές, 🎯 Τόνος) βάζουν το κείμενο του μαθήματος και ανοίγουν την καρτέλα.</li>
         <li>Με την «Προσαρμογή για μικρά παιδιά», τα κουτάκια μεγαλώνουν (περισσότερο στα πρώτα μαθήματα) και τα φωνήεντα/σύμφωνα χρωματίζονται.</li>
         <li>Το δικό σας κείμενο δεν χάνεται: με το «↩ Επαναφορά του δικού μου κειμένου» επιστρέφει.</li>
         <li>Τσεκάρετε «✓ Το κάναμε» σε κάθε μάθημα που ολοκληρώθηκε. Η μπάρα δείχνει την πρόοδο, που αποθηκεύεται σε αυτή τη συσκευή.</li>
@@ -1261,6 +1452,16 @@
       <h3>9. Ορθογραφία: ποιότητα αντί για ποσότητα</h3>
       <p class="keypoint">Είναι σημαντικό να καταλάβουμε ότι η ανάθεση της ορθογραφίας ως καθήκον για το σπίτι πρέπει να ξεφύγει από τη λογική του μεγέθους. Είναι πιο αποτελεσματικό να δουλέψουμε επιστημονικά και μεθοδικά, ώστε να καλλιεργήσουμε στους μαθητές/τριες τους μηχανισμούς και τις εκπαιδευτικές δεξιότητες που θα οδηγήσουν αβίαστα στην ανάπτυξη της ορθογραφικής ικανότητας, τονώνοντας ταυτόχρονα και την αυτοεκτίμησή τους. Συμπερασματικά, <b>προτάσσουμε την ποιοτική προσέγγιση έναντι της ποσοτικής</b>.</p>
 
+      <h3>10. Μετά την αποκωδικοποίηση: φωνή, κεφαλαία, συλλαβές και τόνος</h3>
+      <p>Όταν το παιδί διαβάζει τις λέξεις με σιγουριά, ο επόμενος στόχος είναι η <b>ευχέρεια</b>: να διαβάζει σωστά, με άνεση και με τη σωστή «μελωδία» στη φωνή. Η έρευνα θεωρεί την εκφραστική ανάγνωση (προσωδία) μέρος της ευχέρειας και τη συνδέει με την κατανόηση (Kuhn &amp; Stahl, 2003). Σε μελέτη που παρακολούθησε παιδιά για τρία χρόνια, όσα απέκτησαν νωρίς, στην Α΄ και Β΄ τάξη, μελωδία φωνής όμοια με των ενηλίκων, και όσα έκαναν λιγότερες άστοχες παύσεις, κατανοούσαν καλύτερα τα κείμενα στη Γ΄ τάξη (Miller &amp; Schwanenflugel, 2008). Γι’ αυτό τα σημεία στίξης παρουσιάζονται ως <b>οδηγίες για τη φωνή</b>: στην τελεία σταματώ, στο κόμμα παίρνω μια μικρή ανάσα, στο ερωτηματικό η φωνή ανεβαίνει. Το παιδί ακούει την ίδια φράση με διαφορετικό σημείο και καταλαβαίνει ότι η στίξη αλλάζει το νόημα.</p>
+      <p>Τα κεφαλαία γράμματα λειτουργούν κι αυτά ως σήματα: δείχνουν πού αρχίζει μια νέα σκέψη και ποια λέξη είναι το όνομα ενός συγκεκριμένου προσώπου ή τόπου. Όταν το παιδί βλέπει τα δύο είδη με διαφορετικό χρώμα, και την «κορώνα» στα κύρια ονόματα, μαθαίνει τον κανόνα μέσα από το νόημα και όχι με απομνημόνευση.</p>
+      <p>Οι συλλαβές είναι η πιο φυσική μονάδα του λόγου για τα μικρά παιδιά. Η επίγνωση των μεγάλων ηχητικών μονάδων, όπως η συλλαβή, αναπτύσσεται νωρίτερα από την επίγνωση των φωνημάτων και αποτελεί γέφυρα προς αυτήν (Goswami &amp; Bryant, 1990). Τα παλαμάκια και τα εναλλασσόμενα χρώματα κάνουν τη συλλαβή ορατή και κινητική.</p>
+      <p>Τέλος, ο τόνος. Στα ελληνικά, η θέση του τονισμένου φωνήεντος αλλάζει τη λέξη (πότε / ποτέ), και ο αναγνώστης πρέπει να τη βρει σωστά για να αναγνωρίσει τη λέξη. Έρευνα σε Έλληνες μαθητές έδειξε ότι ακόμη και τα μεγαλύτερα παιδιά δεν στηρίζονται πάντα στο σημάδι του τόνου, αλλά και στη γνώση των λέξεων και σε ένα «προεπιλεγμένο» μοτίβο, την παραλήγουσα (Protopapas, Gerakaki &amp; Alexandri, 2006). Γι’ αυτό αξίζει να διδάξουμε ρητά τι σημαίνει ο τόνος: ποια συλλαβή ακούγεται πιο δυνατά, και ότι αυτή είναι πάντα μία από τις τρεις τελευταίες.</p>
+      <figure>
+        <div class="demo"><div class="word sylrow" style="--box:44px"><div class="syl st"><div class="box">θ</div><div class="box">ά</div></div><div class="syl mute"><div class="box">λ</div><div class="box">α</div><div class="box">σ</div></div><div class="syl mute"><div class="box">σ</div><div class="box">α</div></div><span class="stchip"><span class="pos"><i class="on"></i><i></i><i></i></span>προπαραλήγουσα</span></div></div>
+        <figcaption>Θά-λασ-σα: τρεις συλλαβές, ο τόνος στην τρίτη από το τέλος, δηλαδή στην προπαραλήγουσα.</figcaption>
+      </figure>
+
       <h3>Τι πρέπει να έχουμε υπόψη</h3>
       <ul>
         <li>Η εφαρμογή είναι <b>εκπαιδευτικό εργαλείο</b> και όχι θεραπεία. Δεν αντικαθιστά την αξιολόγηση και την παρέμβαση από ειδικό, όταν υπάρχουν μαθησιακές δυσκολίες.</li>
@@ -1275,11 +1476,15 @@
         <li>Dehaene, S., &amp; Cohen, L. (2011). The unique role of the visual word form area in reading. <i>Trends in Cognitive Sciences</i>, 15(6), 254–262.</li>
         <li>Ehri, L. C. (2005). Learning to read words: Theory, findings, and issues. <i>Scientific Studies of Reading</i>, 9(2), 167–188.</li>
         <li>Elkonin, D. B. (1973). U.S.S.R. In J. Downing (Ed.), <i>Comparative Reading</i> (pp. 551–579). New York: Macmillan.</li>
+        <li>Goswami, U., &amp; Bryant, P. (1990). <i>Phonological Skills and Learning to Read</i>. Hove: Lawrence Erlbaum.</li>
         <li>Hebb, D. O. (1949). <i>The Organization of Behavior: A Neuropsychological Theory</i>. New York: Wiley.</li>
         <li>James, K. H., &amp; Engelhardt, L. (2012). The effects of handwriting experience on functional brain development in pre-literate children. <i>Trends in Neuroscience and Education</i>, 1(1), 32–42.</li>
+        <li>Kuhn, M. R., &amp; Stahl, S. A. (2003). Fluency: A review of developmental and remedial practices. <i>Journal of Educational Psychology</i>, 95(1), 3–21.</li>
         <li>Longcamp, M., Zerbato-Poudou, M.-T., &amp; Velay, J.-L. (2005). The influence of writing practice on letter recognition in preschool children: A comparison between handwriting and typing. <i>Acta Psychologica</i>, 119(1), 67–79.</li>
         <li>Martelli, M., Di Filippo, G., Spinelli, D., &amp; Zoccolotti, P. (2009). Crowding, reading, and developmental dyslexia. <i>Journal of Vision</i>, 9(4):14, 1–18.</li>
+        <li>Miller, J., &amp; Schwanenflugel, P. J. (2008). A longitudinal study of the development of reading prosody as a dimension of oral reading fluency in early elementary school children. <i>Reading Research Quarterly</i>, 43(4), 336–354.</li>
         <li>National Reading Panel (2000). <i>Teaching Children to Read: An Evidence-Based Assessment of the Scientific Research Literature on Reading and Its Implications for Reading Instruction</i>. Washington, DC: NICHD.</li>
+        <li>Protopapas, A., Gerakaki, S., &amp; Alexandri, S. (2006). Lexical and default stress assignment in reading Greek. <i>Journal of Research in Reading</i>, 29(4), 418–432.</li>
         <li>Seymour, P. H. K., Aro, M., &amp; Erskine, J. M. (2003). Foundation literacy acquisition in European orthographies. <i>British Journal of Psychology</i>, 94(2), 143–174.</li>
         <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <i>Cognitive Science</i>, 12(2), 257–285.</li>
         <li>Zorzi, M., Barbiero, C., Facoetti, A., Lonciari, I., Carrozzi, M., Montico, M., Bravar, L., George, F., Pech-Georgel, C., &amp; Ziegler, J. C. (2012). Extra-large letter spacing improves reading in dyslexia. <i>Proceedings of the National Academy of Sciences</i>, 109(28), 11455–11459.</li>
@@ -1427,7 +1632,7 @@ function updateHeads() {
   if (!$('headOn').checked) return;
   const name = $('studentName').value.trim();
   const today = new Date().toLocaleDateString('el-GR');
-  ['t2', 't3', 't4', 't5', 't6', 't7', 'n5'].forEach(id => {
+  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'n5'].forEach(id => {
     const sheet = $(id).querySelector('.sheet');
     if (!sheet) return;
     const h = document.createElement('div');
@@ -1467,6 +1672,7 @@ function toast(msg, ms) {
 // Οι μηχανικές φωνές «μπερδεύονται» με άτονα μονοσύλλαβα (π.χ. «μου» ακούγεται «ου»).
 // Μόνο για την εκφώνηση, βάζουμε τόνο στο τελευταίο φωνήεν της μίας συλλαβής: «μου» → «μού».
 function speechForm(text) {
+  if (/\S\s+\S/.test(text.trim())) return text.normalize('NFC').trim();   // φράση: αφήνουμε και τη στίξη για τον επιτονισμό
   let w = text.normalize('NFC').toLocaleLowerCase('el').replace(/[^\p{L}\p{M}]/gu, '');
   const d = w.normalize('NFD');
   if (/[\u0301\u0341]/.test(d)) return w;                    // έχει ήδη τόνο
@@ -1538,7 +1744,8 @@ function fitBoxes() {
   const cs = getComputedStyle(sheet);
   let avail = (document.querySelector('main').clientWidth || window.innerWidth)
               - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 12;
-  const fit = avail / (maxLen + 1.6);                         // + χώρος για την αρίθμηση των ασκήσεων
+  const act = document.querySelector('section.active');
+  const fit = avail / (maxLen + (act && /^t1[01]$/.test(act.id) ? (window.innerWidth > 600 ? 5.5 : 3.6) : 1.6));                         // + χώρος για την αρίθμηση των ασκήσεων
   document.documentElement.style.setProperty('--boxscreen', Math.max(16, Math.min(want, fit)) + 'px');
 }
 window.addEventListener('resize', fitBoxes);
@@ -1671,7 +1878,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 // Tabs
 // ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
 const SUBS = {
-  words: [['basic', '🔤', 'Βασικά'], ['ex', '✏️', 'Ασκήσεις'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['plan', '🎓', 'Μαθήματα']],
+  words: [['basic', '🔤', 'Βασικά'], ['ex', '✏️', 'Ασκήσεις'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['adv', '🚀', 'Προχωρημένα'], ['plan', '🎓', 'Μαθήματα']],
   num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['nplan', '🎓', 'Μαθήματα']],
   info: [['sci', '🔬', 'Η επιστήμη'], ['guide', '❓', 'Οδηγίες'], ['about', '👤', 'Σχετικά']]
 };
@@ -1885,12 +2092,20 @@ const LESSONS = [
   { st: 'ΣΤ. Δίψηφα σύμφωνα', t: 'Δίψηφα: μπ, ντ', g: 'Δύο σύμφωνα μαζί κάνουν έναν ήχο: «μπ» και «ντ».', x: 'η μπάλα η ντομάτα το μπάνιο', box: 28, a: ['t7', 't2', 't4', 't5'] },
   { t: 'Δίψηφα: γκ, γγ, τσ, τζ', g: 'Νέα δίψηφα σύμφωνα: «γκ», «γγ», «τσ», «τζ».', x: 'το γκολ το αγγούρι η τσάντα το τζάμι', box: 26, a: ['t7', 't2', 't4', 't5'] },
   // Ζ. Όλα μαζί
-  { st: 'Ζ. Όλα μαζί', t: 'Φράση με όλα μαζί', g: 'Μια φράση με δίφθογγους και δίψηφα. Τα βρίσκουμε όλα!', x: 'Ο παππούς μου είναι καλός και παίζει μπάλα μαζί μου.', box: 24, a: ['t6', 't7', 't2', 't4', 't5'] }
+  { st: 'Ζ. Όλα μαζί', t: 'Φράση με όλα μαζί', g: 'Μια φράση με δίφθογγους και δίψηφα. Τα βρίσκουμε όλα!', x: 'Ο παππούς μου είναι καλός και παίζει μπάλα μαζί μου.', box: 24, a: ['t6', 't7', 't2', 't4', 't5'] },
+  // Η. Προχωρημένα
+  { st: 'Η. Προχωρημένα', t: 'Τελεία και κόμμα', g: 'Στην τελεία σταματάμε, στο κόμμα παίρνουμε μια μικρή ανάσα. Διαβάζουμε φωναχτά και ακούμε τη διαφορά.', x: 'Η Λίνα πήρε μήλα, πορτοκάλια και μπανάνες. Μετά πήγε σπίτι.', box: 26, a: ['t8', 't2'] },
+  { t: 'Ερωτηματικό και θαυμαστικό', g: 'Ίδιες λέξεις, άλλο σημείο, άλλη φωνή: λέω, ρωτάω, χαίρομαι.', x: 'Ήρθε ο μπαμπάς. Ήρθε ο μπαμπάς; Ήρθε ο μπαμπάς!', box: 26, a: ['t8'] },
+  { t: 'Κεφαλαίο στην αρχή', g: 'Κάθε πρόταση αρχίζει με κεφαλαίο. Το βρίσκουμε μετά από κάθε τελεία.', x: 'Το σπίτι μας είναι μικρό. Έχει μια κόκκινη πόρτα. Στον κήπο παίζει η γάτα.', box: 26, a: ['t9', 't8'] },
+  { t: 'Κύρια ονόματα', g: 'Τα ονόματα ανθρώπων, ζώων, πόλεων και χωρών γράφονται πάντα με κεφαλαίο. Φοράνε «κορώνα» 👑.', x: 'Η Μαρία και ο Νίκος μένουν στην Αθήνα. Ο σκύλος τους λέγεται Ρεξ.', box: 26, a: ['t9'] },
+  { t: 'Συλλαβές', g: 'Χτυπάμε παλαμάκια σε κάθε συλλαβή: πα-τά-τα. Πόσες συλλαβές έχει η λέξη;', x: 'μαμά πατάτα ελέφαντας αυτοκίνητο παιδιά', box: 26, a: ['t10', 't2'] },
+  { t: 'Ο τόνος', g: 'Ο τόνος μπαίνει σε μία από τις τρεις τελευταίες συλλαβές: λήγουσα, παραλήγουσα, προπαραλήγουσα. Οι λέξεις με μία συλλαβή δεν παίρνουν τόνο.', x: 'μαμά πόρτα θάλασσα φως ποδήλατο', box: 26, a: ['t11', 't10'] }
 ];
 const ACT_TIP = { t2: 'Δες τις λέξεις σε κουτάκια', t3: 'Τύπωσε τα γράμματα ανακατεμένα για να τα κόψει το παιδί',
   t4: 'Βρες τη λέξη από τα ανακατεμένα γράμματα', t5: 'Συμπλήρωσε τα γράμματα που λείπουν',
-  t6: 'Δες τους δίφθογγους χρωματιστούς', t7: 'Δες τα δίψηφα σύμφωνα χρωματιστά' };
-const ACT = { t2: '👀 Δες', t3: '✂️ Κόψε', t4: '🔤 Βρες', t5: '✏️ Συμπλήρωσε', t6: '🟨 Δίφθογγοι', t7: '🟪 Δίψηφα' };
+  t6: 'Δες τους δίφθογγους χρωματιστούς', t7: 'Δες τα δίψηφα σύμφωνα χρωματιστά',
+  t8: 'Δες και άκου τα σημεία στίξης', t9: 'Κεφαλαία στην αρχή και στα κύρια ονόματα', t10: 'Χώρισε τις λέξεις σε συλλαβές', t11: 'Βρες πού μπαίνει ο τόνος' };
+const ACT = { t2: '👀 Δες', t3: '✂️ Κόψε', t4: '🔤 Βρες', t5: '✏️ Συμπλήρωσε', t6: '🟨 Δίφθογγοι', t7: '🟪 Δίψηφα', t8: '❗ Στίξη', t9: '👑 Κεφαλαία', t10: '👏 Συλλαβές', t11: '🎯 Τόνος' };
 let planDone = JSON.parse(localStorage.getItem('gk_planDone28') || '[]');
 
 function renderPlan() {
@@ -1927,7 +2142,7 @@ let activeLesson = null;
 function applyLesson(i, tab) {
   const L = LESSONS[i];
   // κρατάμε το δικό σας κείμενο, για επαναφορά
-  if (localStorage.getItem('gk_myText') === null && !LESSONS.some(x => x.x === $('text').value))
+  if (localStorage.getItem('gk_myText') === null && !isSampleText($('text').value))
     localStorage.setItem('gk_myText', $('text').value);
   $('text').value = L.x;
   if ($('planKid').checked) {
@@ -1937,7 +2152,7 @@ function applyLesson(i, tab) {
   }
   if (tab === 't6') { $('dgVd').checked = $('dgAu').checked = true; }
   if (tab === 't7') { $('dgCd').checked = $('dgTs').checked = true; }
-  refresh(); renderDig();
+  refresh(); renderDig(); renderAdv();
   activeLesson = i;
   showLessonBanner();
   showTab(tab);
@@ -1947,7 +2162,7 @@ function showLessonBanner() {
   document.querySelectorAll('.lessonBanner').forEach(b => b.remove());
   if (activeLesson === null) return;
   const L = LESSONS[activeLesson];
-  ['t2', 't3', 't4', 't5', 't6', 't7'].forEach(id => {
+  ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11'].forEach(id => {
     const d = document.createElement('div');
     d.className = 'lessonBanner noprint';
     d.innerHTML = `<b>🎓 Μάθημα ${activeLesson + 1}: <span></span></b>`;
@@ -1975,7 +2190,7 @@ $('planRestore').onclick = () => {
   $('text').value = t;
   localStorage.removeItem('gk_myText');
   activeLesson = null; showLessonBanner();
-  refresh(); renderDig(); renderPlan();
+  refresh(); renderDig(); renderAdv(); renderPlan();
   showTab('t1');
 };
 $('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDone28', '[]'); renderPlan(); };
@@ -2798,6 +3013,453 @@ updClear();
   layout();
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(layout, 50); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
+
+// ===== Προχωρημένα: σημεία στίξης (8), κεφαλαία (9), συλλαβές (10), τόνος (11) =====
+const ADV_TABS = ['t8', 't9', 't10', 't11'];
+const ADV_EX = {
+  t8: 'Ήρθε ο μπαμπάς. Ήρθε ο μπαμπάς; Ήρθε ο μπαμπάς! Η Μαρία φώναξε: «Πάμε στη θάλασσα!» Πήραμε μπάλα, νερό και καπέλα. Πού είναι το φτυαράκι; Το βρήκαμε· ήταν στην άμμο. Και μετά… ησυχία.',
+  t9: 'Η Μαρία και ο Νίκος μένουν στην Αθήνα. Ο σκύλος τους λέγεται Ρεξ. Το καλοκαίρι πάνε στη Νάξο με τη γιαγιά Ελένη. Από το σπίτι βλέπουν το Αιγαίο.',
+  t10: 'μαμά πατάτα ελέφαντας αυτοκίνητο παιδιά σχολείο άστρο άνθρωπος αγγούρι μπάλα',
+  t11: 'μαμά πόρτα θάλασσα ποδήλατο τραπέζι φως παιδί μήλο ουρανός αυτοκίνητο'
+};
+const ADV_TITLE = {
+  t8: { see: 'Σημεία στίξης: οδηγίες για τη φωνή μας', do: 'Βάλε το σωστό σημείο στίξης' },
+  t9: { see: 'Πού μπαίνει κεφαλαίο;', do: 'Βάλε κορώνα 👑 στις λέξεις που θέλουν κεφαλαίο', cards: 'Κύριο ή κοινό; Κόψε τις κάρτες και βρες τα ζευγάρια' },
+  t10: { see: 'Χτυπάμε παλαμάκια: οι συλλαβές', do: 'Πόσες συλλαβές έχει κάθε λέξη;' },
+  t11: { see: 'Πού ακούγεται πιο δυνατά; Ο τόνος', do: 'Βάλε τον τόνο στη σωστή θέση' }
+};
+const advMode = {};
+ADV_TABS.forEach(t => { advMode[t] = localStorage.getItem('gk_mode_' + t) || 'see'; });
+const isSampleText = v => LESSONS.some(x => x.x === v) || Object.values(ADV_EX).includes(v);
+const advText = () => $('text').value.normalize('NFC').replace(/\.{3}/g, '…').trim();
+const hasTonos = s => /[́́]/.test(s.normalize('NFD'));
+const noTonos = s => s.normalize('NFD').replace(/[́́]/g, '').normalize('NFC');
+const isCap = w => /^\p{Lu}/u.test(w);
+function advSetHint(tab, html) { $(tab + 'hint').innerHTML = html; }
+function advScore(tab, ok, total, extra) {
+  advSetHint(tab, (ok === total ? '🎉 ' : '') + `Σωστά: <b class="score">${ok} από ${total}</b>` + (extra || ''));
+}
+
+// --- Χωρισμός κειμένου σε λέξεις, κενά και σημεία στίξης ---
+const PM = {
+  '.': { n: 'Τελεία', i: '⏹', m: 'σταματώ', c: '#d93025' },
+  ',': { n: 'Κόμμα', i: '🌬️', m: 'μικρή ανάσα', c: '#e8710a' },
+  ';': { n: 'Ερωτηματικό', i: '↗️', m: 'ρωτάω: η φωνή ανεβαίνει', c: '#1a73e8' },
+  '!': { n: 'Θαυμαστικό', i: '😮', m: 'φωνή με συναίσθημα', c: '#9334e6' },
+  '·': { n: 'Άνω τελεία', i: '⏸', m: 'ανάσα πιο μεγάλη από το κόμμα', c: '#8d6e63' },
+  ':': { n: 'Άνω κάτω τελεία', i: '👉', m: 'ακολουθούν λόγια ή εξήγηση', c: '#00897b' },
+  '«': { n: 'Εισαγωγικά', i: '💬', m: 'κάποιος μιλάει', c: '#188038' },
+  '…': { n: 'Αποσιωπητικά', i: '💭', m: 'κάτι μένει στη μέση', c: '#5f6368' },
+  '—': { n: 'Παύλα', i: '🗣️', m: 'αλλάζει αυτός που μιλάει', c: '#3949ab' }
+};
+const PM_ALIAS = { '»': '«', '"': '«', '“': '«', '”': '«', '–': '—' };
+const PM_EX = ['.', ',', ';', '!', '·'];   // όσα γίνονται άσκηση
+const pmKey = ch => PM[ch] ? ch : PM_ALIAS[ch] || null;
+function pmTokens(s) {
+  const out = [], re = /([\p{L}\p{M}\p{N}’']+)|(\s+)|(.)/gsu;
+  let m;
+  while ((m = re.exec(s))) {
+    if (m[1]) out.push({ w: m[1] });
+    else if (m[2]) out.push({ s: true });
+    else {
+      const ch = m[3], prev = out[out.length - 1];
+      if (ch === '-' && (!prev || prev.s)) out.push({ p: '-', k: '—' });
+      else if (pmKey(ch)) out.push({ p: ch, k: pmKey(ch) });
+      else out.push({ w: ch });
+    }
+  }
+  return out;
+}
+// Προτάσεις: κόβουμε μετά από . ; ! … (και κλείσιμο εισαγωγικών) όταν ακολουθεί κεφαλαίο ή τέλος
+function sentences(s) {
+  const T = pmTokens(s), out = [];
+  let cur = [];
+  for (let i = 0; i < T.length; i++) {
+    cur.push(T[i]);
+    if (T[i].p && ['.', ';', '!', '…'].includes(T[i].k)) {
+      while (T[i + 1] && T[i + 1].p && ['»', '"', '”'].includes(T[i + 1].p)) cur.push(T[++i]);
+      let j = i + 1; while (T[j] && (T[j].s || (T[j].p && !PM_EX.includes(T[j].k)))) j++;
+      if (!T[j] || (T[j].w && isCap(T[j].w))) { out.push(cur); cur = []; }
+    }
+  }
+  if (cur.some(t => !t.s)) out.push(cur);
+  return out.map(ts => { while (ts.length && ts[0].s) ts.shift(); while (ts.length && ts[ts.length - 1].s) ts.pop(); return ts; }).filter(ts => ts.length);
+}
+const sentText = ts => ts.map(t => t.s ? ' ' : t.w || t.p).join('');
+function pmBadge(ch, key, tag) {
+  const d = document.createElement(tag || 'span'), P = PM[key];
+  d.className = 'pm'; d.style.setProperty('--c', P.c); d.title = P.n + ': ' + P.m;
+  d.innerHTML = '<b></b><i aria-hidden="true"></i>';
+  d.firstChild.textContent = ch; d.lastChild.textContent = P.i;
+  return d;
+}
+function sentRow(ts, fillTok) {
+  const row = document.createElement('div'); row.className = 'sent';
+  row.appendChild(speakBtn(sentText(ts)));
+  const s = document.createElement('div'); s.className = 'stx';
+  let last = null;   // λέξη και σημείο στίξης μένουν κολλητά (δεν σπάνε σε δύο γραμμές)
+  ts.forEach((t, k) => {
+    const el = fillTok(t, k);
+    if (!t.s && last) {
+      let nw = last.parentNode && last.parentNode.classList && last.parentNode.classList.contains('nw') ? last.parentNode : null;
+      if (!nw) { nw = document.createElement('span'); nw.className = 'nw'; s.replaceChild(nw, last); nw.appendChild(last); }
+      nw.appendChild(el);
+    } else s.appendChild(el);
+    last = t.s ? null : el;
+  });
+  row.appendChild(s);
+  return row;
+}
+function advLegend(keys) {
+  const d = document.createElement('div'); d.className = 'advlegend';
+  keys.forEach(k => { const l = document.createElement('span'); l.className = 'lg'; l.appendChild(pmBadge(k === '«' ? '« »' : k, k));
+    const t = document.createElement('span'); t.innerHTML = `<b></b> <small></small>`; t.firstChild.textContent = PM[k].n; t.lastChild.textContent = PM[k].m;
+    l.appendChild(t); d.appendChild(l); });
+  return d;
+}
+function prosodyCard() {
+  const d = document.createElement('div'); d.className = 'prosody noprint';
+  [['Ήρθε ο μπαμπάς.', 'Λέω κάτι: η φωνή πέφτει και σταματώ.', 'M4,12 C40,12 80,16 116,32', '#d93025'],
+   ['Ήρθε ο μπαμπάς;', 'Ρωτάω: η φωνή ανεβαίνει στο τέλος.', 'M4,26 C50,28 86,26 116,6', '#1a73e8'],
+   ['Ήρθε ο μπαμπάς!', 'Χαίρομαι ή εκπλήσσομαι: η φωνή δυναμώνει.', 'M4,30 C30,4 70,2 116,22', '#9334e6']].forEach(([s, m, p, c]) => {
+    const x = document.createElement('div');
+    x.innerHTML = `<div class="ph"></div><svg viewBox="0 0 120 38" aria-hidden="true"><path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="${p.split(' ').pop().split(',')[0]}" cy="${p.split(',').pop()}" r="5" fill="${c}"/></svg><small></small>`;
+    x.querySelector('.ph').append(speakBtn(s), s); x.querySelector('small').textContent = m;
+    d.appendChild(x);
+  });
+  const w = document.createElement('div'); w.className = 'noprint';
+  w.innerHTML = '<p class="advstats" style="margin:0 0 8px"><b>Άκου τη διαφορά:</b> ίδιες λέξεις, άλλο σημείο, άλλη φωνή.</p>';
+  w.appendChild(d); return w;
+}
+
+// --- Καρτέλα 8: σημεία στίξης ---
+let pmPop = null;
+function closePmPop() { if (pmPop) { pmPop.remove(); pmPop = null; } }
+document.addEventListener('click', e => { if (pmPop && !e.target.closest('.pmpop, .pm.blank')) closePmPop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePmPop(); });
+function renderT8() {
+  const out = $('t8out'); out.innerHTML = ''; closePmPop();
+  const S = sentences(advText()), mode = advMode.t8;
+  if (!S.length) { out.innerHTML = EMPTY; advSetHint('t8', ''); return; }
+  const used = {};
+  S.flat().forEach(t => { if (t.p) used[t.k] = (used[t.k] || 0) + 1; });
+  const keys = Object.keys(PM).filter(k => used[k]);
+  if (mode === 'see') {
+    out.appendChild(prosodyCard());
+    if (keys.length) out.appendChild(advLegend(keys));
+    S.forEach(ts => out.appendChild(sentRow(ts, t => t.s ? document.createTextNode(' ') : t.p ? pmBadge(t.p, t.k) : document.createTextNode(t.w))));
+    advSetHint('t8', keys.length ? 'Βρέθηκαν: ' + keys.map(k => PM[k].n.toLowerCase() + ' × ' + used[k]).join(' · ') + '. Πατήστε 🔊 για να ακούσετε κάθε πρόταση.' : 'Το κείμενο δεν έχει σημεία στίξης. Δοκιμάστε το «📝 Βάλε παράδειγμα».');
+    return;
+  }
+  // Άσκηση
+  out.appendChild(advLegend(PM_EX));
+  const blanks = [];
+  S.forEach(ts => out.appendChild(sentRow(ts, t => {
+    if (t.s) return document.createTextNode(' ');
+    if (!t.p) return document.createTextNode(t.w);
+    if (!PM_EX.includes(t.k)) return pmBadge(t.p, t.k);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pm blank'; b.textContent = '';
+    b.setAttribute('aria-label', 'Διάλεξε σημείο στίξης');
+    b.dataset.ans = t.k; blanks.push(b);
+    b.onclick = e => {
+      e.stopPropagation(); closePmPop();
+      if (b.classList.contains('ok')) return;
+      pmPop = document.createElement('div'); pmPop.className = 'pmpop';
+      PM_EX.forEach(k => { const o = document.createElement('button'); o.type = 'button'; o.appendChild(pmBadge(k, k)); o.append(PM[k].n);
+        o.onclick = () => {
+          b.textContent = k; b.classList.remove('ok', 'bad'); void b.offsetWidth;
+          b.classList.add(k === b.dataset.ans ? 'ok' : 'bad'); closePmPop();
+          advScore('t8', blanks.filter(x => x.classList.contains('ok')).length, blanks.length, ' · Πατήστε ένα κόκκινο κυκλάκι για να το αλλάξετε.');
+        };
+        pmPop.appendChild(o); });
+      document.body.appendChild(pmPop);
+      const r = b.getBoundingClientRect(), w = pmPop.offsetWidth;
+      pmPop.style.left = Math.max(8, Math.min(window.scrollX + r.left + r.width / 2 - w / 2, window.scrollX + document.documentElement.clientWidth - w - 8)) + 'px';
+      pmPop.style.top = (window.scrollY + r.bottom + 8) + 'px';
+    };
+    return b;
+  })));
+  advSetHint('t8', blanks.length ? `Πατήστε κάθε άδειο κυκλάκι και διαλέξτε σημείο. Κενά: <b>${blanks.length}</b>. Στο χαρτί, το παιδί τα γράφει με το μολύβι.`
+    : 'Δεν υπάρχουν τελείες, κόμματα, ερωτηματικά ή θαυμαστικά για άσκηση. Δοκιμάστε το «📝 Βάλε παράδειγμα».');
+}
+
+// --- Καρτέλα 9: κεφαλαία και κύρια ονόματα ---
+function capInfo() {
+  const S = sentences(advText()), words = [];
+  S.forEach(ts => {
+    let first = true, prevP = null;
+    ts.forEach(t => {
+      if (t.s) return;
+      if (t.p) { prevP = t.k; return; }
+      if (!/\p{L}/u.test(t.w)) return;
+      const startPos = first || prevP === '«' || prevP === ':' || prevP === '—';
+      words.push({ t, w: t.w, cap: isCap(t.w), startPos });
+      first = false; prevP = null;
+    });
+  });
+  const key = w => noTonos(w.toLocaleLowerCase('el'));
+  const proper = new Set(words.filter(x => x.cap && !x.startPos && !(x.w.length > 1 && x.w === x.w.toLocaleUpperCase('el'))).map(x => key(x.w)));
+  words.forEach(x => { x.kind = !x.cap ? '' : proper.has(key(x.w)) ? 'prop' : x.startPos ? 'start' : 'prop'; });
+  return { S, words };
+}
+function capWordEl(w, kind) {
+  const s = document.createElement('span'); s.className = 'capw' + (kind ? ' ' + kind : '');
+  const L = letters(w);
+  if (kind) { const c = document.createElement('span'); c.className = 'cl'; c.textContent = L[0]; s.append(c, L.slice(1).join('')); }
+  else s.textContent = w;
+  return s;
+}
+const NOUNS = [['👧', 'Μαρία', 'κορίτσι'], ['👦', 'Νίκος', 'αγόρι'], ['🏙️', 'Αθήνα', 'πόλη'], ['🗺️', 'Ελλάδα', 'χώρα'],
+  ['⛰️', 'Όλυμπος', 'βουνό'], ['🐕', 'Ρεξ', 'σκύλος'], ['🐈', 'Ψιψίνα', 'γάτα'], ['🌊', 'Αιγαίο', 'θάλασσα']];
+function renderT9() {
+  const out = $('t9out'); out.innerHTML = '';
+  const mode = advMode.t9;
+  if (mode === 'cards') {
+    out.innerHTML = `<div class="sortrow"><div class="k1">👑 <b>Κύριο όνομα</b>: το όνομα ενός συγκεκριμένου ανθρώπου, ζώου ή τόπου. Γράφεται πάντα με κεφαλαίο.</div>
+      <div class="k2">🔤 <b>Κοινό όνομα</b>: λέξη για όλα τα ίδια πράγματα. Γράφεται με μικρό, εκτός αν είναι στην αρχή της πρότασης.</div></div>`;
+    const g = document.createElement('div'); g.className = 'pncards';
+    shuffle(NOUNS.flatMap(([e, p, c]) => [[e, p], [e, c]])).forEach(([e, w]) => {
+      const c = document.createElement('div'); c.className = 'pncard'; c.innerHTML = '<span></span><b style="font-weight:normal"></b>';
+      c.firstChild.textContent = e; c.lastChild.textContent = w; g.appendChild(c);
+    });
+    out.appendChild(g);
+    advSetHint('t9', 'Τυπώστε και κόψτε τις κάρτες. Το παιδί βρίσκει τα ζευγάρια (Μαρία ↔ κορίτσι) και τα βάζει σε δύο στήλες: 👑 κύρια και κοινά ονόματα. Με το «🔀 Ανακάτεμα» βγαίνει νέα σειρά.');
+    return;
+  }
+  const { S, words } = capInfo();
+  if (!S.length) { out.innerHTML = EMPTY; advSetHint('t9', ''); return; }
+  const byTok = new Map(words.map(x => [x.t, x]));
+  if (mode === 'see') {
+    out.insertAdjacentHTML('beforeend', `<div class="advlegend"><span class="lg"><span class="capw start"><span class="cl" style="font-size:20px;padding:0 6px">Α</span></span><span><b>Αρχή πρότασης</b> <small>μετά από τελεία, ερωτηματικό, θαυμαστικό</small></span></span>
+      <span class="lg"><span class="capw prop" style="margin-top:8px"><span class="cl" style="font-size:20px;padding:0 6px">Μ</span></span><span><b>Κύριο όνομα</b> <small>άνθρωποι, ζώα, πόλεις, χώρες: πάντα κεφαλαίο</small></span></span></div>`);
+    S.forEach(ts => out.appendChild(sentRow(ts, t => {
+      if (t.s) return document.createTextNode(' ');
+      if (t.p) return document.createTextNode(t.p);
+      const x = byTok.get(t); return capWordEl(t.w, x ? x.kind : '');
+    })));
+    const pr = [...new Set(words.filter(x => x.kind === 'prop').map(x => x.w))];
+    advSetHint('t9', `Κεφαλαία στην αρχή πρότασης: <b>${words.filter(x => x.kind === 'start').length}</b> · Κύρια ονόματα: <b>${pr.length}</b>` + (pr.length ? ' (' + pr.map(w => w.replace(/[<&]/g, '')).join(', ') + ')' : ''));
+    return;
+  }
+  // Βάλε κορώνα: όλα πεζά, το παιδί πατάει όσες λέξεις θέλουν κεφαλαίο
+  const btns = [];
+  S.forEach(ts => out.appendChild(sentRow(ts, t => {
+    if (t.s) return document.createTextNode(' ');
+    if (t.p) return document.createTextNode(t.p);
+    const x = byTok.get(t);
+    if (!x) return document.createTextNode(t.w);
+    const low = t.w.toLocaleLowerCase('el'), L = letters(low);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'capbtn';
+    const set = on => { b.classList.toggle('on', on); b.innerHTML = '<span class="cl"></span>';
+      b.firstChild.textContent = on ? L[0].toUpperCase() : L[0]; b.append(L.slice(1).join('')); b.dataset.on = on ? '1' : ''; };
+    set(false);
+    b.onclick = () => { b.classList.remove('ok', 'bad', 'miss'); set(!b.dataset.on); };
+    b.dataset.ans = x.cap ? '1' : ''; btns.push(b);
+    return b;
+  })));
+  const chk = document.createElement('p'); chk.className = 'noprint'; chk.style.marginTop = '6mm';
+  const cb = document.createElement('button'); cb.className = 'btn'; cb.textContent = '✔ Έλεγχος';
+  cb.onclick = () => {
+    let ok = 0, wrong = 0; const need = btns.filter(b => b.dataset.ans).length;
+    btns.forEach(b => { b.classList.remove('ok', 'bad', 'miss');
+      if (b.dataset.ans && b.dataset.on) { b.classList.add('ok'); ok++; }
+      else if (b.dataset.ans) b.classList.add('miss');
+      else if (b.dataset.on) { b.classList.add('bad'); wrong++; } });
+    advScore('t9', ok, need, wrong ? ` · Περιττά κεφαλαία: <b style="color:#d93025">${wrong}</b>` : '');
+  };
+  chk.appendChild(cb); out.appendChild(chk);
+  advSetHint('t9', 'Όλο το κείμενο είναι με μικρά. Πατήστε τις λέξεις που θέλουν κεφαλαίο (αρχή πρότασης ή κύριο όνομα) και μετά «✔ Έλεγχος».');
+}
+
+// --- Συλλαβισμός (κανόνες της σχολικής γραμματικής) ---
+const DIGR = ['αι', 'ει', 'οι', 'υι', 'ου', 'αυ', 'ευ', 'ηυ'];
+// συμπλέγματα συμφώνων με τα οποία αρχίζει ελληνική λέξη
+const ONS = new Set('βγ βδ βλ βρ γδ γκ γλ γν γρ δρ θλ θν θρ κλ κν κρ κτ μν μπ ντ πλ πν πρ πτ σβ σγ σθ σκ σμ σπ στ σφ σχ τζ τμ τρ τσ φθ φλ φρ φτ χθ χλ χν χρ χτ'.split(' '));
+function sylUnits(word) {
+  const info = letters(word).map(g => {
+    const d = g.normalize('NFD'); let b = d.charAt(0).toLocaleLowerCase('el'); if (b === 'ς') b = 'σ';
+    return { g, b, v: VOWELS.includes(b), ton: /[́́]/.test(d), dia: /̈/.test(d) };
+  });
+  const U = [];
+  for (let i = 0; i < info.length; i++) {
+    const a = info[i], n = info[i + 1];
+    if (a.v && n && n.v && !a.ton && !a.dia && !n.dia && DIGR.includes(a.b + n.b))
+      { U.push({ v: true, idx: [i, i + 1], ton: n.ton, it: ['ει', 'οι'].includes(a.b + n.b) }); i++; }
+    else U.push({ v: a.v, idx: [i], ton: a.ton, it: a.v && !a.dia && 'ιηυ'.includes(a.b) });
+  }
+  return { info, U };
+}
+function syllabify(word) {
+  const { info, U } = sylUnits(word), nuc = [];
+  let merge = false;
+  U.forEach((u, j) => {
+    if (!u.v) return;
+    if (merge) nuc[nuc.length - 1].push(j); else nuc.push([j]);
+    // συνίζηση: άτονο ι, η, υ, ει, οι μετά από σύμφωνο και πριν από φωνήεν («παι-διά», «ή-λιος»)
+    merge = u.it && !u.ton && j > 0 && !U[j - 1].v && U[j + 1] && U[j + 1].v;
+  });
+  if (nuc.length < 2) return [word];
+  const cuts = [];
+  for (let k = 0; k < nuc.length - 1; k++) {
+    const a = nuc[k][nuc[k].length - 1] + 1, b = nuc[k + 1][0];
+    const c = U.slice(a, b).map(u => info[u.idx[0]].b);
+    let i = 0; while (c.length - i >= 2 && !ONS.has(c[i] + c[i + 1])) i++;
+    cuts.push(a + Math.min(i, c.length));
+  }
+  const out = []; let from = 0;
+  [...cuts, U.length].forEach(to => { out.push(U.slice(from, to).flatMap(u => u.idx.map(x => info[x].g)).join('')); from = to; });
+  return out;
+}
+const advWords = () => advText().split(/\s+/).map(w => w.replace(/[^\p{L}\p{M}]/gu, '')).filter(Boolean);
+function advUnique(list) { const seen = new Set(); return list.filter(w => { const k = w.toLocaleLowerCase('el'); if (seen.has(k)) return false; seen.add(k); return true; }); }
+function sylBand(syl, k, extra) {
+  const b = document.createElement('div'); b.className = 'syl s' + (k % 2) + (extra ? ' ' + extra : '');
+  b.title = 'Άκουσε: ' + syl; b.onclick = () => speak(syl);
+  letters(syl).forEach(ch => b.appendChild(makeBox(ch)));
+  return b;
+}
+function clapChip(n) { const c = document.createElement('span'); c.className = 'clap'; c.textContent = '👏 × ' + n; c.title = n === 1 ? '1 συλλαβή' : n + ' συλλαβές'; return c; }
+function taskRow(n) {
+  const t = document.createElement('div'); t.className = 'task';
+  t.innerHTML = `<div class="num">${n}.</div>`; return t;
+}
+
+// --- Καρτέλα 10: συλλαβές ---
+function renderT10() {
+  const out = $('t10out'); out.innerHTML = '';
+  const W = advWords().map(applyCase);
+  if (!W.length) { out.innerHTML = EMPTY; advSetHint('t10', ''); return; }
+  if (advMode.t10 === 'see') {
+    W.forEach(w => {
+      const s = syllabify(w), row = document.createElement('div'); row.className = 'word sylrow';
+      row.appendChild(speakBtn(w)); s.forEach((x, k) => row.appendChild(sylBand(x, k)));
+      row.appendChild(clapChip(s.length)); out.appendChild(row);
+    });
+    advSetHint('t10', 'Κάθε συλλαβή έχει δικό της χρώμα. Πατήστε μια συλλαβή για να την ακούσετε. Χτυπάμε παλαμάκια σε κάθε συλλαβή.');
+    return;
+  }
+  const U = advUnique(W); let ok = 0;
+  U.forEach((w, i) => {
+    const s = syllabify(w), t = taskRow(i + 1), body = document.createElement('div');
+    body.className = 'word sylrow ex'; body.style.margin = '0';
+    body.appendChild(speakBtn(w)); letters(w).forEach(ch => body.appendChild(makeBox(ch)));
+    const nb = document.createElement('div'); nb.className = 'nbtns'; nb.innerHTML = '<b>Συλλαβές:</b>';
+    for (let n = 1; n <= Math.max(5, s.length); n++) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.onclick = () => {
+        if (nb.dataset.done) return;
+        if (n === s.length) {
+          b.classList.add('ok'); nb.dataset.done = '1'; ok++;
+          [...body.querySelectorAll('.box')].forEach(x => x.remove());
+          const sp = body.querySelector('.speak');
+          s.forEach((x, k) => body.insertBefore(sylBand(x, k), nb));
+          if (sp) body.insertBefore(sp, body.firstChild);
+          advScore('t10', ok, U.length);
+        } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); }
+      };
+      nb.appendChild(b);
+    }
+    body.appendChild(nb); t.appendChild(body); out.appendChild(t);
+  });
+  advSetHint('t10', 'Το παιδί ακούει τη λέξη, χτυπάει παλαμάκια και πατάει τον αριθμό. Όταν βρει τη σωστή απάντηση, οι συλλαβές χρωματίζονται. Στο χαρτί κυκλώνει τον αριθμό.');
+}
+
+// --- Καρτέλα 11: ο τόνος ---
+const STRESS = ['', 'λήγουσα', 'παραλήγουσα', 'προπαραλήγουσα'];
+function stressChip(n, pos) {
+  const c = document.createElement('span'); c.className = 'stchip';
+  if (n === 1) { c.textContent = 'μία συλλαβή: δεν χρειάζεται τόνο'; return c; }
+  if (!pos) { c.classList.add('warn'); c.textContent = '⚠ λείπει ο τόνος;'; return c; }
+  const p = document.createElement('span'); p.className = 'pos'; p.setAttribute('aria-hidden', 'true');
+  for (let k = 3; k >= 1; k--) { const i = document.createElement('i'); if (k === pos) i.className = 'on'; if (k <= n) p.appendChild(i); }
+  c.append(p, STRESS[pos] || 'τόνος πιο πίσω');
+  return c;
+}
+const t11Words = () => advWords().map(w => $('caseMode').value === 'upperNoTonos' ? w.toUpperCase() : applyCase(w));
+function renderT11() {
+  const out = $('t11out'); out.innerHTML = '';
+  const W = t11Words();
+  if (!W.length) { out.innerHTML = EMPTY; advSetHint('t11', ''); return; }
+  if (advMode.t11 === 'see') {
+    out.insertAdjacentHTML('beforeend', `<div class="advlegend"><span class="lg"><span class="stchip" style="margin:0"><span class="pos"><i></i><i></i><i class="on"></i></span></span><b>λήγουσα</b> <small>η τελευταία συλλαβή</small></span>
+      <span class="lg"><span class="stchip" style="margin:0"><span class="pos"><i></i><i class="on"></i><i></i></span></span><b>παραλήγουσα</b> <small>η προτελευταία</small></span>
+      <span class="lg"><span class="stchip" style="margin:0"><span class="pos"><i class="on"></i><i></i><i></i></span></span><b>προπαραλήγουσα</b> <small>η τρίτη από το τέλος</small></span></div>`);
+    W.forEach(w => {
+      const s = syllabify(w), si = s.findIndex(hasTonos), pos = si < 0 ? 0 : s.length - si;
+      const row = document.createElement('div'); row.className = 'word sylrow';
+      row.appendChild(speakBtn(w)); s.forEach((x, k) => row.appendChild(sylBand(x, k, s.length > 1 ? (k === si ? 'st' : 'mute') : 'mute')));
+      row.appendChild(stressChip(s.length, pos)); out.appendChild(row);
+    });
+    advSetHint('t11', 'Η συλλαβή που ακούγεται πιο δυνατά είναι κόκκινη. Ο τόνος μπαίνει πάντα σε μία από τις τρεις τελευταίες συλλαβές. Οι λέξεις με μία συλλαβή δεν παίρνουν τόνο (εκτός από λίγες, όπως «πού;», «πώς;», «ή»).');
+    return;
+  }
+  const U = advUnique(W).filter(w => syllabify(w).length > 1 && (w.normalize('NFD').match(/[́́]/g) || []).length === 1);
+  if (!U.length) { out.innerHTML = '<p class="empty">Δεν υπάρχουν λέξεις με τόνο και δύο ή περισσότερες συλλαβές. Δοκιμάστε το «📝 Βάλε παράδειγμα».</p>'; advSetHint('t11', ''); return; }
+  let ok = 0;
+  U.forEach((w, i) => {
+    const { info, U: units } = sylUnits(w), t = taskRow(i + 1), body = document.createElement('div');
+    body.className = 'word sylrow ex'; body.style.margin = '0';
+    body.appendChild(speakBtn(w));
+    const plain = info.map(x => noTonos(x.g)), boxes = [];
+    const res = document.createElement('span'); res.className = 'res';
+    plain.forEach((ch, k) => {
+      const b = makeBox(ch); boxes.push(b);
+      if (info[k].v) {
+        b.classList.add('vt'); b.title = 'Βάλε εδώ τον τόνο';
+        b.onclick = () => {
+          if (t.classList.contains('ok')) return;
+          const u = units.find(x => x.idx.includes(k)), at = u.idx[u.idx.length - 1];   // σε δίψηφο φωνήεν, ο τόνος πάει στο 2ο γράμμα
+          boxes.forEach((x, m) => { x.textContent = plain[m]; });
+          boxes[at].textContent = (plain[at].normalize('NFD') + '́').normalize('NFC');
+          const right = info[at].ton;
+          t.classList.remove('ok', 'bad'); void t.offsetWidth; t.classList.add(right ? 'ok' : 'bad');
+          res.textContent = right ? '✓' : '✗';
+          if (right) { ok++; advScore('t11', ok, U.length); }
+        };
+      }
+      body.appendChild(b);
+    });
+    body.appendChild(res); t.appendChild(body); out.appendChild(t);
+  });
+  advSetHint('t11', 'Ο τόνος λείπει. Το παιδί ακούει τη λέξη (🔊), βρίσκει ποια συλλαβή ακούγεται πιο δυνατά και πατάει το φωνήεν. Στο χαρτί βάζει τον τόνο με το μολύβι.');
+}
+
+// --- Κοινά: τρόπος, παράδειγμα, επαναφορά ---
+const ADV_RENDER = { t8: renderT8, t9: renderT9, t10: renderT10, t11: renderT11 };
+function renderAdvTab(tab) {
+  document.querySelectorAll(`.advseg[data-for="${tab}"] button`).forEach(b => {
+    const on = b.dataset.mode === advMode[tab]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+  $(tab + 'title').textContent = ADV_TITLE[tab][advMode[tab]];
+  const again = $(tab).querySelector('.advAgain');
+  again.style.display = advMode[tab] === 'see' ? 'none' : '';
+  again.textContent = tab === 't9' && advMode[tab] === 'cards' ? '🔀 Ανακάτεμα' : '🔄 Ξανά';
+  $(tab).querySelector('.advRestore').style.display = localStorage.getItem('gk_myText') !== null ? '' : 'none';
+  ADV_RENDER[tab]();
+}
+function renderAdv() { ADV_TABS.forEach(renderAdvTab); }
+document.querySelectorAll('.advseg button').forEach(b => b.onclick = () => {
+  const tab = b.parentNode.dataset.for; advMode[tab] = b.dataset.mode;
+  localStorage.setItem('gk_mode_' + tab, b.dataset.mode); renderAdvTab(tab); fitBoxes();
+});
+document.querySelectorAll('.advAgain').forEach(b => b.onclick = () => renderAdvTab(b.dataset.tab));
+document.querySelectorAll('.advEx').forEach(b => b.onclick = () => {
+  const v = $('text').value;
+  if (localStorage.getItem('gk_myText') === null && !isSampleText(v)) localStorage.setItem('gk_myText', v);
+  $('text').value = ADV_EX[b.dataset.tab];
+  activeLesson = null; showLessonBanner();
+  refresh(); renderDig(); renderAdv();
+  toast('Μπήκε το κείμενο του παραδείγματος. Το δικό σας κείμενο επιστρέφει με «↩ Το δικό μου κείμενο».', 5000);
+});
+document.querySelectorAll('.advRestore').forEach(b => b.onclick = () => {
+  const t = localStorage.getItem('gk_myText'); if (t === null) return;
+  $('text').value = t; localStorage.removeItem('gk_myText');
+  activeLesson = null; showLessonBanner();
+  refresh(); renderDig(); renderAdv();
+});
+$('text').addEventListener('input', renderAdv);
+['caseMode', 'family', 'colorMode'].forEach(id => $(id).addEventListener('change', renderAdv));
+renderAdv();
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
