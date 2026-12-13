@@ -499,6 +499,17 @@
   .bstage:fullscreen #bCanvas { height: 100vh; }
   .bstage:fullscreen .bcap:not(:empty) { display: block; }
   .bstage:fullscreen .bviews { right: 16px; bottom: 16px; } .bstage:fullscreen .bviews button { font-size: 15px; padding: 7px 14px; }
+  /* Αρχική: σταθερό ύψος σε όλα τα παραδείγματα */
+  .hero-demo { height: 380px; min-height: 0; justify-content: flex-start; gap: 0; padding: 22px 18px 14px; }
+  .hd-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; flex: 0 0 auto; }
+  .hd-s1 { height: 80px; } .hd-s2 { height: 150px; gap: 2px; } .hd-s3 { height: 66px; }
+  .hd-s2 .hd-num { font-size: 76px; }
+  .hd-long { width: 4px; height: 110px; border-radius: 2px; background: linear-gradient(var(--line), var(--p)); position: relative; transform-origin: top; }
+  .hd-long::after { content: ''; position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); border: 9px solid transparent; border-top: 12px solid var(--p); border-bottom: 0; }
+  .hd-grow { transform: scaleY(0); animation: hdgrow .6s ease-out forwards; }
+  @keyframes hdgrow { to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .hd-grow { animation: none; transform: none; } } .hd-cap { margin-top: 12px; height: 20px; } .hd-dots { margin-top: auto; }
+  @media (max-width: 520px) { .hd-long { height: 92px; } .hero-demo { height: 330px; } .hd-s1 { height: 70px; } .hd-s2 { height: 130px; } .hd-s2 .hd-num { font-size: 62px; } .hd-s3 { height: 52px; } .hd-pic { font-size: 54px; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -2681,10 +2692,13 @@ renderNPlan();
   let i = 0, timer = null;
   function scene() {
     const s = SC[i];
-    let h = `<div class="hd-pic hd-pop">${s.pic}</div><div class="hd-arrow hd-pop" style="animation-delay:.35s">⬇</div>`;
-    if (s.num) h += `<div class="hd-num hd-pop" style="animation-delay:.6s">${s.num}</div>`;
-    h += '<div class="hd-row">' + s.boxes.map((ch, k) =>
-      `<div class="hb ${ch.length > 1 ? 'g' : kind(ch) === 'v' ? 'v' : 'c'} hd-pop" style="animation-delay:${(s.num ? 1.0 : .7) + k * .3}s">${ch}</div>`).join('') + '</div>';
+    // σταθερές θέσεις σε όλα τα παραδείγματα, ώστε τίποτα να μη μετακινείται
+    let h = `<div class="hd-slot hd-s1"><div class="hd-pic hd-pop">${s.pic}</div></div>`;
+    h += '<div class="hd-slot hd-s2">' + (s.num
+      ? `<div class="hd-arrow hd-pop" style="animation-delay:.35s">⬇</div><div class="hd-num hd-pop" style="animation-delay:.6s">${s.num}</div><div class="hd-arrow hd-pop" style="animation-delay:.8s">⬇</div>`
+      : `<div class="hd-long hd-grow" style="animation-delay:.3s"></div>`) + '</div>';
+    h += '<div class="hd-slot hd-s3"><div class="hd-row">' + s.boxes.map((ch, k) =>
+      `<div class="hb ${ch.length > 1 ? 'g' : kind(ch) === 'v' ? 'v' : 'c'} hd-pop" style="animation-delay:${(s.num ? 1.0 : .7) + k * .3}s">${ch}</div>`).join('') + '</div></div>';
     h += `<div class="hd-cap hd-pop" style="animation-delay:${(s.num ? 1.2 : .9) + s.boxes.length * .3}s">${s.cap}</div>`;
     h += '<div class="hd-dots">' + SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') + '</div>';
     demo.innerHTML = h;
