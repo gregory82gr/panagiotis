@@ -488,6 +488,17 @@
     .bctl select { max-width: 100%; }
     .bctl label { max-width: 100%; }
   }
+  /* Ζωντανός εγκέφαλος: πλατύτερη σελίδα και μεγαλύτερο 3D */
+  body.wide main { max-width: min(1760px, 100%); }
+  @media (min-width: 900px) { #bCanvas { height: clamp(540px, 74vh, 900px); } .bside { flex: 0 1 320px; } }
+  .bviews .bfs { background: rgba(255,255,255,.3); font-weight: 600; margin-right: 6px; }
+  .bcap { display: none; position: absolute; left: 16px; top: 16px; max-width: min(560px, 60%); background: rgba(10,18,32,.78); color: #fff;
+    padding: 12px 16px; border-radius: 12px; font-size: 18px; line-height: 1.45; pointer-events: none; }
+  .bcap b { color: #ffd36e; }
+  .bstage:fullscreen { border-radius: 0; }
+  .bstage:fullscreen #bCanvas { height: 100vh; }
+  .bstage:fullscreen .bcap:not(:empty) { display: block; }
+  .bstage:fullscreen .bviews { right: 16px; bottom: 16px; } .bstage:fullscreen .bviews button { font-size: 15px; padding: 7px 14px; }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -853,6 +864,7 @@
         <li>Στις Πληροφορίες → Η επιστήμη υπάρχει τρισδιάστατο, κινούμενο μοντέλο του εγκεφάλου. Δείχνει πώς ταξιδεύει η πληροφορία όταν βλέπουμε κάτι (π.χ. μια γάτα), το αναγνωρίζουμε, το λέμε και το γράφουμε, σε 12 βήματα.</li>
         <li><b>▶ Ξεκίνα</b> για όλη τη ροή, <b>⏭ Επόμενο βήμα</b> για να προχωράτε ένα-ένα βήμα με τα παιδιά. Μπορείτε επίσης να πατήσετε ένα βήμα στη λίστα δεξιά. Με το «Παύση σε κάθε βήμα», η ροή σταματά σε κάθε περιοχή.</li>
         <li>Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο, ή διαλέξτε έτοιμη όψη (Πλάγια, Μπροστά, Από πάνω, Πίσω).</li>
+        <li>Με το <b>⛶ Πλήρης οθόνη</b> ο εγκέφαλος γεμίζει όλη την οθόνη, ιδανικό για προβολή στον πίνακα. Πάνω αριστερά φαίνεται η εξήγηση του τρέχοντος βήματος. Για έξοδο πατήστε «✕ Έξοδος» ή Esc.</li>
         <li>Οι ετικέτες, οι λοβοί, οι νευρώνες και οι διαδρομές ανοιγοκλείνουν. Στο «Επιλογή ετικετών» μπορείτε να κρύψετε όποια ετικέτα θέλετε, π.χ. για να ρωτήσετε τα παιδιά «πώς λέγεται αυτή η περιοχή;».</li>
         <li>Μπορείτε να αλλάξετε το αντικείμενο (γάτα, σκύλος, μήλο…) ή να διαλέξετε σενάριο αριθμού (π.χ. 3 γάτες → «τρία» → 3). Αν η συσκευή έχει ελληνική φωνή, η λέξη ακούγεται στο βήμα «Λέμε».</li>
       </ul>
@@ -1075,7 +1087,8 @@
       <details class="bdet"><summary>Επιλογή ετικετών</summary><div id="bLabelList"></div></details>
       <div class="bwrap">
         <div class="bstage"><canvas id="bCanvas"></canvas>
-          <div class="bviews"><button data-v="left">Πλάγια</button><button data-v="front">Μπροστά</button><button data-v="top">Από πάνω</button><button data-v="back">Πίσω</button></div>
+          <div class="bcap" id="bCap"></div>
+          <div class="bviews"><button class="bfs" id="bFull" title="Πλήρης οθόνη">⛶ Πλήρης οθόνη</button><button data-v="left">Πλάγια</button><button data-v="front">Μπροστά</button><button data-v="top">Από πάνω</button><button data-v="back">Πίσω</button></div>
         </div>
         <div class="bside">
           <div class="bnow" id="bNow">Πατήστε «▶ Ξεκίνα».</div>
@@ -1682,6 +1695,7 @@ function showTab(id) {
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
   if (curTab !== id) { const sec = $(id); if (sec) { sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); } }
   curTab = id;
+  document.body.classList.toggle('wide', id === 'brain');
   const navEl = document.querySelector('nav'), act = btn && vis.length > 1 ? btn : null;
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
@@ -2297,7 +2311,7 @@ document.querySelector('[data-tab="plan"]').addEventListener('click', renderPlan
       if (step >= STEPS.length - 1 && (step > STEPS.length - 1 || t >= 1)) { ctx.font = `bold ${Math.round((word.num ? 30 : 18) * f)}px Arial`; ctx.fillStyle = '#d0bfff'; ctx.fillText(word.out, x, y + 28 * f); } }
     // ετικέτες
     if ($('bLabels').checked) {
-      ctx.font = (W < 520 ? '10px' : '13px') + ' Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.font = (W < 520 ? '10px' : W > 1100 ? '15px' : '13px') + ' Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       const DY = { eyes: -16, thal: -18, v1: -14, it: 6, wer: -16, broca: 22, mmouth: -18, vwfa: -18, exner: -16, mhand: -18, cereb: 20, ips: -30, ntf: 0, arc: -14, lf: -12, lp: 18, lt: 44, lo: -32 };
       const SIDE = { broca: 'r', it: 'l', lt: 'l', ntf: 'l', ips: 'r' };
       const lab = (k, p, txt, col) => {
@@ -2713,6 +2727,17 @@ $('clearText').onclick = () => {
   t.appendChild(u);
 };
 updClear();
+
+// Ζωντανός εγκέφαλος: πλήρης οθόνη με λεζάντα του τρέχοντος βήματος
+(function () {
+  const st = document.querySelector('.bstage'), fb = $('bFull');
+  if (!st.requestFullscreen) { fb.style.display = 'none'; return; }
+  fb.onclick = () => document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen();
+  document.addEventListener('fullscreenchange', () => { fb.textContent = document.fullscreenElement ? '✕ Έξοδος' : '⛶ Πλήρης οθόνη'; });
+  const sync = () => { $('bCap').innerHTML = $('bNow').innerHTML; };
+  new MutationObserver(sync).observe($('bNow'), { childList: true, subtree: true, characterData: true });
+  sync();
+})();
 
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
