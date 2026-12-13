@@ -462,12 +462,15 @@
     .subs { padding: 10px 12px 4px; }
     .subs button { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
     .subs button:first-child { padding-left: 14px; } .subs button:last-child { padding-right: 14px; }
+    .subs { gap: 8px; }
+    .subs button, .subs button:first-child, .subs button:last-child { border-radius: 18px; margin-left: 0; padding: 0 14px; flex: 0 0 auto; }
+    .subs .ic { display: none; }
   }
   .groups .gi { margin-right: 6px; } .groups .homebtn .gi { margin: 0; } .groups .homebtn .gl { display: none; }
   /* Κινητό: οι ενότητες γίνονται μπάρα πλοήγησης στο κάτω μέρος (Material navigation bar) */
   @media (max-width: 600px) {
     body { padding-bottom: 76px; }
-    .groups { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    .groups { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
       padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 var(--line), 0 -2px 8px rgba(0,0,0,.08); overflow: visible; }
     .gsep { display: none; }
     .groups button, .groups button:not(.homebtn), .groups .homebtn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -515,7 +518,6 @@
   <button data-group="home" class="homebtn" title="Αρχική" aria-label="Αρχική"><span class="gi">🏠</span><span class="gl">Αρχική</span></button>
   <span class="gsep" aria-hidden="true"></span>
   <button data-group="words"><span class="gi">🔤</span><span class="gl">Λέξεις</span></button>
-  <button data-group="ex"><span class="gi">✏️</span><span class="gl">Ασκήσεις</span></button>
   <button data-group="num"><span class="gi">🔢</span><span class="gl">Αριθμοί</span></button>
   <button data-group="info"><span class="gi">ℹ️</span><span class="gl">Πληροφορίες</span></button>
 </div>
@@ -525,11 +527,11 @@
   <button data-group="words" data-sub="basic" data-tab="t1" class="active">1. Κείμενο</button>
   <button data-group="words" data-sub="basic" data-tab="t2">2. Λέξεις σε κουτάκια</button>
   <button data-group="words" data-sub="basic" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+  <button data-group="words" data-sub="ex" data-tab="t4">4. Βρες τη λέξη</button>
+  <button data-group="words" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-group="words" data-sub="dig" data-tab="t6">6. Δίφθογγοι</button>
   <button data-group="words" data-sub="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
   <button data-group="words" data-sub="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
-  <button data-group="ex" data-sub="ex" data-tab="t4">4. Βρες τη λέξη</button>
-  <button data-group="ex" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-group="num" data-sub="intro" data-tab="n1">1. Ο αριθμός</button>
   <button data-group="num" data-sub="intro" data-tab="n5">5. Κάρτες για κόψιμο</button>
   <button data-group="num" data-sub="games" data-tab="n2">2. Γρήγορη ματιά</button>
@@ -746,10 +748,9 @@
 
       <h3 id="h-nav">🧭 Πώς είναι οργανωμένη η εφαρμογή</h3>
       <ul>
-        <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · ✏️ Ασκήσεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες.</li>
-        <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Δίφθογγοι &amp; δίψηφα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
-        <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Δίφθογγοι &amp; δίψηφα (6, 7) · Μαθήματα (πλάνο 28 μαθημάτων).</li>
-        <li><b>✏️ Ασκήσεις</b>: καρτέλες 4 και 5.</li>
+        <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες. Στο κινητό βρίσκονται στη μπάρα στο κάτω μέρος της οθόνης.</li>
+        <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Ασκήσεις · Δίφθογγοι &amp; δίψηφα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
+        <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Ασκήσεις (4, 5) · Δίφθογγοι &amp; δίψηφα (6, 7) · Μαθήματα (πλάνο 28 μαθημάτων).</li>
         <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · Μαθήματα αριθμών.</li>
         <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
         <li>Η εφαρμογή θυμάται σε ποια καρτέλα ήσασταν σε κάθε ενότητα, οπότε όταν επιστρέφετε συνεχίζετε από εκεί.</li>
@@ -1638,8 +1639,7 @@ function refresh() { save(); updateStyle(); renderWords(); renderMixed(); render
 // Tabs
 // ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
 const SUBS = {
-  words: [['basic', '🔤', 'Βασικά'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['plan', '🎓', 'Μαθήματα']],
-  ex: [['ex', '✏️', 'Ασκήσεις']],
+  words: [['basic', '🔤', 'Βασικά'], ['ex', '✏️', 'Ασκήσεις'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['plan', '🎓', 'Μαθήματα']],
   num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['nplan', '🎓', 'Μαθήματα']],
   info: [['sci', '🔬', 'Η επιστήμη'], ['guide', '❓', 'Οδηγίες'], ['about', '👤', 'Σχετικά']]
 };
@@ -1683,8 +1683,9 @@ function showTab(id) {
   if (curTab !== id) { const sec = $(id); if (sec) { sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); } }
   curTab = id;
   const navEl = document.querySelector('nav'), act = btn && vis.length > 1 ? btn : null;
-  if (act && navEl.scrollWidth > navEl.clientWidth) navEl.scrollLeft = Math.max(0, act.offsetLeft - 24);
-  const sAct = subs.querySelector('.active'); if (sAct && subs.scrollWidth > subs.clientWidth) subs.scrollLeft = Math.max(0, sAct.offsetLeft - 24);
+  const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
+    if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
+  reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
   $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
