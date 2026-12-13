@@ -177,6 +177,7 @@
   .b10 { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; justify-content: center; }
   .rod { display: grid; grid-template-rows: repeat(10, var(--u, 13px)); width: var(--u, 13px); border: 2px solid #1e4fa8; background: #cfe0ff; }
   .rod > div { border-bottom: 1px solid #7aa0e0; }
+  .b10 .rod.g3 { margin-left: calc(var(--u, 13px) * 1.4); }
   .cube { width: var(--u, 13px); height: var(--u, 13px); border: 2px solid #c0560b; background: #ffe0c2; }
   .cubes { display: grid; grid-template-columns: repeat(2, var(--u, 13px)); gap: 2px; }
   .qcap { font-size: 14px; color: #556; text-align: center; }
@@ -1272,7 +1273,7 @@
     <div class="sheet">
       <div class="n2bar noprint">
         <label>Διάταξη: <select id="n2Lay"><option value="tf">Πλαίσιο δεκάδας</option><option value="dice">Ζάρι</option><option value="rand">Σκόρπια</option></select></label>
-        <label>Χρόνος: <input type="range" id="n2Time" min="0.5" max="3" step="0.25" value="1.5"> <span id="n2TimeV"></span></label>
+        <label>Χρόνος: <input type="range" id="n2Time" min="0.5" max="5" step="0.25" value="1.5"> <span id="n2TimeV"></span></label>
         <button class="btn green" id="n2Go">👀 Δείξε</button>
         <span class="score" id="n2Score"></span>
       </div>
@@ -2921,7 +2922,8 @@ function quantityEl(n, size) {
   } else {
     const b = document.createElement('div'); b.className = 'b10';
     if (size) b.style.setProperty('--u', Math.round(size / 2.3) + 'px');
-    for (let t = 0; t < Math.floor(n / 10); t++) { const r = document.createElement('div'); r.className = 'rod'; for (let i = 0; i < 10; i++) r.appendChild(document.createElement('div')); b.appendChild(r); }
+    const T = Math.floor(n / 10);
+    for (let t = 0; t < T; t++) { const r = document.createElement('div'); r.className = 'rod' + (T > 3 && t > 0 && t % 3 === 0 ? ' g3' : ''); for (let i = 0; i < 10; i++) r.appendChild(document.createElement('div')); b.appendChild(r); }
     if (n % 10) { const c = document.createElement('div'); c.className = 'cubes'; for (let i = 0; i < n % 10; i++) { const q = document.createElement('div'); q.className = 'cube'; c.appendChild(q); } b.appendChild(c); }
     wrap.appendChild(b);
     const cap = document.createElement('div'); cap.className = 'qcap';
