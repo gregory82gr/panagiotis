@@ -510,6 +510,13 @@
   @keyframes hdgrow { to { transform: scaleY(1); } }
   @media (prefers-reduced-motion: reduce) { .hd-grow { animation: none; transform: none; } } .hd-cap { margin-top: 12px; height: 20px; } .hd-dots { margin-top: auto; }
   @media (max-width: 520px) { .hd-long { height: 92px; } .hero-demo { height: 330px; } .hd-s1 { height: 70px; } .hd-s2 { height: 130px; } .hd-s2 .hd-num { font-size: 62px; } .hd-s3 { height: 52px; } .hd-pic { font-size: 54px; } }
+  /* Αχνά ζωάκια και αντικείμενα στα πλαϊνά κενά */
+  #doodles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  #doodles span { position: absolute; line-height: 1; filter: grayscale(1) contrast(.9); opacity: .11; user-select: none;
+    animation: dfloat var(--d, 14s) ease-in-out var(--dl, 0s) infinite alternate; }
+  @keyframes dfloat { from { transform: translateY(0) rotate(var(--r, 0deg)); } to { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); } }
+  @media (prefers-reduced-motion: reduce) { #doodles span { animation: none; transform: rotate(var(--r, 0deg)); } }
+  @media print { #doodles { display: none !important; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -527,6 +534,7 @@
 </style>
 </head>
 <body>
+<div id="doodles" aria-hidden="true"></div>
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
   <div class="themes noprint"><button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
     <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
@@ -2751,6 +2759,44 @@ updClear();
   const sync = () => { $('bCap').innerHTML = $('bNow').innerHTML; };
   new MutationObserver(sync).observe($('bNow'), { childList: true, subtree: true, characterData: true });
   sync();
+})();
+
+// Αχνά ζωάκια και αντικείμενα στα πλαϊνά κενά της σελίδας (μόνο όταν υπάρχει χώρος)
+(function () {
+  const box = $('doodles');
+  const ITEMS = ['🐱', '🐶', '🐻', '🐰', '🦊', '🐼', '🐨', '🐸', '🐢', '🐟', '🐥', '🦉', '🐞', '🦋', '🐘', '🦁',
+    '⚽', '🏠', '🌳', '☀️', '⭐', '🍎', '🎈', '✏️', '📚', '🌈', '🚗', '⛵', '🌙', '☁️', '🪁', '🧸'];
+  let rnd = 7;
+  const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
+  function layout() {
+    box.innerHTML = '';
+    const main = document.querySelector('main'), W = innerWidth, H = innerHeight;
+    const mr = main.getBoundingClientRect();
+    const gutter = Math.min(mr.left, W - mr.right);
+    if (gutter < 90) return;
+    rnd = 7;
+    const size = Math.max(34, Math.min(64, gutter * 0.38));
+    const rows = Math.max(4, Math.floor(H / (size * 2.1)));
+    let k = 0;
+    [0, 1].forEach(side => {
+      for (let i = 0; i < rows; i++) {
+        const sp = document.createElement('span');
+        sp.textContent = ITEMS[(k * 7 + side * 3) % ITEMS.length]; k++;
+        const sz = size * (0.8 + r() * 0.4);
+        const x = 8 + r() * Math.max(0, gutter - sz - 22);
+        sp.style.fontSize = sz + 'px';
+        sp.style.top = ((i + 0.15 + r() * 0.6) / rows * H - sz / 2) + 'px';
+        sp.style[side ? 'right' : 'left'] = x + 'px';
+        sp.style.setProperty('--r', (r() * 30 - 15).toFixed(1) + 'deg');
+        sp.style.setProperty('--d', (10 + r() * 8).toFixed(1) + 's');
+        sp.style.setProperty('--dl', (-r() * 10).toFixed(1) + 's');
+        box.appendChild(sp);
+      }
+    });
+  }
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 150); });
+  layout();
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(layout, 50); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 
 // Γιατί κουτάκια;
