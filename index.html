@@ -429,7 +429,64 @@
   @keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ripple { display: none; } }
   @media (max-width: 520px) { nav { padding: 0 6px; } nav button { padding: 12px 12px 10px; } main { padding: 14px; } .groups { padding: 6px 12px 10px; } }
+  /* ===== Πλοήγηση 3 επιπέδων ===== */
+  .groups { align-items: center; }
+  .groups .homebtn { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; }
+  .gsep { width: 1px; height: 24px; background: rgba(0,0,0,.16); margin: 0 4px; flex: 0 0 1px; }
+  .groups button:not(.homebtn) { height: 40px; padding: 0 20px; border-radius: 20px; font-size: 15px; }
+  .navwrap { background: #fff; box-shadow: 0 1px 0 var(--line), 0 2px 6px rgba(0,0,0,.06); position: relative; z-index: 2; }
+  .navwrap nav { box-shadow: none; background: transparent; }
+  .navwrap nav { padding: 0 6px; }
+  .subs { display: flex; padding: 14px 24px 6px; overflow-x: auto; scrollbar-width: none; }
+  .subs::-webkit-scrollbar { display: none; }
+  .subs button { height: 38px; padding: 0 18px; border: 1px solid var(--outline); margin-left: -1px; background: #fff; color: #1d1b20; font: 500 14px/1 inherit;
+    font-family: inherit; letter-spacing: .1px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background .2s, color .2s; }
+  .subs button:first-child { border-radius: 19px 0 0 19px; margin-left: 0; padding-left: 20px; }
+  .subs button:last-child { border-radius: 0 19px 19px 0; padding-right: 20px; }
+  .subs button:hover { background: var(--bg); }
+  .subs button.active { background: var(--tab); color: var(--pd); font-weight: 600; position: relative; z-index: 1; }
+  .subs .chk { display: none; font-weight: bold; }
+  .subs button.active .chk { display: inline; animation: chkin .2s ease-out; }
+  .subs button.active .ic { display: none; }
+  @keyframes chkin { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+  .subs button:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; z-index: 2; }
+  .navwrap nav button.active { position: relative; }
+  section.enter { animation: secin .22s ease-out; }
+  @keyframes secin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { section.enter, .subs button.active .chk { animation: none; } }
+  @media (max-width: 520px) {
+    .groups .homebtn { width: 36px; height: 36px; flex-basis: 36px; font-size: 16px; }
+    .groups { gap: 6px; }
+    .gsep { margin: 0 1px; }
+    .groups button:not(.homebtn) { height: 36px; padding: 0 10px; font-size: 13px; }
+    .subs { padding: 10px 12px 4px; }
+    .subs button { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
+    .subs button:first-child { padding-left: 14px; } .subs button:last-child { padding-right: 14px; }
+  }
+  .groups .gi { margin-right: 6px; } .groups .homebtn .gi { margin: 0; } .groups .homebtn .gl { display: none; }
+  /* Κινητό: οι ενότητες γίνονται μπάρα πλοήγησης στο κάτω μέρος (Material navigation bar) */
+  @media (max-width: 600px) {
+    body { padding-bottom: 76px; }
+    .groups { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 var(--line), 0 -2px 8px rgba(0,0,0,.08); overflow: visible; }
+    .gsep { display: none; }
+    .groups button, .groups button:not(.homebtn), .groups .homebtn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; font-family: inherit; color: #49454f; font-size: 12px; font-weight: 500; text-align: center; min-width: 0; -webkit-tap-highlight-color: transparent; }
+    .groups .gi { margin: 0; width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 19px; transition: background .2s; }
+    .groups .homebtn .gl { display: block; }
+    .groups .gl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .groups button.active, .groups button[data-group="home"].active { color: var(--pd); font-weight: 600; letter-spacing: -.2px; box-shadow: none; background: none; }
+    .groups button.active .gi { background: var(--tab); box-shadow: inset 0 0 0 1px var(--line); }
+    .groups button:focus-visible .gi { outline: 3px solid var(--p); }
+    .toast { bottom: 92px; }
+    .groups { padding-left: 2px; padding-right: 2px; }
+    .groups button, .groups button:not(.homebtn), .groups .homebtn { font-size: 11.5px; letter-spacing: 0; }
+    .groups button[data-group="home"]:not(.active) { font-weight: 500; }
+    .bctl select { max-width: 100%; }
+    .bctl label { max-width: 100%; }
+  }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
+  @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
     :root { --box: var(--boxprint) !important; }
     @page { margin: 10mm; }
@@ -454,37 +511,39 @@
     <button data-theme="lavender" title="Λεβάντα" style="background:#e3d9f3"></button>
     <button data-theme="peach" title="Ροδακινί" style="background:#fde0cf"></button>
   </div></header>
-<div class="groups noprint" id="groups">
-  <button data-group="home">🏠 Αρχική</button>
-  <button data-group="words">🔤 Λέξεις</button>
-  <button data-group="ex">✏️ Ασκήσεις</button>
-  <button data-group="dig">🟨 Δίφθογγοι &amp; δίψηφα</button>
-  <button data-group="plan">🎓 Μαθήματα</button>
-  <button data-group="num">🔢 Αριθμοί</button>
-  <button data-group="info">ℹ️ Πληροφορίες</button>
+<div class="groups noprint" id="groups" role="tablist" aria-label="Ενότητες">
+  <button data-group="home" class="homebtn" title="Αρχική" aria-label="Αρχική"><span class="gi">🏠</span><span class="gl">Αρχική</span></button>
+  <span class="gsep" aria-hidden="true"></span>
+  <button data-group="words"><span class="gi">🔤</span><span class="gl">Λέξεις</span></button>
+  <button data-group="ex"><span class="gi">✏️</span><span class="gl">Ασκήσεις</span></button>
+  <button data-group="num"><span class="gi">🔢</span><span class="gl">Αριθμοί</span></button>
+  <button data-group="info"><span class="gi">ℹ️</span><span class="gl">Πληροφορίες</span></button>
 </div>
+<div class="navwrap noprint" id="navwrap">
+<div class="subs" id="subs" role="tablist" aria-label="Υποενότητες"></div>
 <nav>
-  <button data-group="words" data-tab="t1" class="active">1. Κείμενο</button>
-  <button data-group="words" data-tab="t2">2. Λέξεις σε κουτάκια</button>
-  <button data-group="words" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
-  <button data-group="ex" data-tab="t4">4. Βρες τη λέξη</button>
-  <button data-group="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
-  <button data-group="dig" data-tab="t6">6. Δίφθογγοι</button>
-  <button data-group="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
-  <button data-group="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
-  <button data-group="num" data-tab="n1">1. Ο αριθμός</button>
-  <button data-group="num" data-tab="n2">2. Γρήγορη ματιά</button>
-  <button data-group="num" data-tab="n3">3. Αριθμογραμμή</button>
-  <button data-group="num" data-tab="n4">4. Ποιο είναι περισσότερο;</button>
-  <button data-group="num" data-tab="n5">5. Κάρτες για κόψιμο</button>
-  <button data-group="num" data-tab="n6">🎓 Μαθήματα αριθμών</button>
-  <button data-group="num" data-tab="n7">💡 Γιατί έτσι;</button>
-  <button data-group="info" data-tab="brain">🧠 Ζωντανός εγκέφαλος</button>
-  <button data-group="info" data-tab="why">💡 Γιατί κουτάκια;</button>
-  <button data-group="info" data-tab="help">❓ Βοήθεια</button>
-  <button data-group="info" data-tab="bio">👤 Βιογραφικό</button>
-  <button data-group="info" data-tab="privacy">🔒 Απόρρητο</button>
+  <button data-group="words" data-sub="basic" data-tab="t1" class="active">1. Κείμενο</button>
+  <button data-group="words" data-sub="basic" data-tab="t2">2. Λέξεις σε κουτάκια</button>
+  <button data-group="words" data-sub="basic" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+  <button data-group="words" data-sub="dig" data-tab="t6">6. Δίφθογγοι</button>
+  <button data-group="words" data-sub="dig" data-tab="t7">7. Δίψηφα σύμφωνα</button>
+  <button data-group="words" data-sub="plan" data-tab="plan">🎓 Πλάνο 28 μαθημάτων</button>
+  <button data-group="ex" data-sub="ex" data-tab="t4">4. Βρες τη λέξη</button>
+  <button data-group="ex" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
+  <button data-group="num" data-sub="intro" data-tab="n1">1. Ο αριθμός</button>
+  <button data-group="num" data-sub="intro" data-tab="n5">5. Κάρτες για κόψιμο</button>
+  <button data-group="num" data-sub="games" data-tab="n2">2. Γρήγορη ματιά</button>
+  <button data-group="num" data-sub="games" data-tab="n3">3. Αριθμογραμμή</button>
+  <button data-group="num" data-sub="games" data-tab="n4">4. Ποιο είναι περισσότερο;</button>
+  <button data-group="num" data-sub="nplan" data-tab="n6">🎓 Μαθήματα αριθμών</button>
+  <button data-group="info" data-sub="sci" data-tab="brain">🧠 Ζωντανός εγκέφαλος</button>
+  <button data-group="info" data-sub="sci" data-tab="why">💡 Γιατί κουτάκια;</button>
+  <button data-group="info" data-sub="sci" data-tab="n7">🔢 Γιατί έτσι οι αριθμοί;</button>
+  <button data-group="info" data-sub="guide" data-tab="help">❓ Βοήθεια</button>
+  <button data-group="info" data-sub="about" data-tab="bio">👤 Βιογραφικό</button>
+  <button data-group="info" data-sub="about" data-tab="privacy">🔒 Απόρρητο</button>
 </nav>
+</div>
 
 <main>
   <div class="controls" id="settings">
@@ -685,6 +744,17 @@
       <h2>❓ Οδηγίες χρήσης</h2>
       <p>Η εφαρμογή φτιάχνει από ένα κείμενο λέξεις με τα γράμματα μέσα σε κουτάκια, για προβολή, εκτύπωση και κόψιμο. Ό,τι γράφετε και οι ρυθμίσεις σας αποθηκεύονται αυτόματα σε αυτόν τον υπολογιστή.</p>
 
+      <h3 id="h-nav">🧭 Πώς είναι οργανωμένη η εφαρμογή</h3>
+      <ul>
+        <li>Πάνω υπάρχουν οι <b>ενότητες</b>: 🏠 Αρχική · 🔤 Λέξεις · ✏️ Ασκήσεις · 🔢 Αριθμοί · ℹ️ Πληροφορίες.</li>
+        <li>Κάτω από αυτές, όπου χρειάζεται, υπάρχουν οι <b>υποενότητες</b> (π.χ. στις Λέξεις: Βασικά · Δίφθογγοι &amp; δίψηφα · Μαθήματα) και μετά οι <b>καρτέλες</b> με τη γραμμή από κάτω.</li>
+        <li><b>🔤 Λέξεις</b>: Βασικά (καρτέλες 1, 2, 3) · Δίφθογγοι &amp; δίψηφα (6, 7) · Μαθήματα (πλάνο 28 μαθημάτων).</li>
+        <li><b>✏️ Ασκήσεις</b>: καρτέλες 4 και 5.</li>
+        <li><b>🔢 Αριθμοί</b>: Γνωριμία (1. Ο αριθμός, 5. Κάρτες) · Παιχνίδια (2, 3, 4) · Μαθήματα αριθμών.</li>
+        <li><b>ℹ️ Πληροφορίες</b>: Η επιστήμη (Ζωντανός εγκέφαλος, Γιατί κουτάκια;, Γιατί έτσι οι αριθμοί;) · Οδηγίες (Βοήθεια) · Σχετικά (Βιογραφικό, Απόρρητο).</li>
+        <li>Η εφαρμογή θυμάται σε ποια καρτέλα ήσασταν σε κάθε ενότητα, οπότε όταν επιστρέφετε συνεχίζετε από εκεί.</li>
+      </ul>
+
       <h3 id="h-settings">⚙️ Ρυθμίσεις (πάνω από κάθε σελίδα)</h3>
       <ul>
         <li><b>Μέγεθος κουτακιών</b>: σύρετε για μεγαλύτερα ή μικρότερα κουτάκια. Ο αριθμός δείχνει το πραγματικό μέγεθος στην εκτύπωση σε εκατοστά.</li>
@@ -779,7 +849,7 @@
 
       <h3 id="h-brain">🧠 Ζωντανός εγκέφαλος</h3>
       <ul>
-        <li>Στην ομάδα «Πληροφορίες» υπάρχει τρισδιάστατο, κινούμενο μοντέλο του εγκεφάλου. Δείχνει πώς ταξιδεύει η πληροφορία όταν βλέπουμε κάτι (π.χ. μια γάτα), το αναγνωρίζουμε, το λέμε και το γράφουμε, σε 12 βήματα.</li>
+        <li>Στις Πληροφορίες → Η επιστήμη υπάρχει τρισδιάστατο, κινούμενο μοντέλο του εγκεφάλου. Δείχνει πώς ταξιδεύει η πληροφορία όταν βλέπουμε κάτι (π.χ. μια γάτα), το αναγνωρίζουμε, το λέμε και το γράφουμε, σε 12 βήματα.</li>
         <li><b>▶ Ξεκίνα</b> για όλη τη ροή, <b>⏭ Επόμενο βήμα</b> για να προχωράτε ένα-ένα βήμα με τα παιδιά. Μπορείτε επίσης να πατήσετε ένα βήμα στη λίστα δεξιά. Με το «Παύση σε κάθε βήμα», η ροή σταματά σε κάθε περιοχή.</li>
         <li>Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο, ή διαλέξτε έτοιμη όψη (Πλάγια, Μπροστά, Από πάνω, Πίσω).</li>
         <li>Οι ετικέτες, οι λοβοί, οι νευρώνες και οι διαδρομές ανοιγοκλείνουν. Στο «Επιλογή ετικετών» μπορείτε να κρύψετε όποια ετικέτα θέλετε, π.χ. για να ρωτήσετε τα παιδιά «πώς λέγεται αυτή η περιοχή;».</li>
@@ -788,7 +858,7 @@
 
       <h3 id="h-num">🔢 Αριθμοί</h3>
       <ul>
-        <li>Η ομάδα «Αριθμοί» βοηθά το παιδί να συνδέσει τις <b>τρεις μορφές κάθε αριθμού</b>: την ποσότητα (●●●), το ψηφίο (3) και τη λέξη («τρία»). Η επιστημονική εξήγηση βρίσκεται στην καρτέλα «💡 Γιατί έτσι;».</li>
+        <li>Η ομάδα «Αριθμοί» βοηθά το παιδί να συνδέσει τις <b>τρεις μορφές κάθε αριθμού</b>: την ποσότητα (●●●), το ψηφίο (3) και τη λέξη («τρία»). Η επιστημονική εξήγηση βρίσκεται στις Πληροφορίες → Η επιστήμη → «🔢 Γιατί έτσι οι αριθμοί;».</li>
         <li><b>Κοινή μπάρα</b> (καρτέλες 1 έως 5): διαλέγετε από ποιον έως ποιον αριθμό δουλεύετε (0–5, 0–10, 0–20, 0–100 ή ό,τι θέλετε), το σύμβολο της ποσότητας (τελείες, ⭐, 🍎, 🐟, 🐱) και αν οι λέξεις γράφονται «επτά, οκτώ, εννέα» ή «εφτά, οχτώ, εννιά».</li>
         <li><b>1. Ο αριθμός</b>: ο αριθμός με τις τρεις μορφές του δίπλα δίπλα. Ως το 20 η ποσότητα φαίνεται σε <b>πλαίσιο δεκάδας</b> (2 σειρές των 5), ώστε το παιδί να βλέπει το 7 ως «5 και 2». Πάνω από το 20 φαίνονται <b>ράβδοι δεκάδων και κυβάκια μονάδων</b>, και στο ψηφίο οι δεκάδες είναι μπλε και οι μονάδες πορτοκαλί. Το 🔊 λέει τον αριθμό.</li>
         <li><b>2. Γρήγορη ματιά</b>: πατάτε «👀 Δείξε», η ποσότητα φαίνεται για λίγο (ρυθμίζετε τον χρόνο) και κρύβεται. Το παιδί απαντά «πόσα ήταν;» χωρίς να μετρήσει. Ξεκινήστε με πλαίσιο δεκάδας ή ζάρια και μικρούς αριθμούς (1–5).</li>
@@ -908,7 +978,7 @@
 
   <section id="n7">
     <article class="sheet biotext why">
-      <h2>💡 Γιατί έτσι; Οι αριθμοί στον εγκέφαλο</h2>
+      <h2>🔢 Γιατί έτσι οι αριθμοί; Οι αριθμοί στον εγκέφαλο</h2>
       <p class="hint">Η επιστημονική βάση των δραστηριοτήτων με αριθμούς, για εκπαιδευτικούς και γονείς.</p>
 
       <h3>1. Τρεις μορφές για κάθε αριθμό</h3>
@@ -1566,30 +1636,66 @@ function renderFill() {
 function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); updateHeads(); }
 
 // Tabs
-const lastInGroup = {};
+// ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
+const SUBS = {
+  words: [['basic', '🔤', 'Βασικά'], ['dig', '🟨', 'Δίφθογγοι & δίψηφα'], ['plan', '🎓', 'Μαθήματα']],
+  ex: [['ex', '✏️', 'Ασκήσεις']],
+  num: [['intro', '👋', 'Γνωριμία'], ['games', '🎲', 'Παιχνίδια'], ['nplan', '🎓', 'Μαθήματα']],
+  info: [['sci', '🔬', 'Η επιστήμη'], ['guide', '❓', 'Οδηγίες'], ['about', '👤', 'Σχετικά']]
+};
+const lastInGroup = {}, lastInSub = {};
+const tabsOf = (g, sub) => [...document.querySelectorAll(`nav button[data-group="${g}"]` + (sub ? `[data-sub="${sub}"]` : ''))];
+let curTab = null;
 function showTab(id) {
   const btn = document.querySelector('nav button[data-tab="' + id + '"]');
   const g = id === 'home' ? 'home' : btn ? btn.dataset.group : null;
+  const sub = btn ? btn.dataset.sub : null;
   if (g) lastInGroup[g] = id;
-  document.querySelector('nav').style.display = id === 'home' ? 'none' : '';
-  document.querySelectorAll('.groups button').forEach(b => b.classList.toggle('active', b.dataset.group === g));
+  if (sub) lastInSub[g + '/' + sub] = id;
+  document.querySelectorAll('.groups button').forEach(b => {
+    const on = b.dataset.group === g;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
+  });
+  // υποομάδες (εμφανίζονται μόνο όταν η ομάδα έχει περισσότερες από μία)
+  const subs = $('subs'), list = SUBS[g] || [];
+  subs.innerHTML = '';
+  list.forEach(([k, ic, t]) => {
+    const b = document.createElement('button');
+    b.dataset.sub = k; b.setAttribute('role', 'tab');
+    b.innerHTML = `<span class="chk" aria-hidden="true">✓</span><span class="ic">${ic}</span>`;
+    b.append(t);
+    const on = k === sub; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
+    b.onclick = () => { if (k !== sub) showTab(lastInSub[g + '/' + k] || tabsOf(g, k)[0].dataset.tab); };
+    subs.appendChild(b);
+  });
+  subs.style.display = list.length > 1 ? '' : 'none';
+  // καρτέλες (κρύβονται όταν η υποομάδα έχει μόνο μία)
+  const vis = sub ? tabsOf(g, sub) : [];
   document.querySelectorAll('nav button').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === id);
-    b.classList.toggle('off', b.dataset.group !== g);
+    b.classList.toggle('off', !vis.includes(b));
+    b.setAttribute('aria-selected', b.dataset.tab === id);
   });
+  document.querySelector('nav').style.display = vis.length > 1 ? '' : 'none';
+  $('navwrap').style.display = id === 'home' ? 'none' : '';
+  $('navwrap').classList.toggle('flat', list.length <= 1 && vis.length <= 1);
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
+  if (curTab !== id) { const sec = $(id); if (sec) { sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); } }
+  curTab = id;
+  const navEl = document.querySelector('nav'), act = btn && vis.length > 1 ? btn : null;
+  if (act && navEl.scrollWidth > navEl.clientWidth) navEl.scrollLeft = Math.max(0, act.offsetLeft - 24);
+  const sAct = subs.querySelector('.active'); if (sAct && subs.scrollWidth > subs.clientWidth) subs.scrollLeft = Math.max(0, sAct.offsetLeft - 24);
   $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain'].includes(id) || /^n\d$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
+  if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   fitBoxes();
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
-document.querySelectorAll('.groups button').forEach(b => b.onclick = () => {
+document.querySelectorAll('nav button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => showTab(b.dataset.tab); });
+document.querySelectorAll('.groups button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => {
   const g = b.dataset.group;
   if (g === 'home') { showTab('home'); return; }
-  const first = document.querySelector('nav button[data-group="' + g + '"]').dataset.tab;
-  showTab(lastInGroup[g] || first);
-  if (g === 'plan') renderPlan();
-});
+  showTab(lastInGroup[g] || tabsOf(g)[0].dataset.tab);
+}; });
 showTab('home');
 // ===== Δίφθογγοι (καρτέλα 6) και δίψηφα σύμφωνα (καρτέλα 7) =====
 const DIG = {
@@ -2622,7 +2728,7 @@ $('wipeBtn').onclick = () => {
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
   showTab('help');
-  const h = document.getElementById('h-' + (/^n\d$/.test(cur) ? 'num' : cur)) || document.getElementById('h-settings');
+  const h = document.getElementById('h-' + (/^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
   if (cur !== 'help' && cur !== 'bio') {
     h.scrollIntoView();
     h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
