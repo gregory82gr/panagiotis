@@ -68,3 +68,9 @@
 ## Άδεια
 
 © 2026 Παναγιώτης Αμανατίδης. Διατίθεται με την άδεια [MIT](LICENSE).
+
+## English / Αγγλικά
+
+Με το κουμπί **ΕΛ / EN** (πάνω δεξιά) η διεπαφή, οι οδηγίες και η βοήθεια γίνονται αγγλικά, για όσους μιλούν αγγλικά και μαθαίνουν ελληνικά. Τα ελληνικά μένουν πάντα το περιεχόμενο. Στα αγγλικά εμφανίζονται επίσης η προφορά με λατινικά και η σημασία των λέξεων των παραδειγμάτων και των αριθμών, καθώς και η καρτέλα «The Greek alphabet».
+
+With the **ΕΛ / EN** switch (top right), menus, instructions and help switch to English, for English speakers learning Greek. Greek always stays the learning content; words from lessons and examples show their pronunciation and meaning, and a “The Greek alphabet” tab explains every letter.

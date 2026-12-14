@@ -729,6 +729,35 @@
   .vnote { font-size: 14px; color: #555; margin-top: 10px; }
   @media (max-width: 760px) { .vstage { grid-template-columns: 1fr; } .vstep { font-size: 17px; } }
   @media print { .vstage { grid-template-columns: 1fr 1fr; } }
+  body:not(.en) .l-en, body.en .l-el { display: none !important; }
+  .wgl { align-self: center; margin-left: 14px; color: #5f6368; font-size: 15px; white-space: nowrap; }
+  .wgl i { color: #3c4043; }
+  .exgl { color: #5f6368; font-size: 14px; margin: -4px 0 8px; }
+  .n1gl { text-align: center; color: #5f6368; font-size: 18px; margin-top: 8px; }
+  .n1gl i { color: #3c4043; }
+  body.en .gonly { display: inline; }
+  .grbanner { background: var(--tab); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 0 auto 14px; max-width: 900px; font-size: 15px; }
+  /* Το ελληνικό αλφάβητο */
+  .abcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .abcgrid.small { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .abccard, .abcff { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); cursor: pointer; font-family: inherit; transition: box-shadow .2s, transform .1s; }
+  .abcff { cursor: default; background: #fff8e1; border-color: #f3d98b; }
+  .abccard:hover { box-shadow: var(--e2); } .abccard:active { transform: scale(.98); }
+  .abccard:focus-visible { outline: 3px solid var(--p); }
+  .abcL { font-size: 40px; font-weight: 700; color: var(--pd); line-height: 1.1; font-family: var(--family); }
+  .abcN { font-size: 16px; font-weight: 600; color: #1d1b20; } .abcN i, .abcE i { font-weight: 400; color: #5f6368; }
+  .abcS { font-size: 14px; color: #3c4043; } .abcE { font-size: 14px; color: #1d1b20; margin-top: 2px; }
+  .abcff span { font-size: 15px; } .abcff .abcL { font-size: 34px; } .abcff .snd { color: #c5221f; font-size: 18px; }
+  .abch { margin: 26px 0 4px; color: var(--pd); font-size: 19px; }
+  @media (max-width: 600px) { .abcgrid, .abcgrid.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .abcL { font-size: 32px; } .abccard, .abcff { padding: 10px; } }
+  @media print { .abcgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; } .abcL { font-size: 30px; } .abccard, .abcff { padding: 6px 8px; break-inside: avoid; } }
+  /* ===== Γλώσσα ΕΛ / EN ===== */
+  .themes .langsw { display: inline-flex; border-radius: 18px; background: #fff; box-shadow: var(--e1); overflow: hidden; margin-left: 4px; }
+  .themes .langsw button { width: auto; height: 36px; padding: 0 12px; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--headtext); font-weight: 600; font-size: 13px; letter-spacing: .4px; cursor: pointer; }
+  .themes .langsw button.on { background: var(--p); color: #fff; }
+  .gloss { color: #5f6368; font-size: .9em; }
+  @media (max-width: 600px) { .themes .thlabel { display: none; } .themes { gap: 6px; } .themes .langsw { flex: none; margin-left: 0; } .themes .langsw button { height: 32px; padding: 0 8px; font-size: 12px; } .themes button[data-theme] { width: 20px; height: 20px; flex: none; } }
+  @media print { .langsw { display: none !important; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
   @media print {
@@ -750,7 +779,8 @@
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
   <div class="themes noprint"><button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
     <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
-    &nbsp;Θέμα:
+    <span class="langsw nolang" role="group" aria-label="Γλώσσα / Language"><button type="button" data-lang="el" title="Ελληνικά">ΕΛ</button><button type="button" data-lang="en" title="English">EN</button></span>
+    <span class="thlabel">&nbsp;Θέμα:</span>
     <button data-theme="blue" title="Γαλάζιο" style="background:#cfe0f5"></button>
     <button data-theme="mint" title="Μέντα" style="background:#cdeedd"></button>
     <button data-theme="lavender" title="Λεβάντα" style="background:#e3d9f3"></button>
@@ -769,6 +799,7 @@
   <button data-group="words" data-sub="basic" data-tab="t1" class="active">1. Κείμενο</button>
   <button data-group="words" data-sub="basic" data-tab="t2">2. Λέξεις σε κουτάκια</button>
   <button data-group="words" data-sub="basic" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
+  <button data-group="words" data-sub="basic" data-tab="abc" class="l-en">🔤 The Greek alphabet</button>
   <button data-group="words" data-sub="ex" data-tab="t4">4. Βρες τη λέξη</button>
   <button data-group="words" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-group="words" data-sub="dig" data-tab="t6">6. Δίφθογγοι</button>
@@ -891,6 +922,11 @@
     <p class="trust">🔒 Δεν χρειάζεται λογαριασμός. Δεν υπάρχουν διαφημίσεις. Τίποτα δεν φεύγει από τη συσκευή σας.</p>
   </section>
 
+  <section id="abc" class="nolang">
+    <div class="noprint advbar"><button class="btn" onclick="window.print()">🖨️ Print</button></div>
+    <p class="hint noprint">The 24 letters of the Greek alphabet. Tap a card to hear the letter’s name and the example word in Greek.</p>
+    <div class="sheet"><h2 class="title">🔤 The Greek alphabet</h2><div id="abcOut"></div></div>
+  </section>
   <section id="t1">
     <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
     <textarea id="text" placeholder="π.χ. Η μαμά αγαπάει το παιδί."></textarea>
@@ -1045,7 +1081,212 @@
   </section>
 
   <section id="help">
-    <div class="sheet biotext help">
+    <div class="sheet biotext help l-en">
+      <h2>❓ How to use the app</h2>
+      <p>The app turns a Greek text into words with every letter in its own box, for the screen, for printing and for cutting out. Everything you type and all your settings are saved automatically on this device.</p>
+
+      <h3 id="en-h-english">🇬🇧 Learning Greek in English</h3>
+      <ul>
+        <li>With <b>EN</b> (top right), menus, buttons, instructions and help are in English. The Greek letters, words and numbers stay Greek: they are what you are learning. Switch back to Greek with <b>ΕΛ</b>.</li>
+        <li><b>Pronunciation and meaning</b>: under words from the lessons and examples you see a simple Latin spelling of the sound and the English meaning, e.g. σπίτι → <i>spíti</i> · house. The accent in the Latin spelling (í) shows the stressed syllable. Numbers show their Greek word, its sound and the English word, e.g. 7 → επτά · <i>eptá</i> · seven.</li>
+        <li><b>🔤 The Greek alphabet</b> (Words → Basics): all 24 letters with their names, sounds and an example word. It also lists the letters that look like English letters but sound different (Η, Ρ, Ν, Χ, Υ, Β), and the letter pairs that make one sound.</li>
+        <li>The 🔊 buttons always speak Greek. If you hear nothing, your device needs a Greek voice (see “Sound” below).</li>
+        <li>The lesson plans were written for Greek children, but they work well for beginners of any age: they start with single syllables and add one letter at a time.</li>
+        <li>Some longer texts (the science articles, the living brain and the author’s biography) are in Greek only for now.</li>
+      </ul>
+
+      <h3 id="en-h-nav">🧭 How the app is organised</h3>
+      <ul>
+        <li>At the top are the <b>sections</b>: 🏠 Home · 🔤 Words · 🔢 Numbers · ℹ️ Info. On a phone they are in the bar at the bottom of the screen.</li>
+        <li>Below them, where needed, are the <b>subsections</b> (e.g. in Words: Basics · Exercises · Letter pairs · Advanced · Lessons) and then the <b>tabs</b> with the line underneath.</li>
+        <li><b>🔤 Words</b>: Basics (The Greek alphabet, tabs 1, 2, 3) · Exercises (4, 5) · Letter pairs (6, 7) · 🚀 Advanced (8. Punctuation, 9. Capital letters, 10. Syllables, 11. The stress mark) · Lessons (a plan of 34 lessons).</li>
+        <li><b>🔢 Numbers</b>: Getting to know (1. The number, 5. Cards) · Games (2, 3, 4) · ➕ Basic operations (8. Addition, 9. Subtraction, 10. Multiplication, 11. Division) · 🧮 Vedic mathematics (12. Vertically and crosswise, 13. Close to 10 and 100, 14. Quick tricks) · Number lessons.</li>
+        <li><b>ℹ️ Info</b>: The science · Help · About (author, privacy).</li>
+        <li>The app remembers which tab you were on in each section, so you carry on from there.</li>
+      </ul>
+
+      <h3 id="en-h-settings">⚙️ Settings (above every page)</h3>
+      <ul>
+        <li><b>Box size</b>: slide for bigger or smaller boxes. The number shows the real printed size in centimetres.</li>
+        <li><b>Letter size</b>: how much of the box the letter fills.</li>
+        <li><b>Letters</b>: as typed, CAPITALS with stress marks, CAPITALS without stress marks (as Greeks write capitals), or lower case.</li>
+        <li><b>Font</b>: Arial, Verdana, Comic Sans or Times New Roman.</li>
+        <li><b>Colours</b>: none, coloured letters (vowels red, consonants blue) or coloured boxes (vowels pink, consonants light blue).</li>
+        <li><b>Checking counts stress marks and diaeresis</b>: when ticked, «α» is not accepted for «ά» in the exercises.</li>
+        <li><b>Student name / “Name / Date” line</b>: every sheet (tabs 2 to 11) has a line “Name: ____ Date: ____” at the top. If you type a name, it is printed filled in; if not, there is a line for the learner to write on. “Today’s date” fills in the date. For privacy, the name is not saved and is lost when you close the page.</li>
+        <li><b>Keep punctuation</b>: when ticked, full stops, commas etc. also go into boxes.</li>
+        <li><b>Theme</b> (top right): changes the page colours. It does not affect printing.</li>
+      </ul>
+
+      <h3 id="en-h-sound">🔊 Sound</h3>
+      <ul>
+        <li>In tabs 2, 4, 5, 6, 7, 10 and 11, every word has a <b>🔊</b> button; in tabs 8 and 9 you hear the whole sentence, with the intonation the punctuation gives it. In “Fill in → all the letters” it works as a dictation.</li>
+        <li><b>🐢 Slow speech</b> in the settings makes the words slower, which helps beginners.</li>
+        <li>Only a <b>Greek voice</b> of the device or browser is used. If there is none, the app does not speak with a foreign accent but shows a message. To add a Greek voice:
+          <b>Easiest on a computer</b>: open the app in <b>Microsoft Edge</b>, which already has Greek voices (Athina, Nestoras) ·
+          <b>Windows</b>: Settings → Time &amp; language → Speech → Add voices → Greek, then restart the browser ·
+          <b>Android</b>: Settings → Accessibility → Text-to-speech → Greek ·
+          <b>iPhone/iPad</b>: Settings → Accessibility → Spoken Content → Voices → Greek.</li>
+        <li><b>Mac</b>: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Greek (Melina).</li>
+        <li>Computer voices read whole words well. Single syllables may sound a little “robotic”, so a teacher’s voice is always best.</li>
+      </ul>
+
+      <h3 id="en-h-t1">1. Text</h3>
+      <ul>
+        <li>Type or paste Greek text into the big box. On a computer you can add a Greek keyboard in your system settings; on a phone, add the Greek keyboard.</li>
+        <li>Words are separated by spaces. All the other tabs update at once.</li>
+        <li><b>🧹 Clear text</b>: erases the text so you can write something new. If you pressed it by mistake, press “↩ Undo” in the message at the bottom (for 8 seconds).</li>
+      </ul>
+
+      <h3 id="en-h-t2">2. Words in boxes</h3>
+      <ul>
+        <li>Every word on its own line, every letter in its own box. In English mode, known words show their pronunciation and meaning underneath.</li>
+        <li><b>Print</b>: prints only the boxes, without buttons or menus. In the print window you can also choose “Save as PDF”.</li>
+        <li><b>Save as PowerPoint</b>: downloads a .pptx file with one word per line. Each slide holds as many words as fit; the rest go on the next slides.</li>
+      </ul>
+
+      <h3 id="en-h-t3">3. Mixed up for cutting</h3>
+      <ul>
+        <li>All the letters of the text mixed up, side by side in full rows.</li>
+        <li>The dashed lines show where to cut.</li>
+        <li><b>Shuffle again</b>: mixes them in a new order.</li>
+      </ul>
+
+      <h3 id="en-h-t4">4. Find the word</h3>
+      <ul>
+        <li>Each word with its letters mixed up and empty boxes underneath.</li>
+        <li>The learner writes the correct word on paper or on screen: tap a box and type, and the cursor moves on by itself.</li>
+        <li>On screen, a correct letter turns <span style="color:#2e8b57"><b>green</b></span> and a wrong one <span style="color:#c62828"><b>red</b></span>.</li>
+        <li><b>Shuffle again</b>: a new order of letters. <b>Erase answers</b>: clears what was written.</li>
+        <li>One-letter words and repeated words are left out.</li>
+      </ul>
+
+      <h3 id="en-h-t5">5. Fill in the letters</h3>
+      <ul>
+        <li>The words with some letters hidden. Under “Hide” choose vowels, consonants, random letters or all the letters. With “all”, the learner writes the whole word, e.g. after a dictation.</li>
+        <li>With “all” and “random” you can tick <b>“Colour in empty boxes”</b>, so each empty box shows which kind of letter is expected: pink for a vowel, light blue for a consonant. The colours print too.</li>
+        <li>With random letters, the <b>Hide other letters</b> button makes a new version.</li>
+        <li>Filling in and checking work as in tab 4.</li>
+      </ul>
+
+      <h3 id="en-h-t6">6. Vowel pairs</h3>
+      <ul>
+        <li>In Greek, some pairs of vowels make one sound. Each word is on its own line, as in tab 2, but these pairs go <b>together in one coloured box</b>.</li>
+        <li>Two groups with their own colour, which you can turn on or off:
+          <span style="background:#ffe7a8;padding:0 6px;border-radius:4px">αι (e), ει (i), οι (i), υι (i), ου (ou)</span> and
+          <span style="background:#c8f0d8;padding:0 6px;border-radius:4px">αυ (av/af), ευ (ev/ef), ηυ (iv/if)</span>.</li>
+        <li>They are found with a stress mark too (ού, αί, εύ…). With a diaeresis (e.g. «χαϊδεύω») or a stress mark on the first letter (e.g. «τσάι»), the letters are pronounced separately and are not joined.</li>
+        <li><b>Only words with a vowel pair</b>: hides the words without one. Above the words you see how many were found.</li>
+        <li>Sizes, font and capitals/lower case follow the settings. Printing and PowerPoint as in tab 2.</li>
+      </ul>
+
+      <h3 id="en-h-t7">7. Consonant pairs</h3>
+      <ul>
+        <li>Like tab 6, but for consonant pairs that make one sound. They go together in a coloured box in two groups:
+          <span style="background:#e4d5f7;padding:0 6px;border-radius:4px">μπ (b), ντ (d), γκ (g), γγ (ng)</span> and
+          <span style="background:#cdeaf7;padding:0 6px;border-radius:4px">τσ (ts), τζ (dz)</span>.</li>
+        <li><b>Only words with a consonant pair</b>: hides the other words. Printing and PowerPoint are available.</li>
+      </ul>
+
+      <h3 id="en-h-adv">🚀 Advanced (tabs 8 to 11)</h3>
+      <ul>
+        <li>For learners who already read words: how to read a sentence with the right voice, where capitals go, how a word splits into syllables and where the stress mark goes.</li>
+        <li>Each tab has two modes: <b>👀 See</b> (presentation) and <b>✏️ Exercise</b> (the learner answers on screen or on paper).</li>
+        <li><b>📝 Use an example</b>: puts in a ready-made text that suits the tab. Your own text is not lost: it comes back with <b>↩ My own text</b>.</li>
+        <li><b>🔄 Again</b>: clears the exercise answers.</li>
+      </ul>
+
+      <h3 id="en-h-t8">8. Punctuation</h3>
+      <ul>
+        <li>Each sentence on its own line, with a 🔊 button. Punctuation marks appear in coloured circles with a small symbol showing what the voice does: <b>.</b> stop · <b>,</b> short breath · <b>;</b> the voice rises (this is the Greek question mark!) · <b>!</b> voice with feeling · <b>·</b> longer breath (Greek raised dot) · <b>:</b> words or an explanation follow · <b>« »</b> someone is speaking · <b>…</b> something is left unsaid · <b>—</b> the speaker changes.</li>
+        <li>The “Hear the difference” card shows the same phrase with a full stop, a question mark and an exclamation mark, and how the melody of the voice changes.</li>
+        <li><b>✏️ Exercise</b>: full stops, commas, question marks, exclamation marks and raised dots become empty circles. The learner taps a circle and chooses. Correct turns green, wrong turns red and can be changed.</li>
+      </ul>
+
+      <h3 id="en-h-t9">9. Capital letters and names</h3>
+      <ul>
+        <li><b>👀 See</b>: the capital at the start of each sentence is shown <span style="background:#d2e3fc;padding:0 6px;border-radius:4px">light blue</span> and names <span style="background:#feefc3;padding:0 6px;border-radius:4px">yellow</span> with a crown 👑.</li>
+        <li><b>👑 Add a crown</b>: the whole text is written in lower case. The learner taps the words that need a capital, then “✔ Check”.</li>
+        <li><b>🃏 Cards</b>: pairs of a name and an ordinary word (Μαρία and κορίτσι “girl”, Αθήνα and πόλη “city”…) to cut out and sort.</li>
+        <li>This tab always shows the letters as typed, whatever the “Letters” setting. The app treats any word with a capital that is not at the start of a sentence as a name.</li>
+      </ul>
+
+      <h3 id="en-h-t10">10. Syllables</h3>
+      <ul>
+        <li>Each word is split into syllables in alternating colours, and next to it you see how many claps (👏) it needs. Tap a syllable to hear it.</li>
+        <li>The split follows Greek school grammar: vowel pairs stay together, consonants go to the next syllable when a Greek word can start with them (ά-στρο, but άν-θρω-πος, αγ-γού-ρι), and an unstressed «ι» before a vowel joins it (παι-διά). A few words have two accepted splits.</li>
+        <li><b>✏️ How many syllables?</b>: the learner hears the word, claps and taps the number. Each word appears once.</li>
+      </ul>
+
+      <h3 id="en-h-t11">11. The stress mark</h3>
+      <ul>
+        <li>Every Greek word of two or more syllables has a stress mark (΄) on the vowel that is said loudest. The stressed syllable is shown in red, labelled <b>last syllable</b>, <b>second to last</b> or <b>third from last</b>. One-syllable words are marked as needing no stress mark, and longer words without one are marked with ⚠.</li>
+        <li><b>✏️ Add the stress mark</b>: the word appears without its mark. The learner taps the vowel that sounds loudest. On a vowel pair (αι, ει, οι, ου, αυ, ευ) the mark goes on the second letter automatically, as in Greek spelling.</li>
+        <li>With the “CAPITALS without stress marks” setting, this tab still shows capitals with stress marks, because the mark is the topic here.</li>
+      </ul>
+
+      <h3 id="en-h-plan">🎓 Lessons</h3>
+      <ul>
+        <li>A ready plan of 34 slow-paced lessons, one new letter at a time, in 8 stages: A. First syllables (τα, το, μα, πα…) · B. First words (μαμά, stress mark, λ, κ, ρ) · C. New letters and articles (η, ω, υ, σ, ς, ο/η/το/τα) · D. Short phrases · E. Vowel pairs (ου, αι, ει, οι, αυ, ευ) · F. Consonant pairs (μπ, ντ, γκ, γγ, τσ, τζ) · G. All together · H. Advanced (full stop and comma, question and exclamation marks, capitals, names, syllables, stress).</li>
+        <li>Each lesson states its goal and gives an example. The activity buttons (👀 See, ✂️ Cut, 🔤 Find, ✏️ Fill in, 🟨 Vowel pairs, 🟪 Consonant pairs, ❗ Punctuation, 👑 Capitals, 👏 Syllables, 🎯 Stress) put in the lesson’s text and open the tab.</li>
+        <li>With “Settings for young children”, the boxes get bigger (more so in the first lessons) and vowels/consonants are coloured.</li>
+        <li>Your own text is not lost: “↩ Bring back my own text” restores it.</li>
+        <li>Tick “✓ Done” for each finished lesson. The bar shows progress, which is saved on this device.</li>
+      </ul>
+
+      <h3 id="en-h-brain">🧠 Living brain</h3>
+      <ul>
+        <li>Under Info → The science there is a moving 3D model of the brain. It shows, in 12 steps, how information travels when we see something (e.g. a cat), recognise it, say it and write it. Its labels and explanations are in Greek for now.</li>
+      </ul>
+
+      <h3 id="en-h-num">🔢 Numbers</h3>
+      <ul>
+        <li>The Numbers section helps the learner connect the <b>three forms of every number</b>: the quantity (●●●), the digit (3) and the Greek word («τρία», <i>tría</i>).</li>
+        <li><b>Shared bar</b> (tabs 1 to 5): choose the range of numbers (0–5, 0–10, 0–20, 0–100 or your own), the symbol for quantities (dots, ⭐, 🍎, 🐟, 🐱) and whether words are written «επτά, οκτώ, εννέα» or in the everyday spoken forms «εφτά, οχτώ, εννιά».</li>
+        <li><b>1. The number</b>: the number in its three forms side by side. Up to 20 the quantity is shown in a <b>ten frame</b> (2 rows of 5), so 7 is seen as “5 and 2”. Above 20 you see <b>rods of ten and unit cubes</b>, and in the digit the tens are blue and the ones orange. 🔊 says the number in Greek.</li>
+        <li><b>2. Quick look</b>: press “👀 Show”; the quantity appears briefly (you set the time, up to 5 seconds) and hides. The learner says how many without counting. Start with ten frames or dice and small numbers (1–5).</li>
+        <li><b>3. Number line</b>: the learner taps the line where the number belongs. Up to 20 the exact place is needed; on long lines (e.g. 0–100) getting close is enough. The number can be shown as a digit, a Greek word or a quantity.</li>
+        <li><b>4. Which is more?</b>: two cards; the learner taps the one with more (or fewer). Compare quantities, digits or a quantity with a digit.</li>
+        <li><b>5. Cards for cutting</b>: prints quantity, digit and word cards to cut out and match (e.g. a memory game).</li>
+        <li><b>🎓 Number lessons</b>: 27 lessons in 5 stages: A. small quantities (1–5 and 0) · B. up to 10 · C. 11 to 20 (with care over «έντεκα» and «δώδεκα») · D. tens up to 100 · E. basic operations. The buttons set the right range and open the tab. Progress is saved on this device.</li>
+      </ul>
+
+      <h3 id="en-h-ops">➕ Basic operations (number tabs 8 to 11)</h3>
+      <ul>
+        <li>Addition, subtraction, multiplication and division, always in the same order: first <b>quantities</b> (dots), then the <b>number line</b>, then <b>symbols and words</b>.</li>
+        <li><b>👀 See</b>: one sum in big boxes. Change the numbers with ▲ ▼ and the whole page updates. 🔊 reads the sum in Greek («πέντε συν τρία ίσον οκτώ», five plus three equals eight); in English mode the English reading is shown next to it. Each sum has a strategy tip (make a ten, doubles, check with the opposite operation).</li>
+        <li><b>Addition and subtraction</b>: up to 20 they are shown in ten frames (in subtraction, what we take away is crossed out ✕) and the number line shows steps forward or back. Up to 100 you see rods and cubes, and the number line shows one jump for the tens and one for the ones.</li>
+        <li><b>Multiplication</b>: rows of dots with the running total at the end of each row (counting in 4s: 4, 8, 12…), jumps on the number line and the times table. Tap a number in the table to see it.</li>
+        <li><b>Division</b>: fair sharing onto plates. “▶ Share again one by one” shows the sharing step by step. With “With remainder”, what is left over goes in a separate box. Greek schools write division with «:».</li>
+        <li><b>✏️ Exercise</b>: a sheet of 12 sums for the screen or for printing. Ask for the result or for the missing number (e.g. 5 + __ = 8), with or without a small picture. A correct answer turns green. “🔄 New sheet” makes new sums.</li>
+        <li><b>Range</b>: up to 5, 10, 20 or 100 for addition and subtraction; times tables up to 5, up to 10 or a single table for multiplication and division.</li>
+      </ul>
+
+      <h3 id="en-h-vedic">🧮 Vedic mathematics (number tabs 12 to 14)</h3>
+      <ul>
+        <li>Quick multiplication methods for learners who already know their times tables (about age 8–10), as enrichment. Their real history is told (in Greek) under Info → «🧮 Βεδικά μαθηματικά».</li>
+        <li><b>12. Vertically and crosswise</b>: multiplying two-digit numbers in one line, in 3 coloured steps (green, blue, orange). Choose “without” or “with carrying”.</li>
+        <li><b>13. Close to 10 and 100</b>: multiplying with what is “missing” up to 10 or 100 (e.g. 8 × 7, 97 × 96).</li>
+        <li><b>14. Quick tricks</b>: × 11 and squares of numbers ending in 5 (e.g. 35 × 35).</li>
+        <li><b>👀 See</b>: press “▶” for each step, “◀” to go back and “⏩” for all at once. Type your own numbers or press “🎲 New sum”. The “🤔 Why does it work?” box explains the method with simple maths.</li>
+        <li><b>✏️ Exercise</b>: 10 sums for the screen or for printing. A correct answer turns green.</li>
+      </ul>
+
+      <h3 id="en-h-abc">🔤 The Greek alphabet</h3>
+      <ul>
+        <li>All 24 letters, capital and small, with the Greek name of the letter, its sound and an example word with its meaning. Tap a card to hear the letter’s name and the word in Greek.</li>
+        <li>Below the letters: the “false friends” that look like English letters but sound different, the letter pairs that make one sound, and how the stress mark works.</li>
+        <li>The page prints well as a reference sheet.</li>
+      </ul>
+
+      <h3 id="en-h-print">🖨️ Printing tips</h3>
+      <ul>
+        <li>For a blank worksheet, first press “Erase answers”.</li>
+        <li>To print colours, turn on “Background graphics” in the print window, if it is offered.</li>
+        <li>If the boxes don’t fit on the page, make the box size smaller.</li>
+      </ul>
+    </div>
+    <div class="sheet biotext help l-el">
       <h2>❓ Οδηγίες χρήσης</h2>
       <p>Η εφαρμογή φτιάχνει από ένα κείμενο λέξεις με τα γράμματα μέσα σε κουτάκια, για προβολή, εκτύπωση και κόψιμο. Ό,τι γράφετε και οι ρυθμίσεις σας αποθηκεύονται αυτόματα σε αυτόν τον υπολογιστή.</p>
 
@@ -1405,6 +1646,7 @@
     <div class="sheet"><h2 class="title" id="n14title"></h2><div id="n14out"></div></div>
   </section>
   <section id="vedic">
+    <p class="grbanner l-en">🇬🇷 This page is in Greek only for now. An English version will follow. Menus and buttons are in English.</p>
     <article class="sheet biotext why">
       <h2>🧮 Βεδικά μαθηματικά: ιστορία και επιστήμη</h2>
       <p class="hint">Τι είναι, από πού προέρχονται πραγματικά και τι λέει η επιστήμη για τον εγκέφαλο. Για εκπαιδευτικούς και γονείς.</p>
@@ -1497,6 +1739,7 @@
   </section>
 
   <section id="n7">
+    <p class="grbanner l-en">🇬🇷 This page is in Greek only for now. An English version will follow. Menus and buttons are in English.</p>
     <article class="sheet biotext why">
       <h2>🔢 Γιατί έτσι οι αριθμοί; Οι αριθμοί στον εγκέφαλο</h2>
       <p class="hint">Η επιστημονική βάση των δραστηριοτήτων με αριθμούς, για εκπαιδευτικούς και γονείς.</p>
@@ -1565,6 +1808,7 @@
 
 
   <section id="brain">
+    <p class="grbanner l-en">🇬🇷 This page is in Greek only for now. An English version will follow. Menus and buttons are in English.</p>
     <div class="sheet brain3d">
       <h2>🧠 Ζωντανός εγκέφαλος: από τη γάτα στη λέξη «γάτα» (και στον αριθμό «3»)</h2>
       <p class="hint">Τρισδιάστατο, απλοποιημένο μοντέλο. Δείτε πώς ταξιδεύει η πληροφορία στον εγκέφαλο όταν βλέπουμε κάτι, το αναγνωρίζουμε, το λέμε και το γράφουμε. Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο.</p>
@@ -1618,6 +1862,7 @@
   </section>
 
   <section id="why">
+    <p class="grbanner l-en">🇬🇷 This page is in Greek only for now. An English version will follow. Menus and buttons are in English.</p>
     <article class="sheet biotext why">
       <h2>💡 Γιατί κουτάκια; Η μέθοδος με βάση τις νευροεπιστήμες</h2>
       <p class="hint">Ένα σύντομο κείμενο για εκπαιδευτικούς και γονείς: τι γνωρίζουμε σήμερα για το πώς μαθαίνει ο εγκέφαλος να διαβάζει, και γιατί η μέθοδος με τα κουτάκια βοηθά.</p>
@@ -1796,7 +2041,32 @@
   </section>
 
   <section id="privacy">
-    <div class="sheet biotext">
+    <div class="sheet biotext l-en">
+      <h2>🔒 Privacy and personal data</h2>
+      <p class="hint">Last updated: 14 December 2026. This is a translation; the Greek text is the reference version.</p>
+      <h3>In short</h3>
+      <p>The app <b>does not collect, send or store on any server</b> the text you type or any other information about you. It uses no cookies, analytics, ads or tracking.</p>
+      <h3>What is stored and where</h3>
+      <ul>
+        <li>So that you don’t lose your work, the app keeps <b>only on your own device</b>, in the browser’s storage (localStorage): the text you typed, your settings (size, colours, theme, language etc.) and your lesson progress.</li>
+        <li>The <b>student name</b> you type for worksheets is <b>not stored</b> anywhere, not even on the device. It is lost as soon as the page is closed or refreshed.</li>
+        <li>This data never leaves your device and nobody else sees it, not even the creator of the app.</li>
+        <li>This storage is strictly necessary for the service you ask for, so no consent is required (Article 5(3) of Directive 2002/58/EC; Greek Law 3471/2006, Article 4(5)).</li>
+        <li>Files you create (PowerPoint, prints) are made inside your browser and saved only where you choose.</li>
+      </ul>
+      <h3>Hosting</h3>
+      <p>The page is hosted on GitHub Pages (GitHub, Inc.). Like any hosting provider, GitHub may log technical connection data (e.g. IP address) for security and operation. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>. All the app’s files, including the PowerPoint library, load from the same place. Nothing is loaded from third parties.</p>
+      <h3>Children</h3>
+      <p>The app is suitable for children under the supervision of a teacher or parent. It does not ask for or process any personal data of children. On shared computers, we recommend not typing students’ full names or other personal details into the text.</p>
+      <h3>Deleting your data</h3>
+      <p>You can delete everything the app has kept on this device at any time:</p>
+      <p><button class="btn" id="wipeBtnEn" style="background:#b23b3b">🗑️ Delete all my data from this device</button> <span id="wipeMsgEn" class="hint"></span></p>
+      <h3>Contact</h3>
+      <p>For any question: Panagiotis Amanatidis, <a href="mailto:panaman.consulting@gmail.com">panaman.consulting@gmail.com</a>.</p>
+      <h3>Software licences</h3>
+      <p>The app is released under the <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> licence. It uses the <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> library (MIT licence).</p>
+    </div>
+    <div class="sheet biotext l-el">
       <h2>🔒 Απόρρητο και προσωπικά δεδομένα</h2>
       <p class="hint">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>
       <h3>Με λίγα λόγια</h3>
@@ -1824,6 +2094,7 @@
   </section>
 
   <section id="bio">
+    <p class="grbanner l-en">🇬🇷 This page is in Greek only for now. An English version will follow. Menus and buttons are in English.</p>
     <div class="sheet biotext">
       <div class="biohead">
         <img src="panagiotis.jpg?v=2" alt="Παναγιώτης Αμανατίδης" class="photo">
@@ -1855,11 +2126,702 @@
 <footer class="noprint"><img src="panagiotis.jpg?v=2" alt="">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · <a href="#" id="privLink">🔒 Απόρρητο</a></footer>
 
 <script>
+// ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
+const I18N = {
+"🔤 Γράμματα σε κουτάκια": "🔤 Letters in boxes",
+"💡 Γιατί κουτάκια;": "💡 Why boxes?",
+"❓ Βοήθεια": "❓ Help",
+"Θέμα:": "Theme:",
+"Αρχική": "Home",
+"Λέξεις": "Words",
+"Αριθμοί": "Numbers",
+"Πληροφορίες": "Info",
+"1. Κείμενο": "1. Text",
+"2. Λέξεις σε κουτάκια": "2. Words in boxes",
+"3. Ανακατεμένα για κόψιμο": "3. Mixed up for cutting",
+"4. Βρες τη λέξη": "4. Find the word",
+"5. Συμπλήρωσε τα γράμματα": "5. Fill in the letters",
+"6. Δίφθογγοι": "6. Vowel pairs",
+"7. Δίψηφα σύμφωνα": "7. Consonant pairs",
+"8. Σημεία στίξης": "8. Punctuation",
+"9. Κεφαλαία": "9. Capital letters",
+"10. Συλλαβές": "10. Syllables",
+"11. Ο τόνος": "11. The stress mark",
+"🎓 Πλάνο μαθημάτων": "🎓 Lesson plan",
+"1. Ο αριθμός": "1. The number",
+"5. Κάρτες για κόψιμο": "5. Cards for cutting",
+"2. Γρήγορη ματιά": "2. Quick look",
+"3. Αριθμογραμμή": "3. Number line",
+"4. Ποιο είναι περισσότερο;": "4. Which is more?",
+"8. Πρόσθεση": "8. Addition",
+"9. Αφαίρεση": "9. Subtraction",
+"10. Πολλαπλασιασμός": "10. Multiplication",
+"11. Διαίρεση": "11. Division",
+"12. Κάθετα και χιαστί": "12. Vertically and crosswise",
+"13. Κοντά στο 10 και στο 100": "13. Close to 10 and 100",
+"14. Γρήγορα κόλπα": "14. Quick tricks",
+"🎓 Μαθήματα αριθμών": "🎓 Number lessons",
+"🧠 Ζωντανός εγκέφαλος": "🧠 Living brain",
+"🔢 Γιατί έτσι οι αριθμοί;": "🔢 Why numbers this way?",
+"🧮 Βεδικά μαθηματικά": "🧮 Vedic mathematics",
+"👤 Βιογραφικό": "👤 About the author",
+"🔒 Απόρρητο": "🔒 Privacy",
+"Μέγεθος κουτακιών:": "Box size:",
+"Μέγεθος γραμμάτων:": "Letter size:",
+"Γράμματα:": "Letters:",
+"Όπως τα έγραψα": "As I typed them",
+"ΚΕΦΑΛΑΙΑ": "CAPITALS",
+"ΚΕΦΑΛΑΙΑ χωρίς τόνους": "CAPITALS without stress marks",
+"πεζά": "lower case",
+"Γραμματοσειρά:": "Font:",
+"Χρώματα:": "Colours:",
+"Χωρίς χρώματα": "No colours",
+"Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)": "Coloured letters (vowels red, consonants blue)",
+"Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)": "Coloured boxes (vowels pink, consonants light blue)",
+"Ο έλεγχος μετράει τόνους και διαλυτικά": "Checking counts stress marks and diaeresis",
+"Όνομα μαθητή:": "Student name:",
+"Γραμμή «Όνομα / Ημερομηνία» στα φύλλα": "“Name / Date” line on worksheets",
+"Σημερινή ημερομηνία": "Today’s date",
+"🐢 Αργή εκφώνηση (🔊)": "🐢 Slow speech (🔊)",
+"Κράτα σημεία στίξης": "Keep punctuation",
+"Δωρεάν · χωρίς εγγραφή · για την τάξη και το σπίτι": "Free · no sign-up · for class and home",
+"Κάθε γράμμα στο κουτάκι του.": "Every letter in its own box.",
+"Κάθε αριθμός με νόημα.": "Every number with meaning.",
+"ορατά, χειροπιαστά και χαρούμενα": "visible, hands-on and joyful",
+", με βάση όσα ξέρουμε σήμερα για το πώς μαθαίνει ο εγκέφαλος.": ", based on what we know today about how the brain learns.",
+"🔤 Ξεκινήστε με λέξεις": "🔤 Start with words",
+"🔢 Ξεκινήστε με αριθμούς": "🔢 Start with numbers",
+"Βλέπω, λέω, γράφω: γάτα": "I see, I say, I write: γάτα (cat)",
+"Ποσότητα, ψηφίο, λέξη: τρία": "Quantity, digit, word: τρία (three)",
+"Τα δίψηφα μένουν μαζί: μπάλα": "Letter pairs stay together: μπάλα (ball)",
+"Κάθε ήχος στο κουτάκι του: σπίτι": "Every sound in its own box: σπίτι (house)",
+"Γράμματα και λέξεις": "Letters and words",
+"Γράψτε ό,τι θέλετε και δείτε κάθε λέξη σε κουτάκια. Φύλλα εργασίας, γράμματα για κόψιμο, δίφθογγοι, δίψηφα και PowerPoint.": "Type any Greek text and see every word in boxes. Worksheets, letters for cutting, letter pairs and PowerPoint.",
+"Πάμε →": "Let’s go →",
+"Ποσότητα, ψηφίο και λέξη μαζί. Γρήγορη ματιά, αριθμογραμμή, σύγκριση και κάρτες, από το 1 έως το 100.": "Quantity, digit and Greek word together. Quick look, number line, comparing and cards, from 1 to 100.",
+"Έτοιμα μαθήματα": "Ready-made lessons",
+"34 μαθήματα γραμμάτων και 27 αριθμών, βήμα βήμα και με αργό ρυθμό. Ιδανικά και για παιδιά με μαθησιακές δυσκολίες.": "34 reading lessons and 27 number lessons, step by step and at a gentle pace. Also ideal for children with learning difficulties.",
+"Τι κερδίζει το παιδί": "What the learner gains",
+"Βλέπει": "Sees",
+"τη δομή της λέξης: κάθε ήχος έχει το δικό του κουτάκι.": "the structure of the word: every sound has its own box.",
+"Ξεχωρίζει": "Tells apart",
+"φωνήεντα και σύμφωνα, δίφθογγους και δίψηφα με χρώμα.": "vowels and consonants, and letter pairs, by colour.",
+"Αγγίζει": "Touches",
+": κόβει, μετακινεί και γράφει με το χέρι του.": ": cuts, moves and writes by hand.",
+"Ακούει": "Hears",
+"κάθε λέξη και κάθε αριθμό με ελληνική φωνή.": "every word and every number in a Greek voice.",
+"Ξεκινήστε σε 3 βήματα": "Get started in 3 steps",
+"Διαλέξτε": "Choose",
+"ένα έτοιμο μάθημα ή γράψτε τις δικές σας λέξεις.": "a ready-made lesson or type your own words.",
+"Παίξτε": "Play",
+"στην οθόνη, στον πίνακα ή στο τάμπλετ.": "on screen, on the whiteboard or on a tablet.",
+"Τυπώστε": "Print",
+"φύλλα εργασίας και κάρτες για κόψιμο.": "worksheets and cards for cutting.",
+"Ζωντανός εγκέφαλος": "Living brain",
+"Δείτε σε 3D τι γίνεται όταν βλέπουμε, λέμε και γράφουμε.": "See in 3D what happens when we see, say and write (in Greek).",
+"Γιατί κουτάκια;": "Why boxes?",
+"Η επιστήμη πίσω από τη μέθοδο, με βιβλιογραφία.": "The science behind the method, with references (in Greek).",
+"Παναγιώτης Αμανατίδης": "Panagiotis Amanatidis",
+"Λίγα λόγια για τον δημιουργό": "A few words about the creator",
+"🔒 Δεν χρειάζεται λογαριασμός. Δεν υπάρχουν διαφημίσεις. Τίποτα δεν φεύγει από τη συσκευή σας.": "🔒 No account needed. No ads. Nothing leaves your device.",
+"Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.": "Type or paste Greek text here. The words will appear in the other tabs.",
+"Δείτε τις λέξεις σε κουτάκια ➜": "See the words in boxes ➜",
+"🧹 Καθαρισμός κειμένου": "🧹 Clear text",
+"🖨️ Εκτύπωση": "🖨️ Print",
+"📊 Αποθήκευση σε PowerPoint": "📊 Save as PowerPoint",
+"Μία λέξη σε κάθε γραμμή.": "One word on each line.",
+"Όνομα:": "Name:",
+"Ημερομηνία:": "Date:",
+"Δεν υπάρχει κείμενο ακόμα. Γράψτε κάτι στην καρτέλα «Κείμενο».": "No text yet. Type something in the “Text” tab.",
+"🔀 Ανακάτεμα ξανά": "🔀 Shuffle again",
+"Όλα τα γράμματα ανακατεμένα, έτοιμα για εκτύπωση και κόψιμο.": "All the letters mixed up, ready to print and cut out.",
+"🧽 Σβήσε ό,τι γράφτηκε": "🧽 Erase answers",
+"Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια.": "Each word with its letters mixed up. The learner writes the correct word in the empty boxes.",
+"Βάλε τα γράμματα στη σωστή σειρά και γράψε τη λέξη": "Put the letters in the right order and write the word",
+"Κρύψε:": "Hide:",
+"τα φωνήεντα": "the vowels",
+"τα σύμφωνα": "the consonants",
+"τυχαία γράμματα": "random letters",
+"όλα τα γράμματα": "all the letters",
+"Χρώμα στα άδεια κουτάκια (ροζ = φωνήεν, γαλάζιο = σύμφωνο)": "Colour in empty boxes (pink = vowel, light blue = consonant)",
+"🔀 Κρύψε άλλα γράμματα": "🔀 Hide other letters",
+"Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.": "The learner fills in the missing letters.",
+"Συμπλήρωσε τα γράμματα που λείπουν": "Fill in the missing letters",
+"Δείξε:": "Show:",
+"Μόνο λέξεις με δίφθογγο": "Only words with a vowel pair",
+"Οι δίφθογγοι εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο.": "Vowel pairs (two letters, one sound) appear together in one coloured box.",
+"Μόνο λέξεις με δίψηφο σύμφωνο": "Only words with a consonant pair",
+"Τα δίψηφα σύμφωνα εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο.": "Consonant pairs (two letters, one sound) appear together in one coloured box.",
+"👀 Δες": "👀 See",
+"✏️ Άσκηση": "✏️ Exercise",
+"📝 Βάλε παράδειγμα": "📝 Use an example",
+"↩ Το δικό μου κείμενο": "↩ My own text",
+"🔄 Ξανά": "🔄 Again",
+"Σημεία στίξης: οδηγίες για τη φωνή μας": "Punctuation: directions for our voice",
+"👑 Βάλε κορώνα": "👑 Add a crown",
+"🃏 Κάρτες": "🃏 Cards",
+"Πού μπαίνει κεφαλαίο;": "Where does a capital go?",
+"✏️ Πόσες συλλαβές;": "✏️ How many syllables?",
+"Χτυπάμε παλαμάκια: οι συλλαβές": "Clap it out: syllables",
+"✏️ Βάλε τον τόνο": "✏️ Add the stress mark",
+"Πού ακούγεται πιο δυνατά; Ο τόνος": "Where is it loudest? The stress mark",
+"Μαθήματα με σειρά δυσκολίας για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τη συλλαβή «τα», φτάνουμε σε φράσεις με δίφθογγους και δίψηφα σύμφωνα και καταλήγουμε στα σημεία στίξης, τα κεφαλαία, τις συλλαβές και τον τόνο. Κάθε μάθημα έχει δραστηριότητες: πατήστε μία και η εφαρμογή βάζει μόνη της το κείμενο και σας πηγαίνει στη σωστή καρτέλα.": "Lessons in order of difficulty, written for young children and children with learning difficulties, and just as useful for anyone starting Greek. We start from the syllable «τα» (ta), reach phrases with letter pairs and end with punctuation, capitals, syllables and the stress mark. Each lesson has activities: press one and the app fills in the text and takes you to the right tab.",
+"Προσαρμογή για μικρά παιδιά (μεγάλα κουτάκια, χρωματιστά φωνήεντα/σύμφωνα)": "Settings for young children (big boxes, coloured vowels/consonants)",
+"↩ Επαναφορά του δικού μου κειμένου": "↩ Bring back my own text",
+"Μηδενισμός προόδου": "Reset progress",
+"Συμβουλή: σε κάθε μάθημα προχωράμε με τη σειρά των κουμπιών, δηλαδή βλέπουμε τις λέξεις, κόβουμε τα γράμματα, βρίσκουμε τη λέξη και συμπληρώνουμε. Πάμε στο επόμενο μάθημα μόνο όταν το παιδί νιώθει σίγουρο. Δεν βιαζόμαστε.": "Tip: in each lesson, follow the buttons in order: see the words, cut out the letters, find the word, fill in the letters. Move on only when the learner feels confident. There is no hurry.",
+"Τι σημαίνει κάθε κουμπί:": "What each button means:",
+"Δες": "See",
+": το παιδί βλέπει τις λέξεις με τα γράμματα σε κουτάκια (καρτέλα 2)": ": the learner sees the words with the letters in boxes (tab 2)",
+"Κόψε": "Cut",
+": τυπώνουμε τα γράμματα ανακατεμένα, το παιδί τα κόβει με ψαλίδι και φτιάχνει ξανά τις λέξεις (καρτέλα 3)": ": we print the letters mixed up; the learner cuts them out and builds the words again (tab 3)",
+"Βρες": "Find",
+": τα γράμματα κάθε λέξης είναι ανακατεμένα και το παιδί γράφει τη σωστή λέξη (καρτέλα 4)": ": the letters of each word are mixed up and the learner writes the correct word (tab 4)",
+"Συμπλήρωσε": "Fill in",
+": λείπουν γράμματα από τις λέξεις και το παιδί τα συμπληρώνει (καρτέλα 5)": ": letters are missing from the words and the learner fills them in (tab 5)",
+"Δίφθογγοι": "Vowel pairs",
+": οι δίφθογγοι φαίνονται χρωματιστοί (καρτέλα 6) · 🟪": ": vowel pairs are shown in colour (tab 6) · 🟪",
+"Δίψηφα": "Consonant pairs",
+": τα δίψηφα σύμφωνα φαίνονται χρωματιστά (καρτέλα 7)": ": consonant pairs are shown in colour (tab 7)",
+"Στίξη": "Punctuation",
+"(καρτέλα 8) · 👑": "(tab 8) · 👑",
+"Κεφαλαία": "Capitals",
+"(καρτέλα 9) · 👏": "(tab 9) · 👏",
+"Συλλαβές": "Syllables",
+"(καρτέλα 10) · 🎯": "(tab 10) · 🎯",
+"Τόνος": "Stress",
+"(καρτέλα 11)": "(tab 11)",
+"✂️ Κόψε": "✂️ Cut",
+"✓ Το κάναμε": "✓ Done",
+"✏️ Συμπλήρωσε": "✏️ Fill in",
+"🔤 Βρες": "🔤 Find",
+"🟨 Δίφθογγοι": "🟨 Vowel pairs",
+"🟪 Δίψηφα": "🟪 Consonant pairs",
+"❗ Στίξη": "❗ Punctuation",
+"👑 Κεφαλαία": "👑 Capitals",
+"👏 Συλλαβές": "👏 Syllables",
+"🎯 Τόνος": "🎯 Stress",
+"⬅ Όλα τα μαθήματα": "⬅ All lessons",
+"Δες τις λέξεις σε κουτάκια": "See the words in boxes",
+"Τύπωσε τα γράμματα ανακατεμένα για να τα κόψει το παιδί": "Print the letters mixed up for cutting out",
+"Βρες τη λέξη από τα ανακατεμένα γράμματα": "Find the word from the mixed-up letters",
+"Δες τους δίφθογγους χρωματιστούς": "See the vowel pairs in colour",
+"Δες τα δίψηφα σύμφωνα χρωματιστά": "See the consonant pairs in colour",
+"Δες και άκου τα σημεία στίξης": "See and hear the punctuation",
+"Κεφαλαία στην αρχή και στα κύρια ονόματα": "Capitals at the start and in names",
+"Χώρισε τις λέξεις σε συλλαβές": "Split the words into syllables",
+"Βρες πού μπαίνει ο τόνος": "Find where the stress mark goes",
+"Α. Πρώτες συλλαβές": "A. First syllables",
+"Η πρώτη συλλαβή: «τα»": "The first syllable: «τα» (ta)",
+"Γνωρίζουμε το τ και το α. Τα λέμε χωριστά και μετά μαζί: «τα».": "We meet τ (t) and α (a). We say them separately, then together: «τα» (ta).",
+"Νέο φωνήεν: ο": "New vowel: ο (o)",
+"Ίδιο σύμφωνο, άλλο φωνήεν: «τα», «το». Ακούμε τη διαφορά.": "Same consonant, different vowel: «τα» (ta), «το» (to). Listen to the difference.",
+"Νέο σύμφωνο: μ": "New consonant: μ (m)",
+"Γνωρίζουμε το μ: «μα», «μο». Επαναλαμβάνουμε «τα», «το».": "We meet μ (m): «μα» (ma), «μο» (mo). We repeat «τα», «το».",
+"Νέο σύμφωνο: π": "New consonant: π (p)",
+"Γνωρίζουμε το π: «πα», «πο». Συγκρίνουμε με «μα», «μο».": "We meet π (p): «πα» (pa), «πο» (po). Compare with «μα», «μο».",
+"Νέο φωνήεν: ε": "New vowel: ε (e)",
+"Γνωρίζουμε το ε: «τε», «με», «πε».": "We meet ε (e): «τε», «με», «πε» (te, me, pe).",
+"Νέο φωνήεν: ι": "New vowel: ι (i)",
+"Γνωρίζουμε το ι: «τι», «μι», «πι».": "We meet ι (i): «τι», «μι», «πι» (ti, mi, pi).",
+"Νέο σύμφωνο: ν": "New consonant: ν (n)",
+"Γνωρίζουμε το ν με όλα τα φωνήεντα που ξέρουμε: να, νο, νε, νι.": "We meet ν (n) with all the vowels we know: να, νο, νε, νι.",
+"Β. Πρώτες λέξεις": "B. First words",
+"Η πρώτη λέξη: «μαμά»": "The first word: «μαμά» (mum)",
+"Δύο ίδιες συλλαβές κάνουν μια λέξη. Χτυπάμε παλαμάκια: μα-μά.": "Two identical syllables make a word. Clap it: μα-μά (ma-MA).",
+"Δύο λέξεις: «μαμά», «παπά»": "Two words: «μαμά», «παπά»",
+"Διαβάζουμε δύο λέξεις με διπλές συλλαβές.": "We read two words with doubled syllables.",
+"Ο τόνος": "The stress mark",
+"Ο τόνος δείχνει πού δυναμώνει η φωνή μας: νά-νι, μά-τι.": "The stress mark shows where the voice gets louder: νά-νι (NA-ni), μά-τι (MA-ti).",
+"Λέξεις με δύο συλλαβές": "Words with two syllables",
+"Δύο διαφορετικές συλλαβές με γράμματα που ήδη ξέρουμε.": "Two different syllables with letters we already know.",
+"Νέο γράμμα: λ": "New letter: λ (l)",
+"Γνωρίζουμε το λ. Μια λέξη με τρεις συλλαβές: λε-μό-νι.": "We meet λ (l). A word with three syllables: λε-μό-νι (le-MO-ni, lemon).",
+"Νέο γράμμα: κ": "New letter: κ (k)",
+"Γνωρίζουμε το κ: κό-τα, κά-τι, κα-λό.": "We meet κ (k): κό-τα, κά-τι, κα-λό.",
+"Νέο γράμμα: ρ": "New letter: ρ (r)",
+"Γνωρίζουμε το ρ: μέ-ρα, πόρ-τα.": "We meet ρ (r, not p!): μέ-ρα, πόρ-τα.",
+"Γ. Νέα γράμματα και άρθρα": "C. New letters and articles",
+"Το η": "The letter η",
+"Το η ακούγεται «ι», όπως και το ι. Είναι και μικρή λέξη: «η μαμά».": "η sounds like ι (i, as in “see”). It is also a small word: «η μαμά» (the mum).",
+"Το ω": "The letter ω",
+"Το ω ακούγεται «ο», όπως και το ο: πά-νω, κά-τω.": "ω sounds like ο (o): πά-νω (up), κά-τω (down).",
+"Το υ": "The letter υ",
+"Το υ ακούγεται κι αυτό «ι»: μύ-τη, κύ-μα.": "υ also sounds like ι (i): μύ-τη (nose), κύ-μα (wave).",
+"Το σ": "The letter σ",
+"Γνωρίζουμε το σ στην αρχή και στη μέση της λέξης: σα-λά-τα.": "We meet σ (s) at the start and in the middle of a word: σα-λά-τα (salad).",
+"Το τελικό ς": "Final ς",
+"Στο τέλος της λέξης το σ γράφεται ς: ο Τάκης, ο Πέτρος.": "At the end of a word, σ is written ς: ο Τάκης, ο Πέτρος.",
+"Τα άρθρα: ο, η, το, τα": "The articles: ο, η, το, τα (the)",
+"Μικρές λέξεις μπροστά από τις μεγάλες. Ποιο ταιριάζει σε ποια;": "Small words in front of the big ones. Which goes with which?",
+"Δ. Μικρές φράσεις": "D. Short phrases",
+"Η πρώτη φράση": "The first phrase",
+"Διαβάζουμε μια φράση λέξη προς λέξη. Κάθε λέξη πάει σε δική της γραμμή.": "We read a phrase word by word. Each word goes on its own line.",
+"Δεύτερη φράση": "Second phrase",
+"Μια ακόμη φράση με γράμματα που ξέρουμε. Τη διαβάζουμε και φωναχτά.": "One more phrase with letters we know. We also read it aloud.",
+"Ε. Δίφθογγοι": "E. Vowel pairs",
+"Δίφθογγος: ου": "Vowel pair: ου",
+"Τα ο και υ μαζί κάνουν έναν ήχο: «ου». Τα βλέπουμε μαζί στο κίτρινο παραλληλόγραμμο.": "ο and υ together make one sound: «ου» (ou, as in “food”). We see them together in the yellow box.",
+"Δίφθογγοι: αι, ει, οι": "Vowel pairs: αι, ει, οι",
+"Το «αι» ακούγεται «ε». Τα «ει» και «οι» ακούγονται «ι».": "«αι» sounds like ε (e). «ει» and «οι» sound like ι (i).",
+"Δίφθογγοι: αυ, ευ": "Vowel pairs: αυ, ευ",
+"Το «αυ» ακούγεται «αβ» ή «αφ» και το «ευ» «εβ» ή «εφ».": "«αυ» sounds “av” or “af”, and «ευ» sounds “ev” or “ef”.",
+"ΣΤ. Δίψηφα σύμφωνα": "F. Consonant pairs",
+"Δίψηφα: μπ, ντ": "Consonant pairs: μπ, ντ",
+"Δύο σύμφωνα μαζί κάνουν έναν ήχο: «μπ» και «ντ».": "Two consonants together make one sound: «μπ» (b) and «ντ» (d).",
+"Δίψηφα: γκ, γγ, τσ, τζ": "Consonant pairs: γκ, γγ, τσ, τζ",
+"Νέα δίψηφα σύμφωνα: «γκ», «γγ», «τσ», «τζ».": "New consonant pairs: «γκ» (g), «γγ» (ng), «τσ» (ts), «τζ» (dz).",
+"Ζ. Όλα μαζί": "G. All together",
+"Φράση με όλα μαζί": "A phrase with everything",
+"Μια φράση με δίφθογγους και δίψηφα. Τα βρίσκουμε όλα!": "A phrase with vowel pairs and consonant pairs. Let’s find them all!",
+"Η. Προχωρημένα": "H. Advanced",
+"Τελεία και κόμμα": "Full stop and comma",
+"Στην τελεία σταματάμε, στο κόμμα παίρνουμε μια μικρή ανάσα. Διαβάζουμε φωναχτά και ακούμε τη διαφορά.": "At a full stop we stop; at a comma we take a short breath. Read aloud and listen to the difference.",
+"Ερωτηματικό και θαυμαστικό": "Question mark and exclamation mark",
+"Ίδιες λέξεις, άλλο σημείο, άλλη φωνή: λέω, ρωτάω, χαίρομαι.": "Same words, different mark, different voice: I say, I ask, I’m glad. Note: the Greek question mark is «;».",
+"Κεφαλαίο στην αρχή": "Capital at the start",
+"Κάθε πρόταση αρχίζει με κεφαλαίο. Το βρίσκουμε μετά από κάθε τελεία.": "Every sentence starts with a capital. We find it after each full stop.",
+"Κύρια ονόματα": "Names",
+"Τα ονόματα ανθρώπων, ζώων, πόλεων και χωρών γράφονται πάντα με κεφαλαίο. Φοράνε «κορώνα» 👑.": "Names of people, animals, cities and countries always take a capital. They wear a “crown” 👑.",
+"Χτυπάμε παλαμάκια σε κάθε συλλαβή: πα-τά-τα. Πόσες συλλαβές έχει η λέξη;": "We clap on each syllable: πα-τά-τα (potato). How many syllables does the word have?",
+"Ο τόνος μπαίνει σε μία από τις τρεις τελευταίες συλλαβές: λήγουσα, παραλήγουσα, προπαραλήγουσα. Οι λέξεις με μία συλλαβή δεν παίρνουν τόνο.": "The stress mark always goes on one of the last three syllables. Words with one syllable take no stress mark.",
+"Αριθμοί από": "Numbers from",
+"έως": "to",
+"Σύμβολο:": "Symbol:",
+"● τελείες": "● dots",
+"Γραφή «εφτά, οχτώ, εννιά»": "Spoken forms «εφτά, οχτώ, εννιά»",
+"🎲 Τυχαίος": "🎲 Random",
+"Ποσότητα": "Quantity",
+"Ψηφίο": "Digit",
+"Λέξη": "Word",
+"Διάταξη:": "Layout:",
+"Πλαίσιο δεκάδας": "Ten frame",
+"Ζάρι": "Dice",
+"Σκόρπια": "Scattered",
+"Χρόνος:": "Time:",
+"👀 Δείξε": "👀 Show",
+"Πατήστε «👀 Δείξε». Οι τελείες θα φανούν για λίγο. Πόσες είναι;": "Press “👀 Show”. The dots appear for a moment. How many are there?",
+"Ο αριθμός φαίνεται ως:": "Show the number as:",
+"ψηφίο": "digit",
+"λέξη": "word",
+"ποσότητα": "quantity",
+"Δείξε όλους τους αριθμούς στη γραμμή": "Show all numbers on the line",
+"➡ Επόμενος": "➡ Next",
+"Πού είναι ο αριθμός": "Where is the number",
+"Πατήστε πάνω στη γραμμή, στη θέση του αριθμού.": "Tap the line where the number belongs.",
+"Ερώτηση:": "Question:",
+"Ποιο είναι περισσότερο;": "Which is more?",
+"Ποιο είναι λιγότερο;": "Which is less?",
+"Μορφή:": "Form:",
+"ποσότητες": "quantities",
+"ψηφία": "digits",
+"ποσότητα και ψηφίο": "quantity and digit",
+"➡ Επόμενο": "➡ Next",
+"Ανακατεμένες": "Shuffled",
+"Μέγεθος:": "Size:",
+"μικρές": "small",
+"μεσαίες": "medium",
+"μεγάλες": "large",
+"🔀 Ανακάτεμα": "🔀 Shuffle",
+"Τυπώστε, κόψτε στις διακεκομμένες γραμμές και ταιριάξτε ποσότητα, ψηφίο και λέξη.": "Print, cut along the dashed lines and match quantity, digit and Greek word.",
+"άδειο: τίποτα": "empty: nothing",
+"ως το 5": "up to 5",
+"ως το 10": "up to 10",
+"ως το 20": "up to 20",
+"ως το 100": "up to 100",
+"Ζητάμε το αποτέλεσμα": "Ask for the result",
+"Ζητάμε ό,τι λείπει": "Ask for the missing number",
+"Με εικόνα": "With picture",
+"🎲 Νέα πράξη": "🎲 New sum",
+"🔄 Νέο φύλλο": "🔄 New sheet",
+"Αλλάξτε τους αριθμούς με τα ▲ ▼ ή πατήστε «🎲 Νέα πράξη». Το 🔊 διαβάζει την πράξη.": "Change the numbers with ▲ ▼ or press “🎲 New sum”. 🔊 reads the sum aloud in Greek.",
+"Πρόσθεση: βάζω μαζί": "Addition: putting together",
+"Κάνε τις προσθέσεις": "Do the additions",
+"Αφαίρεση: βγάζω, παίρνω": "Subtraction: taking away",
+"Κάνε τις αφαιρέσεις": "Do the subtractions",
+"Πολλαπλασιασμός: πολλές φορές το ίδιο": "Multiplication: the same thing many times",
+"Κάνε τους πολλαπλασιασμούς": "Do the multiplications",
+"Διαίρεση: μοιράζω δίκαια": "Division: sharing fairly",
+"Κάνε τις διαιρέσεις": "Do the divisions",
+"🔴 Με ποσότητες": "🔴 With quantities",
+"🔴 Με ποσότητες: σειρές με τελείες": "🔴 With quantities: rows of dots",
+"🍽️ Με ποσότητες: η μοιρασιά": "🍽️ With quantities: sharing out",
+"📏 Στην αριθμογραμμή": "📏 On the number line",
+"🗣️ Με λέξεις": "🗣️ In words",
+"Διαβάζουμε:": "In Greek we say:",
+"Σημαίνει:": "It means:",
+"🔢 Προπαίδεια": "🔢 Times table",
+"🔢 Με την προπαίδεια": "🔢 With the times table",
+"▶ Μοίρασε ξανά ένα-ένα": "▶ Share again one by one",
+"Η προπαίδεια: πατήστε έναν αριθμό για να τον δείτε. Η διαγώνιος δείχνει τα «τετράγωνα» (2 × 2, 3 × 3…).": "The times table: tap a number to see it. The diagonal shows the “squares” (2 × 2, 3 × 3…).",
+"Η διαίρεση είναι ο πολλαπλασιασμός ανάποδα: βρίσκω στη στήλη το 5 και κατεβαίνω ως το 45.": "Division is multiplication backwards: find 5 in the column and go down to 45.",
+"προπαίδεια ως το 5": "times tables up to 5",
+"προπαίδεια ως το 10": "times tables up to 10",
+"μόνο του 2": "only the 2 times table",
+"μόνο του 3": "only the 3 times table",
+"μόνο του 4": "only the 4 times table",
+"μόνο του 5": "only the 5 times table",
+"μόνο του 6": "only the 6 times table",
+"μόνο του 7": "only the 7 times table",
+"μόνο του 8": "only the 8 times table",
+"μόνο του 9": "only the 9 times table",
+"μόνο του 10": "only the 10 times table",
+"Με υπόλοιπο": "With remainder",
+"υπόλοιπο": "remainder",
+"υπ.": "rem.",
+"χωρίς κρατούμενα": "without carrying",
+"με κρατούμενα": "with carrying",
+"κοντά στο 10 (6 έως 9)": "close to 10 (6 to 9)",
+"κοντά στο 100 (91 έως 99)": "close to 100 (91 to 99)",
+"τετράγωνα που τελειώνουν σε 5": "squares ending in 5",
+"Πατήστε «▶» για να δείτε τη μέθοδο βήμα βήμα. Για παιδιά που ήδη ξέρουν την προπαίδεια (περίπου από τη Γ΄–Δ΄ τάξη), ως εμπλουτισμός δίπλα στην κλασική μέθοδο.": "Press “▶” to see the method step by step. For children who already know their times tables (about age 8–10), as enrichment next to the usual method.",
+"Το παιδί λύνει με τη μέθοδο, στο χαρτί ή νοερά, και γράφει το αποτέλεσμα. Η σωστή απάντηση γίνεται πράσινη.": "The learner solves with the method, on paper or mentally, and writes the result. A correct answer turns green.",
+"Κάθετα και χιαστί: πολλαπλασιασμός σε μία γραμμή": "Vertically and crosswise: multiplying in one line",
+"Πολλαπλασίασε κάθετα και χιαστί": "Multiply vertically and crosswise",
+"Κοντά στο 10 και στο 100: με όσα «λείπουν»": "Close to 10 and 100: using what is “missing”",
+"Πολλαπλασίασε με όσα λείπουν": "Multiply using what is missing",
+"Γρήγορα κόλπα": "Quick tricks",
+"Λύσε με το κόλπο": "Solve with the trick",
+"Πολλαπλασιασμός με το 11": "Multiplying by 11",
+"Τετράγωνα που τελειώνουν σε 5": "Squares ending in 5",
+"▶ Ξεκίνα": "▶ Start",
+"▶ Επόμενο βήμα": "▶ Next step",
+"↺ Από την αρχή": "↺ From the start",
+"Δικοί σας αριθμοί:": "Your own numbers:",
+"🤔 Γιατί δουλεύει;": "🤔 Why does it work?",
+"Αποτέλεσμα": "Result",
+"αριθμός": "number",
+"Προηγούμενο βήμα": "Previous step",
+"Όλα τα βήματα": "All steps",
+"Ένα παραπάνω": "One more",
+"Ένα λιγότερο": "One less",
+"Αριθμογραμμή": "Number line",
+"Απάντηση": "Answer",
+"Υπόλοιπο": "Remainder",
+"🎓 Πλάνο μαθημάτων αριθμών": "🎓 Number lesson plan",
+"Μαθήματα με αργό ρυθμό για μικρά παιδιά και για παιδιά με μαθησιακές δυσκολίες. Ξεκινάμε από τις μικρές ποσότητες (1, 2, 3), φτάνουμε ως το 100 συνδέοντας κάθε φορά": "Slow-paced lessons for young children and children with learning difficulties, and a gentle way to learn Greek numbers. We start from small quantities (1, 2, 3) and reach 100, each time linking",
+"ποσότητα, ψηφίο και λέξη": "quantity, digit and word",
+", και καταλήγουμε στις τέσσερις πράξεις.": ", and finish with the four operations.",
+": ο αριθμός με τρεις μορφές · 👀": ": the number in three forms · 👀",
+"Ματιά": "Look",
+": πόσα είναι, με μια γρήγορη ματιά · 📏": ": how many, at a quick glance · 📏",
+"Γραμμή": "Line",
+": βρες τη θέση του στην αριθμογραμμή · ⚖️": ": find its place on the number line · ⚖️",
+"Σύγκρινε": "Compare",
+": ποιο είναι περισσότερο; · ✂️": ": which is more? · ✂️",
+"Κάρτες": "Cards",
+": τύπωσε κάρτες για κόψιμο και αντιστοίχιση": ": print cards to cut out and match",
+"Πράξεις": "Operations",
+": ανοίγει την καρτέλα της πράξης με το σωστό εύρος (καρτέλες 8 έως 11)": ": opens the operation tab with the right range (tabs 8 to 11)",
+"🔢 Δες": "🔢 See",
+"👀 Ματιά": "👀 Look",
+"📏 Γραμμή": "📏 Line",
+"⚖️ Σύγκρινε": "⚖️ Compare",
+"✂️ Κάρτες": "✂️ Cards",
+"➕ Πρόσθεση": "➕ Addition",
+"➖ Αφαίρεση": "➖ Subtraction",
+"✖️ Πολλαπλασιασμός": "✖️ Multiplication",
+"➗ Διαίρεση": "➗ Division",
+"Α. Μικρές ποσότητες": "A. Small quantities",
+"Το 1 και το 2": "1 and 2",
+"Ένα και δύο: τα βλέπουμε αμέσως, χωρίς μέτρημα. Δείχνουμε και με τα δάχτυλα.": "One and two (ένα, δύο): we see them at once, without counting. Show them with fingers too.",
+"Το 3": "3",
+"Τρία: ακόμη το βλέπουμε «με μια ματιά». Ψάχνουμε τριάδες γύρω μας.": "Three (τρία): we still see it “at a glance”. Look for groups of three around you.",
+"Το 4 και το 5": "4 and 5",
+"Το 5 γεμίζει μια σειρά του πλαισίου δεκάδας, όσα και τα δάχτυλα του ενός χεριού.": "5 (πέντε) fills one row of the ten frame, as many as the fingers on one hand.",
+"Το μηδέν": "Zero",
+"Μηδέν σημαίνει «τίποτα». Το πλαίσιο είναι άδειο.": "Zero (μηδέν) means “nothing”. The frame is empty.",
+"Σύγκριση ως το 5": "Comparing up to 5",
+"Πού είναι περισσότερα; Πού είναι λιγότερα; Πρώτα με ποσότητες, μετά με ψηφία.": "Where are there more? Where fewer? First with quantities, then with digits.",
+"Β. Ως το 10": "B. Up to 10",
+"Το 6 και το 7": "6 and 7",
+"Βλέπουμε το 6 ως «5 και 1» και το 7 ως «5 και 2» στο πλαίσιο δεκάδας.": "We see 6 as “5 and 1” and 7 as “5 and 2” in the ten frame.",
+"Το 8 και το 9": "8 and 9",
+"8 = 5 και 3, 9 = 5 και 4. Πόσα κουτάκια λείπουν για να γεμίσει το πλαίσιο;": "8 = 5 and 3, 9 = 5 and 4. How many boxes are missing to fill the frame?",
+"Το 10": "10",
+"Το 10 γεμίζει όλο το πλαίσιο: μία δεκάδα! Όσα και τα δάχτυλα των δύο χεριών.": "10 (δέκα) fills the whole frame: one ten! As many as the fingers on both hands.",
+"Σύγκριση ως το 10": "Comparing up to 10",
+"Ποιο είναι περισσότερο; Δοκιμάζουμε και «ποσότητα με ψηφίο».": "Which is more? Also try “quantity and digit”.",
+"Η αριθμογραμμή 0–10": "The number line 0–10",
+"Κάθε αριθμός έχει τη θέση του: όσο μεγαλύτερος, τόσο πιο δεξιά.": "Every number has its place: the bigger, the further right.",
+"Γ. Από το 11 ως το 20": "C. From 11 to 20",
+"Έντεκα και δώδεκα": "Eleven and twelve",
+"Προσοχή: λέμε «έντεκα» και «δώδεκα», όχι «δεκαένα» και «δεκαδύο». Είναι 10 και 1, 10 και 2.": "Careful: in Greek we say «έντεκα» (éndeka) and «δώδεκα» (dódeka), not «δεκαένα» and «δεκαδύο». They are 10 and 1, 10 and 2.",
+"Από το 13 ως το 15": "From 13 to 15",
+"«Δεκατρία» = δέκα και τρία. Η λέξη μάς λέει πώς φτιάχνεται ο αριθμός!": "«Δεκατρία» (dekatría) = δέκα (ten) and τρία (three). The word tells us how the number is made!",
+"Από το 16 ως το 19": "From 16 to 19",
+"Ένα γεμάτο πλαίσιο και άλλα 6, 7, 8 ή 9: «δεκαέξι», «δεκαεπτά»…": "One full frame and 6, 7, 8 or 9 more: «δεκαέξι» (16), «δεκαεπτά» (17)…",
+"Το 20": "20",
+"Δύο γεμάτα πλαίσια: δύο δεκάδες, «είκοσι».": "Two full frames: two tens, «είκοσι» (íkosi, twenty).",
+"Η αριθμογραμμή 0–20": "The number line 0–20",
+"Πού είναι το 15; Στη μέση ανάμεσα στο 10 και στο 20!": "Where is 15? Halfway between 10 and 20!",
+"Δ. Δεκάδες ως το 100": "D. Tens up to 100",
+"Οι δεκάδες": "The tens",
+"10, 20, 30… Κάθε ράβδος είναι μία δεκάδα.": "10, 20, 30… Each rod is one ten.",
+"Δεκάδες και μονάδες": "Tens and ones",
+"34 = 3 δεκάδες και 4 μονάδες: «τριάντα τέσσερα». Το μπλε ψηφίο λέει τις δεκάδες, το πορτοκαλί τις μονάδες.": "34 = 3 tens and 4 ones: «τριάντα τέσσερα» (triánda tésera). The blue digit gives the tens, the orange one the ones.",
+"Η αριθμογραμμή ως το 100": "The number line up to 100",
+"Εκτιμούμε: πού περίπου είναι το 70; Αρκεί να πλησιάσουμε!": "Estimate: where is 70, roughly? Getting close is enough!",
+"Ε. Βασικές πράξεις": "E. Basic operations",
+"Πρόσθεση ως το 5": "Addition up to 5",
+"Προσθέτω σημαίνει «βάζω μαζί». Πρώτα με πραγματικά αντικείμενα, μετά με τελείες, στο τέλος με σύμβολα.": "To add means “to put together”. First with real objects, then with dots, and finally with symbols.",
+"Πρόσθεση ως το 10 και οι φίλοι του 10": "Addition up to 10 and the friends of 10",
+"Ποια ζευγάρια κάνουν 10; 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Τα βλέπουμε στο πλαίσιο δεκάδας.": "Which pairs make 10? 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. We see them in the ten frame.",
+"Πρόσθεση ως το 10": "Addition up to 10",
+"Αφαίρεση ως το 10": "Subtraction up to 10",
+"Αφαιρώ σημαίνει «βγάζω» ή «δίνω». Ελέγχουμε πάντα με πρόσθεση: 8 − 3 = 5 γιατί 5 + 3 = 8.": "To subtract means “to take out” or “to give away”. Always check with addition: 8 − 3 = 5 because 5 + 3 = 8.",
+"Ως το 20: φτιάχνω δεκάδα": "Up to 20: make a ten",
+"8 + 5: πρώτα γεμίζω τη δεκάδα (8 + 2 = 10) και μετά βάζω τα υπόλοιπα 3. Στην αφαίρεση κατεβαίνω πρώτα στο 10.": "8 + 5: first fill the ten (8 + 2 = 10), then add the other 3. In subtraction, first go down to 10.",
+"Πρόσθεση και αφαίρεση ως το 20": "Addition and subtraction up to 20",
+"Ως το 100: δεκάδες και μονάδες": "Up to 100: tens and ones",
+"Προσθέτω δεκάδες με δεκάδες και μονάδες με μονάδες. Στην αριθμογραμμή κάνω πρώτα ένα μεγάλο άλμα και μετά ένα μικρό.": "Add tens to tens and ones to ones. On the number line, make one big jump first and then a small one.",
+"Πρόσθεση και αφαίρεση ως το 100": "Addition and subtraction up to 100",
+"Πολλαπλασιασμός: «φορές»": "Multiplication: “times”",
+"3 × 4 σημαίνει 3 φορές το 4: 4 + 4 + 4. Το βλέπουμε ως 3 σειρές με 4 τελείες. Ξεκινάμε από τα εύκολα: του 2, του 5, του 10.": "3 × 4 means 3 times 4: 4 + 4 + 4. We see it as 3 rows of 4 dots. Start with the easy ones: 2, 5 and 10.",
+"Η προπαίδεια του 2": "The 2 times table",
+"Η προπαίδεια ως το 5": "Times tables up to 5",
+"Μετράμε ανά 2, ανά 3, ανά 5 στην αριθμογραμμή. Θυμόμαστε ότι 3 × 4 = 4 × 3: μισή δουλειά!": "Count in 2s, 3s and 5s on the number line. Remember that 3 × 4 = 4 × 3: half the work!",
+"Προπαίδεια ως το 5": "Times tables up to 5",
+"Διαίρεση: δίκαιη μοιρασιά": "Division: fair sharing",
+"Μοιράζω 12 μπισκότα σε 3 παιδιά: ένα-ένα, γύρω-γύρω, ώσπου να τελειώσουν. Κάθε παιδί παίρνει 4.": "Share 12 biscuits between 3 children: one at a time, round and round, until they run out. Each child gets 4.",
+"Διαίρεση με την προπαίδεια ως το 5": "Division with times tables up to 5",
+"Η προπαίδεια ως το 10 και η διαίρεση με υπόλοιπο": "Times tables up to 10 and division with remainder",
+"Όταν η μοιρασιά δεν βγαίνει ακριβώς, κάτι περισσεύει: 13 : 3 = 4, υπόλοιπο 1. Το υπόλοιπο είναι πάντα μικρότερο από αυτό που διαιρώ.": "When sharing doesn’t come out exactly, something is left over: 13 : 3 = 4, remainder 1. The remainder is always smaller than the number we divide by.",
+"Προπαίδεια ως το 10, διαίρεση με υπόλοιπο": "Times tables up to 10, division with remainder",
+"© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια": "© 2026 Panagiotis Amanatidis · Released under the",
+"Η επιστημονική βάση της μεθόδου": "The science behind the method",
+"Οδηγίες για αυτή τη σελίδα": "Help for this page",
+"Γαλάζιο": "Blue",
+"Μέντα": "Mint",
+"Λεβάντα": "Lavender",
+"Ροδακινί": "Peach",
+"Ενότητες": "Sections",
+"Υποενότητες": "Subsections",
+"Εμφανίζεται στην κορυφή κάθε φύλλου": "Shown at the top of every sheet",
+"(κενό = γραμμή για γράψιμο)": "(empty = line to write on)",
+"Ταχύτητα του ήχου στα κουμπιά 🔊": "Speed of the 🔊 buttons",
+"π.χ. Η μαμά αγαπάει το παιδί.": "e.g. Η μαμά αγαπάει το παιδί.",
+"Σβήνει όλο το κείμενο. Μπορείτε να το φέρετε πίσω με την «Αναίρεση».": "Erases all the text. You can bring it back with “Undo”.",
+"Τρόπος": "Mode",
+"εφτά, οχτώ, εννιά αντί για επτά, οκτώ, εννέα": "εφτά, οχτώ, εννιά (everyday forms) instead of επτά, οκτώ, εννέα",
+"Άκουσε": "Listen",
+"Βασικά": "Basics",
+"Ασκήσεις": "Exercises",
+"Δίφθογγοι & δίψηφα": "Letter pairs",
+"Προχωρημένα": "Advanced",
+"Μαθήματα": "Lessons",
+"Γνωριμία": "Getting to know",
+"Παιχνίδια": "Games",
+"Βασικές πράξεις": "Basic operations",
+"Βεδικά μαθηματικά": "Vedic mathematics",
+"Η επιστήμη": "The science",
+"Οδηγίες": "Help",
+"Σχετικά": "About",
+"Ο browser σας δεν υποστηρίζει εκφώνηση.": "Your browser does not support speech.",
+"Η συσκευή σας δεν έχει ελληνική φωνή, γι’ αυτό δεν ακούγεται ήχος. Δείτε «Βοήθεια → Ήχος» για το πώς να την προσθέσετε (ή ανοίξτε την εφαρμογή στον Microsoft Edge).": "Your device has no Greek voice, so there is no sound. See “Help → Sound” for how to add one (or open the app in Microsoft Edge).",
+"Δεν βρέθηκαν δίφθογγοι στο κείμενο.": "No vowel pairs found in the text.",
+"Δεν βρέθηκαν δίψηφα σύμφωνα στο κείμενο.": "No consonant pairs found in the text.",
+"«Έντεκα» = 10 και 1. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαένα».": "«Έντεκα» (éndeka) = 10 and 1. It is a special word: we don’t say «δεκαένα».",
+"«Δώδεκα» = 10 και 2. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαδύο».": "«Δώδεκα» (dódeka) = 10 and 2. It is a special word: we don’t say «δεκαδύο».",
+"Μηδέν = τίποτα. Το πλαίσιο είναι άδειο.": "Μηδέν (midén) = nothing. The frame is empty.",
+"Το πλαίσιο γέμισε: μία δεκάδα!": "The frame is full: one ten!",
+"Επιλέξτε τουλάχιστον ένα είδος κάρτας.": "Choose at least one kind of card.",
+"Το κείμενο σβήστηκε.": "The text was erased.",
+"↩ Αναίρεση": "↩ Undo",
+"✕ Έξοδος": "✕ Exit",
+"⛶ Πλήρης οθόνη": "⛶ Full screen",
+"Βάλε το σωστό σημείο στίξης": "Put in the right punctuation mark",
+"Βάλε κορώνα 👑 στις λέξεις που θέλουν κεφαλαίο": "Put a crown 👑 on the words that need a capital",
+"Κύριο ή κοινό; Κόψε τις κάρτες και βρες τα ζευγάρια": "Name or ordinary word? Cut out the cards and find the pairs",
+"Πόσες συλλαβές έχει κάθε λέξη;": "How many syllables does each word have?",
+"Βάλε τον τόνο στη σωστή θέση": "Put the stress mark in the right place",
+"Τελεία": "Full stop",
+"σταματώ": "I stop",
+"Κόμμα": "Comma",
+"μικρή ανάσα": "short breath",
+"Ερωτηματικό": "Question mark ( ; )",
+"ρωτάω: η φωνή ανεβαίνει": "I ask: the voice goes up",
+"Θαυμαστικό": "Exclamation mark",
+"φωνή με συναίσθημα": "voice with feeling",
+"Άνω τελεία": "Raised dot ( · )",
+"ανάσα πιο μεγάλη από το κόμμα": "a longer breath than a comma",
+"Άνω κάτω τελεία": "Colon",
+"ακολουθούν λόγια ή εξήγηση": "words or an explanation follow",
+"Εισαγωγικά": "Quotation marks",
+"κάποιος μιλάει": "someone is speaking",
+"Αποσιωπητικά": "Ellipsis",
+"κάτι μένει στη μέση": "something is left unsaid",
+"Παύλα": "Dash",
+"αλλάζει αυτός που μιλάει": "the speaker changes",
+"Λέω κάτι: η φωνή πέφτει και σταματώ.": "I say something: the voice falls and stops.",
+"Ρωτάω: η φωνή ανεβαίνει στο τέλος.": "I ask: the voice rises at the end. In Greek the question mark is «;».",
+"Χαίρομαι ή εκπλήσσομαι: η φωνή δυναμώνει.": "I’m glad or surprised: the voice gets stronger.",
+"Άκου τη διαφορά:": "Hear the difference:",
+"ίδιες λέξεις, άλλο σημείο, άλλη φωνή.": "same words, different mark, different voice.",
+"Το κείμενο δεν έχει σημεία στίξης. Δοκιμάστε το «📝 Βάλε παράδειγμα».": "The text has no punctuation. Try “📝 Use an example”.",
+"· Πατήστε ένα κόκκινο κυκλάκι για να το αλλάξετε.": "· Tap a red circle to change it.",
+"Διάλεξε σημείο στίξης": "Choose a punctuation mark",
+"Πατήστε κάθε άδειο κυκλάκι και διαλέξτε σημείο. Κενά:": "Tap each empty circle and choose a mark. Gaps:",
+". Στο χαρτί, το παιδί τα γράφει με το μολύβι.": ". On paper, the learner writes them in pencil.",
+"Δεν υπάρχουν τελείες, κόμματα, ερωτηματικά ή θαυμαστικά για άσκηση. Δοκιμάστε το «📝 Βάλε παράδειγμα».": "There are no full stops, commas, question marks or exclamation marks to practise. Try “📝 Use an example”.",
+"Κύριο όνομα": "Name (proper noun)",
+": το όνομα ενός συγκεκριμένου ανθρώπου, ζώου ή τόπου. Γράφεται πάντα με κεφαλαίο.": ": the name of a particular person, animal or place. Always written with a capital.",
+"Κοινό όνομα": "Ordinary word (common noun)",
+": λέξη για όλα τα ίδια πράγματα. Γράφεται με μικρό, εκτός αν είναι στην αρχή της πρότασης.": ": a word for all things of the same kind. Written in lower case, unless it starts a sentence.",
+"Τυπώστε και κόψτε τις κάρτες. Το παιδί βρίσκει τα ζευγάρια (Μαρία ↔ κορίτσι) και τα βάζει σε δύο στήλες: 👑 κύρια και κοινά ονόματα. Με το «🔀 Ανακάτεμα» βγαίνει νέα σειρά.": "Print and cut out the cards. The learner finds the pairs (Μαρία ↔ κορίτσι, “Maria ↔ girl”) and sorts them into two columns: 👑 names and ordinary words. “🔀 Shuffle” gives a new order.",
+"Αρχή πρότασης": "Start of a sentence",
+"μετά από τελεία, ερωτηματικό, θαυμαστικό": "after a full stop, question mark ( ; ) or exclamation mark",
+"άνθρωποι, ζώα, πόλεις, χώρες: πάντα κεφαλαίο": "people, animals, cities, countries: always a capital",
+"Κεφαλαία στην αρχή πρότασης:": "Capitals at the start of a sentence:",
+"· Κύρια ονόματα:": "· Names:",
+"✔ Έλεγχος": "✔ Check",
+"· Περιττά κεφαλαία:": "· Unneeded capitals:",
+"Όλο το κείμενο είναι με μικρά. Πατήστε τις λέξεις που θέλουν κεφαλαίο (αρχή πρότασης ή κύριο όνομα) και μετά «✔ Έλεγχος».": "All the text is in lower case. Tap the words that need a capital (start of a sentence or a name), then “✔ Check”.",
+"Κάθε συλλαβή έχει δικό της χρώμα. Πατήστε μια συλλαβή για να την ακούσετε. Χτυπάμε παλαμάκια σε κάθε συλλαβή.": "Each syllable has its own colour. Tap a syllable to hear it. Clap on every syllable.",
+"Συλλαβές:": "Syllables:",
+"Το παιδί ακούει τη λέξη, χτυπάει παλαμάκια και πατάει τον αριθμό. Όταν βρει τη σωστή απάντηση, οι συλλαβές χρωματίζονται. Στο χαρτί κυκλώνει τον αριθμό.": "The learner hears the word, claps and taps the number. With the right answer, the syllables light up in colour. On paper, they circle the number.",
+"μία συλλαβή: δεν χρειάζεται τόνο": "one syllable: no stress mark needed",
+"⚠ λείπει ο τόνος;": "⚠ stress mark missing?",
+"λήγουσα": "last syllable",
+"παραλήγουσα": "second to last",
+"προπαραλήγουσα": "third from last",
+"τόνος πιο πίσω": "stress further back",
+"η τελευταία συλλαβή": "the last syllable",
+"η προτελευταία": "the one before last",
+"η τρίτη από το τέλος": "the third from the end",
+"Η συλλαβή που ακούγεται πιο δυνατά είναι κόκκινη. Ο τόνος μπαίνει πάντα σε μία από τις τρεις τελευταίες συλλαβές. Οι λέξεις με μία συλλαβή δεν παίρνουν τόνο (εκτός από λίγες, όπως «πού;», «πώς;», «ή»).": "The loudest syllable is red. In Greek the stress mark always goes on one of the last three syllables. One-syllable words take no stress mark (except a few, like «πού;» “where?”, «πώς;» “how?” and «ή» “or”).",
+"Δεν υπάρχουν λέξεις με τόνο και δύο ή περισσότερες συλλαβές. Δοκιμάστε το «📝 Βάλε παράδειγμα».": "There are no words with a stress mark and two or more syllables. Try “📝 Use an example”.",
+"Βάλε εδώ τον τόνο": "Put the stress mark here",
+"Ο τόνος λείπει. Το παιδί ακούει τη λέξη (🔊), βρίσκει ποια συλλαβή ακούγεται πιο δυνατά και πατάει το φωνήεν. Στο χαρτί βάζει τον τόνο με το μολύβι.": "The stress mark is missing. The learner listens to the word (🔊), finds the loudest syllable and taps its vowel. On paper, they add the mark in pencil.",
+"Μπήκε το κείμενο του παραδείγματος. Το δικό σας κείμενο επιστρέφει με «↩ Το δικό μου κείμενο».": "The example text is in. Your own text comes back with “↩ My own text”.",
+"Το παιδί γράφει την απάντηση στο κουτάκι: γίνεται πράσινο όταν είναι σωστή. Στο χαρτί, γράφει με το μολύβι.": "The learner writes the answer in the box: it turns green when correct. On paper, they write in pencil.",
+"Το παιδί γράφει την απάντηση στο κουτάκι: γίνεται πράσινο όταν είναι σωστή. Στο χαρτί, γράφει με το μολύβι. (Για αριθμούς πάνω από 20 δεν μπαίνει εικόνα.)": "The learner writes the answer in the box: it turns green when correct. On paper, they write in pencil. (No picture for numbers above 20.)",
+"Σωστά:": "Correct:",
+"Ήταν": "It was",
+"Δες ξανά:": "Look again:",
+"Ένα εργαλείο για δασκάλους, θεραπευτές και γονείς. Κάνει τα πρώτα βήματα στην ανάγνωση, τη γραφή και τους αριθμούς": "A tool for teachers, therapists, parents and anyone learning Greek. It makes the first steps in Greek reading, writing and numbers",
+"Πολλαπλασιασμός με το 11: άσκηση": "Multiplying by 11: exercise",
+"Τετράγωνα που τελειώνουν σε 5: άσκηση": "Squares ending in 5: exercise"
+};
+const VOCAB = {"άμμο": "sand", "άνθρωπος": "person", "άστρο": "star", "έχει": "has", "ήρθε": "came", "ήταν": "was", "αγγούρι": "cucumber", "αθήνα": "Athens", "αιγαίο": "the Aegean Sea", "από": "from", "αυτί": "ear", "αυτοκίνητο": "car", "αφαίρεση": "subtraction", "αύριο": "tomorrow", "βλέπουν": "they see", "βρήκαμε": "we found", "γάτα": "cat", "γιαγιά": "grandma", "γκολ": "goal", "διαίρεση": "division", "είναι": "is", "ελένη": "Eleni (name)", "ελέφαντας": "elephant", "ευχαριστώ": "thank you", "η": "the", "ησυχία": "quiet", "θάλασσα": "sea", "κάτι": "something", "κάτω": "down", "κήπο": "garden", "και": "and", "καλοκαίρι": "summer", "καλό": "good", "καλός": "good", "καπέλα": "hats", "κόκκινη": "red", "κότα": "hen", "κότες": "hens", "κύμα": "wave", "λέγεται": "is called", "λίνα": "Lina (name)", "λεμόνι": "lemon", "μάτι": "eye", "μάτια": "eyes", "μένουν": "they live", "μέρα": "day", "μήλα": "apples", "μήλο": "apple", "μαζί": "together", "μαμά": "mum", "μαρία": "Maria (name)", "μας": "our", "με": "with", "μετά": "then", "μια": "a, one", "μικρό": "small", "μου": "my", "μπάλα": "ball", "μπάνιο": "bath", "μπαμπάς": "dad", "μπανάνες": "bananas", "μόνο": "only", "μύτη": "nose", "νάνι": "sleep (to a baby)", "νάξο": "Naxos (island)", "νίκος": "Nikos (name)", "νερό": "water", "ντομάτα": "tomato", "ο": "the", "οι": "the", "ουρανός": "sky", "πάλι": "again", "πάμε": "let’s go", "πάνε": "they go", "πάνω": "up", "πέτρος": "Petros (name)", "πήγε": "went", "πήραμε": "we took", "πήρε": "took", "παίζει": "plays", "παιδί": "child", "παιδιά": "children", "παπά": "priest", "παππούς": "grandpa", "πατάτα": "potato", "ποδήλατο": "bicycle", "πορτοκάλια": "oranges", "πού": "where", "προπαίδεια": "times tables", "πρόσθεση": "addition", "πολλαπλασιασμός": "multiplication", "πόρτα": "door", "πότε": "when", "ρεξ": "Rex (dog’s name)", "σαλάτα": "salad", "σκύλος": "dog", "σπίτι": "house", "στη": "to the, in the", "στην": "to the, in the", "στον": "to the, in the", "σχολείο": "school", "σόλα": "sole (of a shoe)", "τάκης": "Takis (name)", "τα": "the", "τζάμι": "window pane", "τη": "the", "την": "the", "τι": "what", "το": "the", "του": "his", "τους": "their", "τραπέζι": "table", "τσάντα": "bag", "τόπι": "ball", "υπόλοιπο": "remainder", "φτυαράκι": "little spade", "φως": "light", "φώναξε": "shouted", "ως": "up to", "αγαπάει": "loves", "κορίτσι": "girl", "αγόρι": "boy", "πόλη": "city", "χώρα": "country", "βουνό": "mountain", "όλυμπος": "Olympus", "ελλάδα": "Greece", "ψιψίνα": "Psipsina (cat’s name)", "ήλιος": "sun", "σπίτια": "houses", "νερά": "waters", "ψωμί": "bread", "γάλα": "milk", "σκυλί": "dog", "ψάρι": "fish", "δέκα": "ten", "ζάρι": "dice", "ιστορία": "story, history", "ξύλο": "wood", "όνομα": "name", "ρολόι": "clock", "ύπνος": "sleep", "χέρι": "hand", "ώρα": "hour, time", "ποτέ": "never"};
+const I18N_RX = [
+  [/^Ολοκληρώθηκαν (\d+) από (\d+)$/, 'Completed $1 of $2'],
+  [/^Αριθμοί: (\d+) έως (\d+) \(ανά (\d+)\)$/, 'Numbers: $1 to $2 (in steps of $3)'],
+  [/^Αριθμοί: (\d+) έως (\d+)$/, 'Numbers: $1 to $2'],
+  [/^(\d+) από (\d+)$/, '$1 of $2'],
+  [/^Βρέθηκαν: (.*)$/, 'Found: $1'],
+  [/^([\d,]+) εκ\.$/, (v) => v.replace(',', '.') + ' cm'],
+  [/^([\d,]+) δευτ\.$/, (v) => v.replace(',', '.') + ' s'],
+  [/^Αριθμός (\d+) \(από (\d+) έως (\d+)\)\. Αλλάξτε με ◀ ▶ ή 🎲\.$/, 'Number $1 (from $2 to $3). Change it with ◀ ▶ or 🎲.'],
+  [/^(\d+) = 5 και (\d+)\. Πόσα λείπουν για το 10; (\d+)\.$/, '$1 = 5 and $2. How many are missing to make 10? $3.'],
+  [/^«(.+)» = δέκα και (.+)\.$/, '«$1» = δέκα (ten) and $2.'],
+  [/^(\d+) = (\d+) δεκάδες(?: και (\d+) μονάδες)?\.$/, (n, t, o) => `${n} = ${t} tens` + (o ? ` and ${o} ones.` : '.')],
+  [/^(\d+) (?:δεκάδα|δεκάδες)(?: και (\d+) (?:μονάδα|μονάδες))?$/, (t, o) => `${t} ${t === '1' ? 'ten' : 'tens'}` + (o ? ` and ${o} ${o === '1' ? 'one' : 'ones'}` : '')],
+  [/^🎓 Μάθημα (\d+):$/, '🎓 Lesson $1:'],
+  [/^Άκουσε: (.*)$/, 'Listen: $1'],
+  [/^1 συλλαβή$/, '1 syllable'],
+  [/^(\d+) συλλαβές$/, '$1 syllables'],
+  [/^λείπουν ως το (\d+)$/, 'missing up to $1'],
+  [/^Η διαίρεση είναι ο πολλαπλασιασμός ανάποδα: βρίσκω στη στήλη το (\d+) και κατεβαίνω ως το (\d+)\.$/, 'Division is multiplication backwards: find $1 in the column and go down to $2.']
+];
+// Αγγλικές λέξεις για τους αριθμούς 0–100
+function enNum(n) {
+  const U = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const T = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  if (n < 20) return U[n]; if (n === 100) return 'one hundred'; if (n > 100) return String(n);
+  return T[Math.floor(n / 10)] + (n % 10 ? '-' + U[n % 10] : '');
+}
+// Απλή φωνητική μεταγραφή με λατινικά, για όσους μιλούν αγγλικά (π.χ. σπίτι → spíti)
+function translit(word) {
+  const w = word.normalize('NFC'), lw = w.toLocaleLowerCase('el'), out = [];
+  const ACC = { 'ά': 'á', 'έ': 'é', 'ή': 'í', 'ί': 'í', 'ό': 'ó', 'ύ': 'í', 'ώ': 'ó', 'ΐ': 'í', 'ΰ': 'í', 'ϊ': 'i', 'ϋ': 'i' };
+  const S = { 'α': 'a', 'β': 'v', 'δ': 'dh', 'ε': 'e', 'ζ': 'z', 'η': 'i', 'θ': 'th', 'ι': 'i', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'x', 'ο': 'o', 'π': 'p', 'ρ': 'r', 'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'i', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o' };
+  const base = c => (c || '').normalize('NFD').charAt(0);
+  const acc = c => /[́]/.test((c || '').normalize('NFD'));
+  const dia = c => /[̈]/.test((c || '').normalize('NFD'));
+  const VOICELESS = 'θκξπστφχψ';
+  const front = i => { const a = base(lw[i]), b = base(lw[i + 1]); return 'ειηυ'.includes(a) || (a === 'α' && b === 'ι' && !dia(lw[i + 1])) || (a === 'ο' && b === 'ι'); };
+  let i = 0;
+  while (i < lw.length) {
+    const c = lw[i], n = lw[i + 1] || '', bc = base(c), bn = base(n);
+    const tail = (s, k) => { out.push(s); i += k; };
+    if (!/[Ͱ-Ͽἀ-῿]/.test(c)) { tail(c, 1); continue; }
+    if (n && !dia(n) && !(acc(c) && 'αεοηυ'.includes(bc) && 'ιυ'.includes(bn))) {
+      const pair = bc + bn, A = acc(n) || acc(c);
+      if (pair === 'ου') { tail(A ? 'oú' : 'ou', 2); continue; }
+      if (pair === 'αι') { tail(A ? 'é' : 'e', 2); continue; }
+      if (pair === 'ει' || pair === 'οι' || pair === 'υι') { tail(A ? 'í' : 'i', 2); continue; }
+      if (bn === 'υ' && 'αεη'.includes(bc)) { const v = { 'α': 'a', 'ε': 'e', 'η': 'i' }[bc]; const nx = base(lw[i + 2]); tail((A ? ACC[{ 'α': 'ά', 'ε': 'έ', 'η': 'ή' }[bc]] : v) + (!nx || VOICELESS.includes(nx) || !/[Ͱ-Ͽ]/.test(nx) ? 'f' : 'v'), 2); continue; }
+      if (pair === 'μπ') { tail(i === 0 ? 'b' : 'mb', 2); continue; }
+      if (pair === 'ντ') { tail(i === 0 ? 'd' : 'nd', 2); continue; }
+      if (pair === 'γκ') { tail(i === 0 ? 'g' : 'ng', 2); continue; }
+      if (pair === 'γγ') { tail('ng', 2); continue; }
+      if (pair === 'τσ') { tail('ts', 2); continue; }
+      if (pair === 'τζ') { tail('dz', 2); continue; }
+    }
+    if (bc === 'γ') { tail(front(i + 1) ? 'y' : 'gh', 1); continue; }
+    if (ACC[c]) { tail(ACC[c], 1); continue; }
+    tail(S[bc] || c, 1);
+  }
+  let r = out.join('');
+  if (w[0] && w[0] !== lw[0]) r = r.charAt(0).toUpperCase() + r.slice(1);
+  return r;
+}
+const enGloss = n => translit(numWord(n)) + ', ' + enNum(n);
+// Σημασία λέξεων (λεξιλόγιο των παραδειγμάτων και των μαθημάτων)
+function vocabEn(word) {
+  const k = word.normalize('NFC').toLocaleLowerCase('el').replace(/[^\p{L}\p{M}]/gu, '');
+  return VOCAB[k] || null;
+}
+
+// ===== Γλώσσα: ελληνικά (el) ή αγγλικά (en). Τα ελληνικά μένουν πάντα το περιεχόμενο που μαθαίνουμε. =====
+const LANG = (() => { try { return localStorage.getItem('gk_lang') === 'en' ? 'en' : 'el'; } catch (e) { return 'el'; } })();
+const EN = LANG === 'en';
+const L = (el, en) => EN ? en : el;
+document.documentElement.lang = LANG;
+document.body.classList.toggle('en', EN);
+const I18N_SKIP = 'script, style, textarea, .box, .nolang, .l-en, #brain, #why, #n7, #vedic, #bio';
+function i18nText(s) {
+  const core = s.trim(); if (!core || !/[Ͱ-Ͽἀ-῿]/.test(core)) return null;
+  const k = core.replace(/\s+/g, ' ');
+  let t = I18N[k];
+  if (t === undefined) for (const [re, f] of I18N_RX) { const m = k.match(re); if (m) { t = typeof f === 'function' ? f(...m.slice(1)) : k.replace(re, f); break; } }
+  if (t === undefined) return null;
+  return s.slice(0, s.indexOf(core)) + t + s.slice(s.indexOf(core) + core.length);
+}
+function i18nNode(n) {
+  if (n.nodeType === 3) { const p = n.parentElement; if (!p || p.closest(I18N_SKIP)) return; const t = i18nText(n.nodeValue); if (t !== null) n.nodeValue = t; return; }
+  if (n.nodeType !== 1 || n.matches(I18N_SKIP)) return;
+  i18nAttrs(n);
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: x => x.nodeType === 1 && x.matches(I18N_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let x; while ((x = w.nextNode())) { if (x.nodeType === 1) i18nAttrs(x); else { const t = i18nText(x.nodeValue); if (t !== null) x.nodeValue = t; } }
+}
+function i18nAttrs(e) {
+  for (const a of ['title', 'placeholder', 'aria-label']) { const v = e.getAttribute(a); if (v) { const t = i18nText(v); if (t !== null) e.setAttribute(a, t); } }
+}
+if (EN) {
+  document.title = 'Letters in boxes · Greek for English speakers';
+  i18nNode(document.body);
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === 'childList') m.addedNodes.forEach(i18nNode);
+    else if (m.type === 'characterData') i18nNode(m.target);
+    else if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName); const t = v && i18nText(v); if (t) m.target.setAttribute(m.attributeName, t); }
+  })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] });
+}
+function setLang(l) {
+  if (l === LANG) return;
+  localStorage.setItem('gk_lang', l);
+  const a = document.querySelector('section.active'); if (a) sessionStorage.setItem('gk_reloadTab', a.id);
+  sessionStorage.setItem('gk_reloadY', String(window.scrollY));
+  location.reload();
+}
+</script>
+<script>
 const $ = id => document.getElementById(id);
 
 // Θέματα χρωμάτων
 function setTheme(t) {
-  document.body.className = 'th-' + t;
+  document.body.className = 'th-' + t + (EN ? ' en' : '');
   document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('sel', b.dataset.theme === t));
   localStorage.setItem('gk_theme', t);
 }
@@ -2018,6 +2980,7 @@ function renderWords() {
     row.className = 'word';
     row.appendChild(speakBtn(w));
     letters(w).forEach(ch => row.appendChild(makeBox(ch)));
+    if (EN) { const m = vocabEn(w), t = translit(w.replace(/[^\p{L}\p{M}]/gu, '')); if (t) { const g = document.createElement('span'); g.className = 'wgl'; g.innerHTML = `<i>${t}</i>` + (m ? ` · ${m}` : ''); row.appendChild(g); } }
     box.appendChild(row);
   });
 }
@@ -2229,7 +3192,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
-  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic', 'abc'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   fitBoxes();
@@ -2251,9 +3214,9 @@ const DIG = {
 const CONSONANT_GROUPS = ['cd', 'ts'];
 const DIGTABS = [
   { groups: { vd: 'dgVd', au: 'dgAu' }, only: 'dgOnly', stats: 'digStats', words: 'digWords', ppt: 'pptDig',
-    none: 'Δεν βρέθηκαν δίφθογγοι στο κείμενο.', noneAlert: 'Δεν υπάρχουν λέξεις με δίφθογγο.', file: 'δίφθογγοι.pptx' },
+    none: 'Δεν βρέθηκαν δίφθογγοι στο κείμενο.', noneAlert: L('Δεν υπάρχουν λέξεις με δίφθογγο.', 'There are no words with a vowel pair.'), file: 'δίφθογγοι.pptx' },
   { groups: { cd: 'dgCd', ts: 'dgTs' }, only: 'dgOnly2', stats: 'digStats2', words: 'digWords2', ppt: 'pptDig2',
-    none: 'Δεν βρέθηκαν δίψηφα σύμφωνα στο κείμενο.', noneAlert: 'Δεν υπάρχουν λέξεις με δίψηφο σύμφωνο.', file: 'δίψηφα-σύμφωνα.pptx' }
+    none: 'Δεν βρέθηκαν δίψηφα σύμφωνα στο κείμενο.', noneAlert: L('Δεν υπάρχουν λέξεις με δίψηφο σύμφωνο.', 'There are no words with a consonant pair.'), file: 'δίψηφα-σύμφωνα.pptx' }
 ];
 const plainLow = g => g.normalize('NFC').toLocaleLowerCase('el');
 const baseOf = g => g.normalize('NFD').charAt(0).toLocaleLowerCase('el');
@@ -2311,7 +3274,7 @@ const DIGPPT = { vd: ['FFE7A8', '8A4B00', 'E0A100'], au: ['C8F0D8', '1E5E3A', '3
 async function digPpt(cfg) {
   const rows = digRows(cfg);
   if (!rows.length) { alert(cfg.noneAlert); return; }
-  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert(L('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.', 'The PowerPoint tool did not load. Refresh the page and try again.')); return; }
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE';
   const W = 13.33, H = 7.5, M = 0.4;
@@ -2411,6 +3374,9 @@ const ACT_TIP = { t2: 'Δες τις λέξεις σε κουτάκια', t3: '�
 const ACT = { t2: '👀 Δες', t3: '✂️ Κόψε', t4: '🔤 Βρες', t5: '✏️ Συμπλήρωσε', t6: '🟨 Δίφθογγοι', t7: '🟪 Δίψηφα', t8: '❗ Στίξη', t9: '👑 Κεφαλαία', t10: '👏 Συλλαβές', t11: '🎯 Τόνος' };
 let planDone = JSON.parse(localStorage.getItem('gk_planDone28') || '[]');
 
+function glossLine(text) {
+  return text.split(/\s+/).filter(Boolean).map(w => { const c = w.replace(/[^\p{L}\p{M}]/gu, ''); if (!c) return ''; const m = vocabEn(c); return `<i>${translit(c)}</i>` + (m ? ` (${m})` : ''); }).filter(Boolean).join(' · ');
+}
 function renderPlan() {
   const box = $('lessons'); box.innerHTML = '';
   LESSONS.forEach((L, i) => {
@@ -2422,6 +3388,7 @@ function renderPlan() {
     c.querySelector('h4').textContent = L.t;
     c.querySelector('.goal').textContent = L.g;
     c.querySelector('.ex').textContent = L.x;
+    if (EN) { const g = document.createElement('div'); g.className = 'exgl'; g.innerHTML = glossLine(L.x); c.querySelector('.ex').after(g); }
     L.a.forEach(tab => {
       const b = document.createElement('button');
       b.textContent = ACT[tab]; b.title = ACT_TIP[tab];
@@ -2964,6 +3931,7 @@ function renderN1() {
   $('n1Q').innerHTML = ''; $('n1Q').appendChild(quantityEl(n, R.length && nState.to > 10 ? 34 : 46));
   $('n1D').innerHTML = ''; $('n1D').appendChild(digitEl(n));
   $('n1W').innerHTML = ''; $('n1W').appendChild(wordEl(n));
+  if (EN) { const g = document.createElement('div'); g.className = 'n1gl'; g.innerHTML = `<i>${translit(numWord(n))}</i> · ${enNum(n)}`; $('n1W').appendChild(g); }
   const hints = { 11: '«Έντεκα» = 10 και 1. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαένα».', 12: '«Δώδεκα» = 10 και 2. Είναι ιδιαίτερη λέξη: δεν λέμε «δεκαδύο».', 0: 'Μηδέν = τίποτα. Το πλαίσιο είναι άδειο.', 10: 'Το πλαίσιο γέμισε: μία δεκάδα!' };
   let h = hints[n] || '';
   if (!h && n > 5 && n < 10) h = `${n} = 5 και ${n - 5}. Πόσα λείπουν για το 10; ${10 - n}.`;
@@ -3029,9 +3997,10 @@ function n2Answers() {
       const ok = k === n2.n; if (ok) n2.ok++;
       b.classList.add(ok ? 'ok' : 'bad');
       [...A.children].forEach(c => { if (+c.textContent === n2.n) c.classList.add('ok'); });
-      $('n2Fb').innerHTML = ok ? `✅ Μπράβο! Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}».` : `Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}». Δες ξανά:`;
+      $('n2Fb').innerHTML = EN ? (ok ? `✅ Well done! It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}).` : `It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}). Look again:`)
+        : ok ? `✅ Μπράβο! Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}».` : `Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}». Δες ξανά:`;
       const st = $('n2Stage'); st.innerHTML = ''; st.appendChild(quantityEl(n2.n, 44));
-      $('n2Score').textContent = `Σωστές: ${n2.ok} από ${n2.all}`;
+      $('n2Score').textContent = L(`Σωστές: ${n2.ok} από ${n2.all}`, `Correct: ${n2.ok} of ${n2.all}`);
       speak(numWord(n2.n));
     };
     A.appendChild(b);
@@ -3081,8 +4050,8 @@ $('n3Svg').addEventListener('click', e => {
   const ok = diff <= tol; if (ok) n3.ok++;
   const mark = (val, col, lab) => `<circle cx="${n3X(val)}" cy="90" r="13" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${n3X(val)}" y="50" text-anchor="middle" font-size="22" font-family="Arial" font-weight="bold" fill="${col}">${lab}</text>`;
   n3Draw((ok ? '' : mark(v, '#c62828', v)) + mark(n3.n, '#2e8b57', n3.n));
-  $('n3Fb').innerHTML = diff === 0 ? `✅ Ακριβώς! Το <b>${n3.n}</b> είναι εκεί.` : ok ? `👍 Πολύ κοντά! Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.` : `Πάτησες το ${v}. Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.`;
-  $('n3Score').textContent = `Σωστές: ${n3.ok} από ${n3.all}`;
+  $('n3Fb').innerHTML = EN ? (diff === 0 ? `✅ Exactly! <b>${n3.n}</b> is right there.` : ok ? `👍 Very close! <b>${n3.n}</b> is at the green mark.` : `You tapped ${v}. <b>${n3.n}</b> is at the green mark.`) : diff === 0 ? `✅ Ακριβώς! Το <b>${n3.n}</b> είναι εκεί.` : ok ? `👍 Πολύ κοντά! Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.` : `Πάτησες το ${v}. Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.`;
+  $('n3Score').textContent = L(`Σωστές: ${n3.ok} από ${n3.all}`, `Correct: ${n3.ok} of ${n3.all}`);
   speak(numWord(n3.n));
 });
 $('n3Next').onclick = n3New;
@@ -3114,8 +4083,8 @@ function n4Pick(which) {
   $('n4' + which).classList.add(ok ? 'ok' : 'bad');
   if (!ok) $('n4' + right).classList.add('ok');
   const big = Math.max(n4.a, n4.b), small = Math.min(n4.a, n4.b);
-  $('n4Fb').innerHTML = (ok ? '✅ Μπράβο! ' : '') + `Το <b>${big}</b> είναι περισσότερο από το <b>${small}</b>.`;
-  $('n4Score').textContent = `Σωστές: ${n4.ok} από ${n4.all}`;
+  $('n4Fb').innerHTML = EN ? (ok ? '✅ Well done! ' : '') + `<b>${big}</b> is more than <b>${small}</b>.` : (ok ? '✅ Μπράβο! ' : '') + `Το <b>${big}</b> είναι περισσότερο από το <b>${small}</b>.`;
+  $('n4Score').textContent = L(`Σωστές: ${n4.ok} από ${n4.all}`, `Correct: ${n4.ok} of ${n4.all}`);
   speak(numWord(big) + ', ' + numWord(small));
 }
 $('n4A').onclick = () => n4Pick('A'); $('n4B').onclick = () => n4Pick('B');
@@ -3367,7 +4336,8 @@ const PM = {
   '—': { n: 'Παύλα', i: '🗣️', m: 'αλλάζει αυτός που μιλάει', c: '#3949ab' }
 };
 const PM_ALIAS = { '»': '«', '"': '«', '“': '«', '”': '«', '–': '—' };
-const PM_EX = ['.', ',', ';', '!', '·'];   // όσα γίνονται άσκηση
+const PM_EX = ['.', ',', ';', '!', '·'];
+const PM_EN = { '.': 'full stop', ',': 'comma', ';': 'question mark', '!': 'exclamation mark', '·': 'raised dot', ':': 'colon', '«': 'quotation marks', '…': 'ellipsis', '—': 'dash' };   // όσα γίνονται άσκηση
 const pmKey = ch => PM[ch] ? ch : PM_ALIAS[ch] || null;
 function pmTokens(s) {
   const out = [], re = /([\p{L}\p{M}\p{N}’']+)|(\s+)|(.)/gsu;
@@ -3462,6 +4432,7 @@ function renderT8() {
     out.appendChild(prosodyCard());
     if (keys.length) out.appendChild(advLegend(keys));
     S.forEach(ts => out.appendChild(sentRow(ts, t => t.s ? document.createTextNode(' ') : t.p ? pmBadge(t.p, t.k) : document.createTextNode(t.w))));
+    if (EN) advSetHint('t8', keys.length ? 'Found: ' + keys.map(k => PM_EN[k] + ' × ' + used[k]).join(' · ') + '. Press 🔊 to hear each sentence in Greek.' : 'The text has no punctuation. Try “📝 Use an example”.'); else
     advSetHint('t8', keys.length ? 'Βρέθηκαν: ' + keys.map(k => PM[k].n.toLowerCase() + ' × ' + used[k]).join(' · ') + '. Πατήστε 🔊 για να ακούσετε κάθε πρόταση.' : 'Το κείμενο δεν έχει σημεία στίξης. Δοκιμάστε το «📝 Βάλε παράδειγμα».');
     return;
   }
@@ -3858,18 +4829,18 @@ function opQuantity(op, a, b, c, r, animate) {
   const q = document.createElement('div'); q.className = 'opq';
   let cap = '';
   if (op === 'add') {
-    if (c <= 20) { q.appendChild(opFrames([...Array(a).fill('a'), ...Array(b).fill('b')])); cap = `<b class="a">${a}</b> και άλλα <b class="b">${b}</b> κάνουν <b class="c">${c}</b>.` + (a < 10 && c > 10 ? ' Πρώτα γεμίζει η δεκάδα!' : ''); }
+    if (c <= 20) { q.appendChild(opFrames([...Array(a).fill('a'), ...Array(b).fill('b')])); cap = EN ? `<b class="a">${a}</b> and <b class="b">${b}</b> more make <b class="c">${c}</b>.` + (a < 10 && c > 10 ? ' The ten fills up first!' : '') : `<b class="a">${a}</b> και άλλα <b class="b">${b}</b> κάνουν <b class="c">${c}</b>.` + (a < 10 && c > 10 ? ' Πρώτα γεμίζει η δεκάδα!' : ''); }
     else { q.append(quantityEl(a, 26), sign('+'), quantityEl(b, 26), sign('='), quantityEl(c, 26));
-      cap = `Δεκάδες με δεκάδες: ${Math.floor(a / 10) * 10} + ${Math.floor(b / 10) * 10} = ${Math.floor(a / 10) * 10 + Math.floor(b / 10) * 10}. Μονάδες με μονάδες: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}.`; }
+      cap = L('Δεκάδες με δεκάδες', 'Tens with tens') + `: ${Math.floor(a / 10) * 10} + ${Math.floor(b / 10) * 10} = ${Math.floor(a / 10) * 10 + Math.floor(b / 10) * 10}. ` + L('Μονάδες με μονάδες', 'Ones with ones') + `: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}.`; }
   } else if (op === 'sub') {
-    if (a <= 20) { q.appendChild(opFrames([...Array(c).fill('a'), ...Array(b).fill('x')])); cap = `Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`; }
-    else { q.append(quantityEl(a, 26), sign('−'), quantityEl(b, 26), sign('='), quantityEl(c, 26)); cap = `Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`; }
+    if (a <= 20) { q.appendChild(opFrames([...Array(c).fill('a'), ...Array(b).fill('x')])); cap = L(`Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`, `From <b class="a">${a}</b> I take away <b class="b">${b}</b>: <b class="c">${c}</b> are left.`); }
+    else { q.append(quantityEl(a, 26), sign('−'), quantityEl(b, 26), sign('='), quantityEl(c, 26)); cap = L(`Από τα <b class="a">${a}</b> βγάζω <b class="b">${b}</b>: μένουν <b class="c">${c}</b>.`, `From <b class="a">${a}</b> I take away <b class="b">${b}</b>: <b class="c">${c}</b> are left.`); }
   } else if (op === 'mul') {
     q.appendChild(opArray(a, b));
-    cap = `<b class="a">${a}</b> ${a === 1 ? 'σειρά' : 'σειρές'} με <b class="b">${b}</b>: ` + (a <= 6 ? Array(a).fill(b).join(' + ') + ' = ' : '') + `<b class="c">${c}</b>. Μετράμε ανά ${b}: ` + Array.from({ length: Math.min(a, 10) }, (_, k) => (k + 1) * b).join(', ') + '.';
+    cap = `<b class="a">${a}</b> ${EN ? (a === 1 ? 'row' : 'rows') + ' of' : (a === 1 ? 'σειρά' : 'σειρές') + ' με'} <b class="b">${b}</b>: ` + (a <= 6 ? Array(a).fill(b).join(' + ') + ' = ' : '') + `<b class="c">${c}</b>. ${L('Μετράμε ανά', 'Count in')} ${EN ? b + 's' : b}: ` + Array.from({ length: Math.min(a, 10) }, (_, k) => (k + 1) * b).join(', ') + '.';
   } else {
     q.appendChild(opPlates(a, b, animate));
-    cap = `Μοιράζω <b class="a">${a}</b> σε <b class="b">${b}</b> ${b === 1 ? 'πιάτο' : 'πιάτα'}: <b class="c">${c}</b> στο καθένα` + (r ? `, και ${r === 1 ? 'περισσεύει <b>1</b>' : 'περισσεύουν <b>' + r + '</b>'}.` : '.');
+    cap = EN ? `I share <b class="a">${a}</b> among <b class="b">${b}</b> ${b === 1 ? 'plate' : 'plates'}: <b class="c">${c}</b> on each` + (r ? `, and <b>${r}</b> ${r === 1 ? 'is' : 'are'} left over.` : '.') : `Μοιράζω <b class="a">${a}</b> σε <b class="b">${b}</b> ${b === 1 ? 'πιάτο' : 'πιάτα'}: <b class="c">${c}</b> στο καθένα` + (r ? `, και ${r === 1 ? 'περισσεύει <b>1</b>' : 'περισσεύουν <b>' + r + '</b>'}.` : '.');
   }
   const w = document.createElement('div'); w.append(q);
   const p = document.createElement('p'); p.className = 'opcap'; p.innerHTML = cap; w.appendChild(p);
@@ -3920,6 +4891,7 @@ const OP_LINECAP = {
   div: (a, b, c, r) => `Πόσα άλματα των ${b} χωράνε ως το ${a}; ${c}` + (r ? `, και μένουν ${r}.` : '.')
 };
 function opTip(op, a, b, c, r, M) {
+  if (EN) return opTipEn(op, a, b, c, r);
   if (op === 'add') {
     if (a < 10 && b < 10 && c > 10) { const k = 10 - a; return `💡 <b>Φτιάχνω δεκάδα:</b> ${a} + ${b} = ${a} + ${k} + ${b - k} = 10 + ${b - k} = ${c}.`; }
     if (a === b) return `💡 <b>Διπλά:</b> ${a} + ${a} = ${c}. Τα διπλά τα θυμόμαστε εύκολα!`;
@@ -3945,6 +4917,39 @@ const OP_MEAN_SAY = {
   sub: (a, b, c) => `Έχω ${nw(a)} και δίνω ${nw(b)}. Μένουν ${nw(c)}.`,
   mul: (a, b, c) => `${times(a)} το ${nw(b)}, κάνουν ${nw(c)}.`,
   div: (a, b, c, r) => `Μοιράζω ${nw(a)} σε ${nw(b)} ίσα μέρη. ${nw(c)} στο καθένα.` + (r ? ` Περισσεύουν ${nw(r)}.` : '')
+};
+
+
+// --- English versions (EN) ---
+const OP_WORD_EN = { add: 'plus', sub: 'minus', mul: 'times', div: 'divided by' };
+const opSpeechEn = (op, a, b, c, r) => `${enNum(a)} ${OP_WORD_EN[op]} ${enNum(b)} equals ${enNum(c)}` + (r ? `, remainder ${enNum(r)}` : '');
+const opJumpsEn = (sg, b) => [Math.floor(b / 10) * 10, b % 10].filter(Boolean).map(v => 'a jump of ' + sg + v).join(' and ');
+const OP_LINECAP_EN = {
+  add: (a, b, c) => c > 20 ? `I start at ${a} and make ${opJumpsEn('+', b)}: I reach ${c}.` : `I start at ${a} and take ${b === 1 ? '1 step' : b + ' steps'} forward: I reach ${c}.`,
+  sub: (a, b, c) => a > 20 ? `I start at ${a} and make ${opJumpsEn('−', b)} back: I reach ${c}.` : `I start at ${a} and take ${b === 1 ? '1 step' : b + ' steps'} back: I reach ${c}.`,
+  mul: (a, b, c) => `${a} ${a === 1 ? 'jump' : 'jumps'} of ${b}, starting at 0: I reach ${c}.`,
+  div: (a, b, c, r) => `How many jumps of ${b} fit into ${a}? ${c}` + (r ? `, and ${r} ${r === 1 ? 'is' : 'are'} left.` : '.')
+};
+function opTipEn(op, a, b, c, r) {
+  if (op === 'add') {
+    if (a < 10 && b < 10 && c > 10) { const k = 10 - a; return `💡 <b>Make a ten:</b> ${a} + ${b} = ${a} + ${k} + ${b - k} = 10 + ${b - k} = ${c}.`; }
+    if (a === b) return `💡 <b>Doubles:</b> ${a} + ${a} = ${c}. Doubles are easy to remember!`;
+    if (a >= 10 && b >= 10) return `💡 <b>Tens first, then ones:</b> ${a - a % 10} + ${b - b % 10} = ${a - a % 10 + b - b % 10}, ${a % 10} + ${b % 10} = ${a % 10 + b % 10}, so ${c}.`;
+    if (b > a) return `💡 <b>Start from the bigger number:</b> ${a} + ${b} = ${b} + ${a}. It is easier to start at ${b} and count ${a} on.`;
+    return `💡 <b>The friends of 10:</b> 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. If I know them, I add faster.`;
+  }
+  if (op === 'sub') {
+    if (a > 10 && c < 10 && a < 20) { const k = a - 10; return `💡 <b>Go down to 10:</b> ${a} − ${b} = ${a} − ${k} − ${b - k} = 10 − ${b - k} = ${c}.`; }
+    return `💡 <b>Check with addition:</b> ${c} + ${b} = ${a}. Subtraction and addition are “siblings”.`;
+  }
+  if (op === 'mul') return `💡 <b>Swap the order, same result:</b> ${a} × ${b} = ${b} × ${a} = ${c}. Turn the dot array round: ${b} rows of ${a}!`;
+  return `💡 <b>Check with multiplication:</b> ${b} × ${c} = ${b * c}` + (r ? ` and ${b * c} + ${r} = ${a}.` : '.') + (r ? ' The remainder is always smaller than the number we divide by.' : '');
+}
+const OP_MEAN_EN = {
+  add: (a, b, c) => `I have ${a} and get ${b} more: now I have ${c}.`,
+  sub: (a, b, c) => `I have ${a} and give away ${b}: ${c} ${c === 1 ? 'is' : 'are'} left.`,
+  mul: (a, b, c) => `${a} ${a === 1 ? 'time' : 'times'} ${b}: ${c}.`,
+  div: (a, b, c, r) => `I share ${a} into ${b} equal parts: ${c} in each` + (r ? `, ${r} left over.` : '.')
 };
 
 // --- Δες ---
@@ -3990,11 +4995,11 @@ function renderOpSee(t) {
   blk(op === 'div' ? '🍽️ Με ποσότητες: η μοιρασιά' : op === 'mul' ? '🔴 Με ποσότητες: σειρές με τελείες' : '🔴 Με ποσότητες', opQuantity(op, a, b, c, r, true));
   if (op === 'div') { const bt = document.createElement('button'); bt.className = 'btn outline noprint'; bt.textContent = '▶ Μοίρασε ξανά ένα-ένα'; bt.style.margin = '22px auto 0'; bt.style.display = 'block';
     bt.onclick = () => { const old = out.querySelector('.plates'); old.replaceWith(opPlates(a, b, true)); }; out.lastChild.appendChild(bt); }
-  const ln = document.createElement('div'); ln.innerHTML = '<div class="olwrap">' + opLine(op, a, b, c, r) + `</div><p class="opcap">${OP_LINECAP[op](a, b, c, r)}</p>`;
+  const ln = document.createElement('div'); ln.innerHTML = '<div class="olwrap">' + opLine(op, a, b, c, r) + `</div><p class="opcap">${(EN ? OP_LINECAP_EN : OP_LINECAP)[op](a, b, c, r)}</p>`;
   blk('📏 Στην αριθμογραμμή', ln);
   const tip = document.createElement('div'); tip.className = 'optip';
   const sayRow = document.createElement('div'); sayRow.className = 'say';
-  const sp = document.createElement('span'); sp.innerHTML = `<b>Διαβάζουμε:</b> ${opSpeech(op, a, b, c, r)}.<br><b>Σημαίνει:</b> ${OP_MEAN[op](a, b, c, r)}`;
+  const sp = document.createElement('span'); sp.innerHTML = `<b>Διαβάζουμε:</b> ${opSpeech(op, a, b, c, r)}.` + (EN ? ` <span class="gloss">(${opSpeechEn(op, a, b, c, r)})</span>` : '') + `<br><b>Σημαίνει:</b> ${(EN ? OP_MEAN_EN : OP_MEAN)[op](a, b, c, r)}`;
   sayRow.append(speakBtn(OP_MEAN_SAY[op](a, b, c, r)), sp);
   const tp = document.createElement('p'); tp.style.margin = '8px 0 0'; tp.innerHTML = opTip(op, a, b, c, r);
   tip.append(sayRow, tp);
@@ -4224,6 +5229,67 @@ const V = {
     }
   }
 };
+// --- Βεδικά: αγγλικά κείμενα (EN) ---
+const VEN = {
+  n12: {
+    text(p, k) {
+      const q = V.n12.calc(p);
+      return [
+        ['', VC.k, `We multiply ${p.x} × ${p.y} in one line, from right to left, in 3 steps.`],
+        ['Step 1 · vertical on the right (ones)', VC.g, `${q.b} × ${q.d} = ${q.s1}. ` + (q.k1 ? `I write <b>${q.u}</b> and carry <b>${q.k1}</b>.` : `I write <b>${q.u}</b>.`)],
+        ['Step 2 · crosswise (tens)', VC.b, `${q.a} × ${q.d} + ${q.b} × ${q.c} = ${q.a * q.d} + ${q.b * q.c} = ${q.a * q.d + q.b * q.c}` + (q.k1 ? `, plus the carried ${q.k1}: ${q.s2}` : '') + '. ' + (q.k2 ? `I write <b>${q.t}</b> and carry <b>${q.k2}</b>.` : `I write <b>${q.t}</b>.`)],
+        ['Step 3 · vertical on the left (hundreds)', VC.o, `${q.a} × ${q.c} = ${q.a * q.c}` + (q.k2 ? `, plus the carried ${q.k2}: ${q.s3}` : '') + `. I write <b>${q.s3}</b>.`],
+        ['Result', VC.g, `${p.x} × ${p.y} = <b>${q.r}</b>. In one line, with no rows in between!`]][k];
+    },
+    why(p) {
+      const q = V.n12.calc(p), A = q.a * 10, C = q.c * 10;
+      return `<h3>🤔 Why does it work?</h3>We split into tens and ones: ${p.x} = ${A} + ${q.b} and ${p.y} = ${C} + ${q.d}. The rectangle ${p.x} × ${p.y} is cut into 4 pieces:
+        <table class="vgrid"><tr><th>×</th><th>${A}</th><th>${q.b}</th></tr><tr><th>${C}</th><td class="o">${A * C}</td><td class="b">${q.b * C}</td></tr><tr><th>${q.d}</th><td class="b">${A * q.d}</td><td class="g">${q.b * q.d}</td></tr></table>
+        “Vertical on the right” is the <b style="color:${VC.g}">green</b> piece, “crosswise” is the two <b style="color:${VC.b}">blue</b> pieces and “vertical on the left” is the <b style="color:${VC.o}">orange</b> one: ${A * C} + ${q.b * C} + ${A * q.d} + ${q.b * q.d} = ${q.r}. It is the same multiplication as the usual method, just organised differently.`;
+    }
+  },
+  n13: {
+    text(p, k) {
+      const q = V.n13.calc(p);
+      const r3 = q.B === 100 ? (q.right < 10 ? `, written with two digits: <b>${pad2(q.right)}</b>` : '') + '. With base 100, the right part always has two digits.'
+        : q.right >= 10 ? `. It has two digits, so the ${Math.floor(q.right / 10)} moves to the left part: ${q.left} + ${Math.floor(q.right / 10)} = ${q.left + Math.floor(q.right / 10)}, and ${q.right % 10} stays on the right.` : '.';
+      return [
+        ['', VC.k, `${p.x} × ${p.y}: both numbers are close to ${q.B}. We solve it using what is “missing” up to ${q.B}.`],
+        [`Step 1 · how much is missing up to ${q.B}?`, VC.o, `${p.x} is missing <b>${q.da}</b> and ${p.y} is missing <b>${q.db}</b>.`],
+        ['Step 2 · crosswise (left part)', VC.b, `${p.x} − ${q.db} = <b>${q.left}</b>. Try the other diagonal too: ${p.y} − ${q.da} = ${p.y - q.da}. It always comes out the same!`],
+        ['Step 3 · vertical (right part)', VC.g, `${q.da} × ${q.db} = <b>${q.right}</b>` + r3],
+        ['Result', VC.g, `Join the two parts: ${p.x} × ${p.y} = <b>${q.r}</b>.`]][k];
+    },
+    why(p) {
+      const q = V.n13.calc(p);
+      return `<h3>🤔 Why does it work?</h3>${p.x} × ${p.y} = ${q.B} × ${q.left} + ${q.da} × ${q.db} = ${q.B * q.left} + ${q.right} = <b>${q.r}</b>.<br>
+        The left part counts ${q.B === 10 ? 'tens' : 'hundreds'} and the right part counts ones. It always works, because ${p.x} × ${p.y} = ${q.B} × (${p.x} − ${q.db}) + ${q.da} × ${q.db}: this is the distributive property.
+        ${q.B === 10 ? `<p class="vnote">💡 For the 6, 7, 8 and 9 times tables, it is enough to know the tables up to 5 and the “friends of 10”.</p>` : ''}`;
+    }
+  },
+  n14: {
+    text(p, k) {
+      if (vSt.n14.range === 'sq5') {
+        const n = Math.floor(p.x / 10), Lf = n * (n + 1);
+        return [['', VC.k, `${p.x} × ${p.x}: a number ending in 5, times itself.`],
+          ['Step 1 · the end', VC.g, `The result always ends in <b>25</b>, because 5 × 5 = 25.`],
+          ['Step 2 · the start', VC.b, `Take the tens (${n}) and multiply by the next number: ${n} × ${n + 1} = <b>${Lf}</b>.`],
+          ['Result', VC.g, `Join: ${Lf} and 25 → <b>${p.x * p.x}</b>.`]][k];
+      }
+      const a = Math.floor(p.x / 10), b = p.x % 10, s = a + b;
+      return [['', VC.k, `${p.x} × 11: a trick for any two-digit number.`],
+        ['Step 1 · open the number', VC.k, `Split ${p.x} in two: <b>${a}</b> … <b>${b}</b>. A new digit goes in the middle.`],
+        ['Step 2 · the sum goes in the middle', VC.b, `${a} + ${b} = <b>${s}</b>.` + (s >= 10 ? ' It has two digits!' : '')],
+        ['Step 3 · carry?', VC.o, s >= 10 ? `Write ${s % 10} in the middle and carry 1 to the left: ${a} + 1 = <b>${a + 1}</b>.` : 'There is nothing to carry, so we are done.'],
+        ['Result', VC.g, `${p.x} × 11 = <b>${p.x * 11}</b>.`]][k];
+    },
+    why(p) {
+      if (vSt.n14.range === 'sq5') { const n = Math.floor(p.x / 10);
+        return `<h3>🤔 Why does it work?</h3>If I “take” 5 from one number and “give” it to the other, I get ${p.x - 5} × ${p.x + 5} = ${(p.x - 5) * (p.x + 5)}, that is ${n} × ${n + 1} hundreds. But the product has become smaller by exactly 5 × 5 = 25, so we add it back: ${(p.x - 5) * (p.x + 5)} + 25 = <b>${p.x * p.x}</b>.`; }
+      return `<h3>🤔 Why does it work?</h3>${p.x} × 11 = ${p.x} × 10 + ${p.x} = ${p.x * 10} + ${p.x} = <b>${p.x * 11}</b>. In this addition the two digits of ${p.x} meet in the middle, so the middle digit is their sum.`;
+    }
+  }
+};
 function renderVSee(t) {
   const D = V[t], s = vSt[t], out = $(t + 'out');
   if (!s.cur) s.cur = D.gen(s.range);
@@ -4251,10 +5317,10 @@ function renderVSee(t) {
   if (t === 'n14') own.append(s.range === 'sq5' ? ` × ${p.x}` : ' × 11');
   L.append(ctl, own);
   const Rt = document.createElement('div');
-  const [key, col, txt] = D.text(p, s.k);
+  const [key, col, txt] = (EN ? VEN[t] : D).text(p, s.k);
   const box = document.createElement('div'); box.className = 'vstep'; box.style.setProperty('--vc', col);
   box.innerHTML = (key ? `<b class="k">${key}</b>` : '') + txt;
-  const why = document.createElement('div'); why.className = 'vwhy'; why.innerHTML = D.why(p);
+  const why = document.createElement('div'); why.className = 'vwhy'; why.innerHTML = (EN ? VEN[t] : D).why(p);
   Rt.append(box, why);
   st.append(L, Rt); out.appendChild(st);
   advSetHint(t, 'Πατήστε «▶» για να δείτε τη μέθοδο βήμα βήμα. Για παιδιά που ήδη ξέρουν την προπαίδεια (περίπου από τη Γ΄–Δ΄ τάξη), ως εμπλουτισμός δίπλα στην κλασική μέθοδο.');
@@ -4296,14 +5362,49 @@ document.querySelectorAll('.vRange').forEach(el => el.onchange = () => { const t
 document.querySelectorAll('.vNew').forEach(el => el.onclick = () => { const t = el.dataset.tab; vSt[t].cur = V[t].gen(vSt[t].range); vSt[t].k = 0; renderVTab(t); });
 V_TABS.forEach(renderVTab);
 
+// ===== Το ελληνικό αλφάβητο (καρτέλα για όσους μιλούν αγγλικά) =====
+const ABC = [
+  ['Α', 'α', 'άλφα', 'a, as in “car”', 'άστρο'], ['Β', 'β', 'βήτα', 'v (not b!)', 'βουνό'], ['Γ', 'γ', 'γάμμα', 'a soft “gh” before a, o, ou; “y” as in “yes” before e, i', 'γάτα'],
+  ['Δ', 'δ', 'δέλτα', '“th” as in “this”', 'δέκα'], ['Ε', 'ε', 'έψιλον', 'e, as in “pet”', 'ελέφαντας'], ['Ζ', 'ζ', 'ζήτα', 'z', 'ζάρι'],
+  ['Η', 'η', 'ήτα', 'i, as in “see” (not h!)', 'ήλιος'], ['Θ', 'θ', 'θήτα', '“th” as in “think”', 'θάλασσα'], ['Ι', 'ι', 'γιώτα', 'i, as in “see”', 'ιστορία'],
+  ['Κ', 'κ', 'κάπα', 'k', 'κότα'], ['Λ', 'λ', 'λάμδα', 'l', 'λεμόνι'], ['Μ', 'μ', 'μι', 'm', 'μήλο'],
+  ['Ν', 'ν', 'νι', 'n (the small ν looks like v!)', 'νερό'], ['Ξ', 'ξ', 'ξι', '“ks”, as in “box”', 'ξύλο'], ['Ο', 'ο', 'όμικρον', 'o, as in “hot”', 'όνομα'],
+  ['Π', 'π', 'πι', 'p', 'πόρτα'], ['Ρ', 'ρ', 'ρο', 'r, rolled (not p!)', 'ρολόι'], ['Σ', 'σ ς', 'σίγμα', 's (written ς at the end of a word)', 'σπίτι'],
+  ['Τ', 'τ', 'ταυ', 't', 'τραπέζι'], ['Υ', 'υ', 'ύψιλον', 'i, as in “see” (not u or y!)', 'ύπνος'], ['Φ', 'φ', 'φι', 'f', 'φως'],
+  ['Χ', 'χ', 'χι', '“ch” as in Scottish “loch” (not x!)', 'χέρι'], ['Ψ', 'ψ', 'ψι', '“ps”, as in “lips”', 'ψάρι'], ['Ω', 'ω', 'ωμέγα', 'o, the same as ο', 'ώρα']
+];
+const ABC_FRIENDS = [['Η η', 'H, n', 'i'], ['Ρ ρ', 'P, p', 'r'], ['Ν ν', 'N, v', 'n'], ['Χ χ', 'X, x', 'ch'], ['Υ υ', 'Y, u', 'i'], ['Β β', 'B', 'v'], ['Ω ω', 'w', 'o']];
+const ABC_PAIRS = [['ου', 'ou, as in “food”', 'ουρανός'], ['αι', 'e, as in “pet”', 'παιδί'], ['ει · οι · υι', 'i, as in “see”', 'είναι'], ['αυ · ευ', 'av, ev (af, ef before p, t, k, s…)', 'αυτί'],
+  ['μπ', 'b (mb in the middle)', 'μπάλα'], ['ντ', 'd (nd in the middle)', 'ντομάτα'], ['γκ · γγ', 'g · ng', 'αγγούρι'], ['τσ', 'ts', 'τσάντα'], ['τζ', 'dz', 'τζάμι']];
+function renderAbc() {
+  const out = $('abcOut'); if (!out) return; out.innerHTML = '';
+  const card = (big, lines, say) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'abccard'; c.innerHTML = big + lines; c.title = 'Listen'; c.onclick = () => speak(say); return c; };
+  const g = document.createElement('div'); g.className = 'abcgrid';
+  ABC.forEach(([U, l, name, snd, ex]) => g.appendChild(card(`<span class="abcL">${U} ${l}</span>`,
+    `<span class="abcN">${name} · <i>${translit(name)}</i></span><span class="abcS">${snd}</span><span class="abcE">🔊 ${ex} · <i>${translit(ex)}</i> · ${vocabEn(ex) || ''}</span>`, name + '. ' + ex)));
+  out.appendChild(g);
+  const h = (t, p) => { const e = document.createElement('h3'); e.className = 'abch'; e.textContent = t; out.appendChild(e); if (p) { const q = document.createElement('p'); q.className = 'hint'; q.innerHTML = p; out.appendChild(q); } };
+  h('⚠️ False friends: they look English, but they are not', 'These letters look like English ones, but they sound different. Learn them first!');
+  const f = document.createElement('div'); f.className = 'abcgrid small';
+  ABC_FRIENDS.forEach(([gr, looks, snd]) => { const d = document.createElement('div'); d.className = 'abcff'; d.innerHTML = `<span class="abcL">${gr}</span><span>looks like <b>${looks}</b></span><span>sounds <b class="snd">${snd}</b></span>`; f.appendChild(d); });
+  out.appendChild(f);
+  h('👫 Two letters, one sound', 'These pairs are read as a single sound. In tabs 6 and 7 they appear together in one coloured box.');
+  const pg = document.createElement('div'); pg.className = 'abcgrid small';
+  ABC_PAIRS.forEach(([p, snd, ex]) => pg.appendChild(card(`<span class="abcL">${p}</span>`, `<span class="abcS">${snd}</span><span class="abcE">🔊 ${ex} · <i>${translit(ex)}</i> · ${vocabEn(ex) || ''}</span>`, ex)));
+  out.appendChild(pg);
+  h('🎯 The stress mark ( ΄ )', 'Every Greek word with two or more syllables has a small mark on the vowel you say loudest. It can change the meaning: <b>πότε</b> <i>(PÓ-te)</i> “when?” but <b>ποτέ</b> <i>(po-TÉ)</i> “never”. In the Latin spelling in this app, the accent (á, é, í, ó) shows the same thing. Practise in tab 11.');
+  h('❓ Punctuation that surprises', 'The Greek question mark looks like an English semicolon: <b>Πού είναι;</b> “Where is it?”. A raised dot <b>·</b> is used where English uses a semicolon. Practise in tab 8.');
+}
+renderAbc();
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
 // Απόρρητο
 $('privLink').onclick = e => { e.preventDefault(); showTab('privacy'); window.scrollTo(0, 0); };
-$('wipeBtn').onclick = () => {
+$('wipeBtn').onclick = $('wipeBtnEn').onclick = () => {
   Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => localStorage.removeItem(k));
   $('wipeMsg').textContent = '✓ Όλα τα δεδομένα διαγράφηκαν. Η σελίδα θα ξαναφορτωθεί…';
+  $('wipeMsgEn').textContent = '✓ All data deleted. The page will reload…';
   setTimeout(() => location.reload(), 1500);
 };
 
@@ -4311,7 +5412,8 @@ $('wipeBtn').onclick = () => {
 $('helpBtn').onclick = () => {
   const cur = document.querySelector('section.active').id;
   showTab('help');
-  const h = document.getElementById('h-' + (/^n(8|9|10|11)$/.test(cur) ? 'ops' : /^n1[234]$/.test(cur) ? 'vedic' : /^n\d$/.test(cur) ? 'num' : cur === 'home' ? 'nav' : cur)) || document.getElementById('h-settings');
+  const hp = EN ? 'en-h-' : 'h-', hk = /^n(8|9|10|11)$/.test(cur) ? 'ops' : /^n1[234]$/.test(cur) ? 'vedic' : /^n\d$/.test(cur) ? 'num' : cur === 'home' ? (EN ? 'english' : 'nav') : cur;
+  const h = document.getElementById(hp + hk) || document.getElementById(hp + 'settings');
   if (cur !== 'help' && cur !== 'bio') {
     h.scrollIntoView();
     h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1500);
@@ -4340,7 +5442,7 @@ updateHideBtn();
 $('pptBtn').onclick = async () => {
   const words = getWords();
   if (!words.length) { alert('Γράψτε πρώτα κάποιο κείμενο.'); return; }
-  if (typeof PptxGenJS === 'undefined') { alert('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'); return; }
+  if (typeof PptxGenJS === 'undefined') { alert(L('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.', 'The PowerPoint tool did not load. Refresh the page and try again.')); return; }
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
   const W = 13.33, H = 7.5, M = 0.4;
@@ -4371,6 +5473,11 @@ $('pptBtn').onclick = async () => {
 
 refresh();
 updateHeads();
+// Γλώσσα: κουμπιά ΕΛ / EN και επιστροφή στην ίδια σελίδα μετά την αλλαγή
+document.querySelectorAll('.langsw button').forEach(b => { b.classList.toggle('on', b.dataset.lang === LANG); b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => setLang(b.dataset.lang); });
+{ const t = sessionStorage.getItem('gk_reloadTab'), y = +sessionStorage.getItem('gk_reloadY') || 0;
+  sessionStorage.removeItem('gk_reloadTab'); sessionStorage.removeItem('gk_reloadY');
+  if (t && document.getElementById(t) && t !== 'home') { showTab(t); setTimeout(() => window.scrollTo(0, y), 60); } }
 </script>
 </body>
 </html>
