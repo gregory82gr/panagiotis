@@ -749,6 +749,40 @@
   .abcS { font-size: 14px; color: #3c4043; } .abcE { font-size: 14px; color: #1d1b20; margin-top: 2px; }
   .abcff span { font-size: 15px; } .abcff .abcL { font-size: 34px; } .abcff .snd { color: #c5221f; font-size: 18px; }
   .abch { margin: 26px 0 4px; color: var(--pd); font-size: 19px; }
+  /* Ελληνικό αλφάβητο (καρτέλα alfa) */
+  .avv { color: #C62828; } .acc { color: #1E4FA8; }
+  .alfagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .alfacard { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px 10px; border-radius: 16px; background: #fff; border: 2px solid #cfe3ff; cursor: pointer; text-align: center; font-family: var(--family); transition: box-shadow .2s, transform .1s; }
+  .alfacard.v { border-color: #ffd3d3; }
+  .alfacard:hover { box-shadow: var(--e2); } .alfacard:active { transform: scale(.97); } .alfacard:focus-visible { outline: 3px solid var(--p); }
+  .alfacard .L { font-size: 44px; font-weight: 700; line-height: 1.05; color: #1E4FA8; } .alfacard.v .L { color: #C62828; }
+  .alfacard .L small { font-size: .8em; margin-left: 6px; }
+  .alfacard .nm { font-size: 15px; color: #5f6368; }
+  .alfacard .em { font-size: 34px; line-height: 1.2; margin-top: 4px; }
+  .alfacard .ex { font-size: 17px; color: #1d1b20; } .alfacard .ex b { color: #1E4FA8; } .alfacard.v .ex b { color: #C62828; }
+  .alfacard .sg { font-size: 12px; color: #5f6368; }
+  .alfacard .ok { position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #1e8e3e; color: #fff; font-size: 13px; line-height: 22px; display: none; }
+  .alfacard.learned .ok { display: block; }
+  .alfaprog { margin: -4px 0 14px; color: #3c4043; font-size: 15px; } .alfaprog .bar { height: 8px; border-radius: 4px; background: #e8eaed; overflow: hidden; margin-top: 6px; max-width: 360px; } .alfaprog .bar i { display: block; height: 100%; background: #1e8e3e; border-radius: 4px; }
+  .alfasame { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
+  .alfasnd { border-radius: 16px; border: 1px solid var(--line); background: #fff8e1; padding: 12px 16px; }
+  .alfasnd h4 { margin: 0 0 8px; font-size: 17px; color: #3c4043; } .alfasnd h4 b { font-size: 22px; color: #C62828; }
+  .alfasnd button { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 4px 6px; border-radius: 8px; font-size: 18px; } .alfasnd button:hover { background: #fff; }
+  .alfasnd .sp { min-width: 34px; font-weight: 700; font-size: 22px; color: #C62828; } .alfasnd .w b { color: #C62828; text-decoration: underline; text-underline-offset: 3px; }
+  .alfatabs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; } .alfatabs .btn.on { box-shadow: 0 0 0 3px var(--p); }
+  .alfaonly { font-size: 15px; color: #3c4043; }
+  .alfagame { min-height: 160px; text-align: center; }
+  .alfagame .q { font-size: 20px; margin: 6px 0 14px; } .alfagame .q .btn { margin-left: 8px; }
+  .alfagame .seq { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
+  .alfagame .seq span { width: 64px; height: 72px; border-radius: 12px; border: 2px solid #cfe3ff; display: grid; place-items: center; font-size: 40px; font-weight: 700; color: #1E4FA8; background: #fff; }
+  .alfagame .seq span.v { color: #C62828; border-color: #ffd3d3; } .alfagame .seq span.gap { border-style: dashed; border-color: #9aa0a6; color: #9aa0a6; }
+  .alfagame .ch { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .alfagame .ch button { all: unset; cursor: pointer; min-width: 76px; padding: 0 12px; box-sizing: border-box; height: 80px; border-radius: 14px; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-size: 42px; font-weight: 700; box-shadow: var(--e1); font-family: var(--family); }
+  .alfagame .ch button:hover { box-shadow: var(--e2); } .alfagame .ch button.right { background: #e6f4ea; border-color: #1e8e3e; } .alfagame .ch button.wrong { background: #fce8e6; border-color: #d93025; opacity: .6; }
+  .alfagame .fb { min-height: 28px; margin-top: 14px; font-size: 18px; } .alfagame .sc { color: #5f6368; font-size: 14px; margin-top: 4px; }
+  @media (max-width: 600px) { .alfagrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .alfacard { padding: 8px 4px; } .alfacard .L { font-size: 32px; } .alfacard .em { font-size: 26px; } .alfacard .ex { font-size: 14px; } .alfacard .nm { font-size: 13px; } .alfacard .sg { display: none; }
+    .alfagame .seq span { width: 50px; height: 58px; font-size: 32px; } .alfagame .ch button { width: 64px; height: 68px; font-size: 34px; } }
+  @media print { #alfa .alfagrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } #alfa .alfacard { padding: 6px 4px; break-inside: avoid; border-width: 2px; } #alfa .alfacard { padding: 6px 4px; } #alfa .alfacard .L { font-size: 50px; } #alfa .alfacard .nm { font-size: 14px; } #alfa .alfacard .em { font-size: 32px; margin-top: 0; } #alfa .alfacard .ex { font-size: 19px; } #alfa .alfacard .ok { display: none; } #alfa .alfacard .sg { display: none; } #alfa .title { text-align: center; font-size: 30px; } }
   @media (max-width: 600px) { .abcgrid, .abcgrid.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .abcL { font-size: 32px; } .abccard, .abcff { padding: 10px; } }
   @media print { .abcgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; } .abcL { font-size: 30px; } .abccard, .abcff { padding: 6px 8px; break-inside: avoid; } }
   /* ===== Γλώσσα ΕΛ / EN ===== */
@@ -804,6 +838,7 @@
   <button data-group="words" data-sub="basic" data-tab="t2">2. Λέξεις σε κουτάκια</button>
   <button data-group="words" data-sub="basic" data-tab="t3">3. Ανακατεμένα για κόψιμο</button>
   <button data-group="words" data-sub="basic" data-tab="abc" class="l-en">🔤 The Greek alphabet</button>
+  <button data-group="words" data-sub="basic" data-tab="alfa" class="l-el">🔤 Αλφάβητο</button>
   <button data-group="words" data-sub="ex" data-tab="t4">4. Βρες τη λέξη</button>
   <button data-group="words" data-sub="ex" data-tab="t5">5. Συμπλήρωσε τα γράμματα</button>
   <button data-group="words" data-sub="dig" data-tab="t6">6. Δίφθογγοι</button>
@@ -930,6 +965,17 @@
     <div class="noprint advbar"><button class="btn" onclick="window.print()">🖨️ Print</button></div>
     <p class="hint noprint">The 24 letters of the Greek alphabet. Tap a card to hear the letter’s name and the example word in Greek.</p>
     <div class="sheet"><h2 class="title">🔤 The Greek alphabet</h2><div id="abcOut"></div></div>
+  </section>
+  <section id="alfa" class="nolang">
+    <div class="noprint advbar"><button class="btn" onclick="window.print()">🖨️ Εκτύπωση αφίσας</button></div>
+    <p class="hint noprint">Τα 24 γράμματα της αλφαβήτας. Πατήστε μια κάρτα για να ακούσετε το όνομα του γράμματος και τη λέξη. Τα <b class="avv">φωνήεντα</b> είναι κόκκινα και τα <b class="acc">σύμφωνα</b> μπλε.</p>
+    <div class="sheet"><h2 class="title">🔤 Η αλφαβήτα</h2><div id="alfaProg" class="alfaprog noprint"></div><div id="alfaOut" class="alfagrid"></div></div>
+    <div class="sheet noprint"><h3 class="abch">👂 Ίδιος ήχος, άλλο γράμμα</h3>
+      <p class="hint">Αυτά τα γράμματα ακούγονται το ίδιο. Για να ξέρουμε ποιο γράφουμε, πρέπει να θυμόμαστε τη λέξη.</p><div id="alfaSame" class="alfasame"></div></div>
+    <div class="sheet noprint"><h3 class="abch">🎮 Παιχνίδια</h3>
+      <div class="alfatabs"><button class="btn" id="agFind">👂 Βρες το γράμμα</button><button class="btn" id="agMiss">🧩 Ποιο λείπει;</button>
+        <label class="alfaonly"><input type="checkbox" id="agOnly"> Μόνο τα γράμματα που έμαθα</label></div>
+      <div id="alfaGame" class="alfagame"></div></div>
   </section>
   <section id="t1">
     <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
@@ -1349,6 +1395,16 @@
         <li>Όλα τα γράμματα του κειμένου ανακατεμένα, το ένα δίπλα στο άλλο σε γεμάτες γραμμές.</li>
         <li>Οι διακεκομμένες γραμμές δείχνουν πού να κόψετε.</li>
         <li><b>Ανακάτεμα ξανά</b>: τα ανακατεύει με νέα σειρά.</li>
+      </ul>
+
+      <h3 id="h-alfa">🔤 Αλφάβητο</h3>
+      <ul>
+        <li>Και τα 24 γράμματα, κεφαλαία και μικρά, με το όνομά τους και μια λέξη με εικόνα. Πατήστε μια κάρτα για να ακούσετε το γράμμα και τη λέξη.</li>
+        <li>Τα φωνήεντα είναι κόκκινα και τα σύμφωνα μπλε, όπως και στις άλλες καρτέλες.</li>
+        <li>Τα γράμματα που υπάρχουν στα μαθήματα που σημειώσατε «✓ Το κάναμε» παίρνουν πράσινο ✓.</li>
+        <li><b>Ίδιος ήχος, άλλο γράμμα</b>: ο/ω, ε/αι, ι/η/υ/ει/οι, με παραδείγματα για την ορθογραφία.</li>
+        <li><b>👂 Βρες το γράμμα</b>: ακούτε το όνομα ενός γράμματος και πατάτε το σωστό. <b>🧩 Ποιο λείπει;</b>: βρίσκετε το γράμμα που λείπει από τη σειρά της αλφαβήτας.</li>
+        <li><b>🖨️ Εκτύπωση αφίσας</b>: τυπώνει την αλφαβήτα σε μία σελίδα για τον τοίχο της τάξης.</li>
       </ul>
 
       <h3 id="h-t4">4. Βρες τη λέξη</h3>
@@ -3565,7 +3621,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
-  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic', 'abc'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic', 'abc', 'alfa'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   fitBoxes();
@@ -3773,6 +3829,7 @@ function renderPlan() {
       if (e.target.checked) planDone.push(i);
       localStorage.setItem('gk_planDone28', JSON.stringify(planDone));
       renderPlan();
+      renderAlfa();
     };
     box.appendChild(c);
   });
@@ -3836,7 +3893,7 @@ $('planRestore').onclick = () => {
   refresh(); renderDig(); renderAdv(); renderPlan();
   showTab('t1');
 };
-$('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDone28', '[]'); renderPlan(); };
+$('planReset').onclick = () => { planDone = []; localStorage.setItem('gk_planDone28', '[]'); renderPlan(); renderAlfa(); };
 {
   const v = localStorage.getItem('gk_planKid');
   if (v !== null) $('planKid').checked = v === '1';
@@ -5769,6 +5826,99 @@ function renderAbc() {
   h('❓ Punctuation that surprises', 'The Greek question mark looks like an English semicolon: <b>Πού είναι;</b> “Where is it?”. A raised dot <b>·</b> is used where English uses a semicolon. Practise in tab 8.');
 }
 renderAbc();
+// ===== Αλφάβητο (ελληνική έκδοση, καρτέλα alfa) =====
+const ALFA = [
+  ['Α', 'α', 'άλφα', '🦊', 'αλεπού'], ['Β', 'β', 'βήτα', '🐸', 'βάτραχος'], ['Γ', 'γ', 'γάμμα', '🐱', 'γάτα'], ['Δ', 'δ', 'δέλτα', '🌳', 'δέντρο'],
+  ['Ε', 'ε', 'έψιλον', '🐘', 'ελέφαντας'], ['Ζ', 'ζ', 'ζήτα', '🦓', 'ζέβρα'], ['Η', 'η', 'ήτα', '☀️', 'ήλιος'], ['Θ', 'θ', 'θήτα', '💎', 'θησαυρός'],
+  ['Ι', 'ι', 'γιώτα', '⛵', 'ιστιοφόρο'], ['Κ', 'κ', 'κάπα', '🐔', 'κότα'], ['Λ', 'λ', 'λάμδα', '🍋', 'λεμόνι'], ['Μ', 'μ', 'μι', '🍎', 'μήλο'],
+  ['Ν', 'ν', 'νι', '💧', 'νερό'], ['Ξ', 'ξ', 'ξι', '⏰', 'ξυπνητήρι'], ['Ο', 'ο', 'όμικρον', '☂️', 'ομπρέλα'], ['Π', 'π', 'πι', '🦜', 'παπαγάλος'],
+  ['Ρ', 'ρ', 'ρο', '⌚', 'ρολόι'], ['Σ', 'σ', 'σίγμα', '🏠', 'σπίτι', 'στο τέλος: ς'], ['Τ', 'τ', 'ταυ', '🚂', 'τρένο'], ['Υ', 'υ', 'ύψιλον', '😴', 'ύπνος'],
+  ['Φ', 'φ', 'φι', '🍓', 'φράουλα'], ['Χ', 'χ', 'χι', '🐢', 'χελώνα'], ['Ψ', 'ψ', 'ψι', '🐟', 'ψάρι'], ['Ω', 'ω', 'ωμέγα', '🌊', 'ωκεανός']
+];
+const ALFA_SAME = [
+  ['ο', [['ο', 'όνομα', 1], ['ω', 'ώρα', 1]]],
+  ['ε', [['ε', 'ελιά', 1], ['αι', 'παιδί', 2]]],
+  ['ι', [['ι', 'φίλος', 2], ['η', 'μήλο', 2], ['υ', 'κύμα', 2], ['ει', 'πειρατής', 2], ['οι', 'τοίχος', 2]]]
+];
+const alfaBase = ch => ch.normalize('NFD').charAt(0).toLocaleLowerCase('el').replace('ς', 'σ');
+function alfaLearned() {
+  const set = new Set();
+  (typeof planDone !== 'undefined' ? planDone : []).forEach(i => { const L = LESSONS[i]; if (L) [...L.x].forEach(c => { const b = alfaBase(c); if (/\p{L}/u.test(b)) set.add(b); }); });
+  return set;
+}
+function renderAlfa() {
+  const out = $('alfaOut'); if (!out) return; out.innerHTML = '';
+  const learned = alfaLearned();
+  ALFA.forEach(([U, l, name, em, ex, sg]) => {
+    const v = VOWELS.includes(l) ? ' v' : '';
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'alfacard' + v + (learned.has(l) ? ' learned' : '');
+    const hl = `<b>${ex.charAt(0)}</b>${ex.slice(1)}`;
+    c.innerHTML = `<span class="ok" aria-hidden="true">✓</span><span class="L">${U}<small>${l}${sg ? ' ς' : ''}</small></span><span class="nm">${name}</span><span class="em" aria-hidden="true">${em}</span><span class="ex">${hl}</span>` + (sg ? `<span class="sg">${sg}</span>` : '');
+    c.title = 'Άκου'; c.setAttribute('aria-label', `${U} ${l}, ${name}: ${ex}`);
+    c.onclick = () => speak(name + '. ' + ex);
+    out.appendChild(c);
+  });
+  const n = ALFA.filter(a => learned.has(a[1])).length;
+  $('alfaProg').innerHTML = n ? `✓ Έχεις μάθει <b>${n}</b> από 24 γράμματα στα Μαθήματα.<div class="bar"><i style="width:${100 * n / 24}%"></i></div>` : 'Στα <b>Μαθήματα</b>, όταν σημειώνετε «✓ Το κάναμε», τα γράμματα που μάθατε παίρνουν εδώ πράσινο ✓.';
+  const same = $('alfaSame'); same.innerHTML = '';
+  ALFA_SAME.forEach(([snd, list]) => {
+    const d = document.createElement('div'); d.className = 'alfasnd';
+    d.innerHTML = `<h4>Ακούγεται <b>${snd}</b></h4>`;
+    list.forEach(([sp, w, k]) => {
+      const i = w.normalize('NFD').replace(/\p{M}/gu, '').indexOf(sp);
+      const b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = `<span class="sp">${sp}</span><span class="w">${w.slice(0, i)}<b>${w.slice(i, i + sp.length)}</b>${w.slice(i + sp.length)}</span> 🔊`;
+      b.onclick = () => speak(w); d.appendChild(b);
+    });
+    same.appendChild(d);
+  });
+}
+(function alfaGames() {
+  const box = $('alfaGame'); if (!box) return;
+  let mode = 'find', score = 0, total = 0;
+  const pool = () => { const L = alfaLearned(), only = $('agOnly').checked; const p = ALFA.filter(a => !only || L.has(a[1])); return p.length >= 4 ? p : ALFA; };
+  const pick = (arr, n, must) => { const r = arr.filter(x => x !== must).sort(() => Math.random() - .5).slice(0, n - 1); r.splice(Math.floor(Math.random() * n), 0, must); return r; };
+  const vcls = l => VOWELS.includes(l) ? 'v' : '';
+  function choices(opts, right, after, upper) {
+    const ch = document.createElement('div'); ch.className = 'ch'; let tries = 0;
+    opts.forEach(a => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = upper ? a[0] : a[0] + ' ' + a[1]; b.style.color = vcls(a[1]) ? '#C62828' : '#1E4FA8';
+      b.onclick = () => {
+        if (b.classList.contains('wrong') || box.dataset.done) return;
+        tries++;
+        if (a === right) { b.classList.add('right'); box.dataset.done = 1; total++; if (tries === 1) score++; box.querySelector('.fb').innerHTML = ['🎉 Μπράβο!', '⭐ Σωστά!', '👏 Τέλεια!'][Math.floor(Math.random() * 3)] + ` Είναι το <b>${right[2]}</b>.`; after && after(); speak(right[2]); setTimeout(next, 1700); }
+        else { b.classList.add('wrong'); box.querySelector('.fb').textContent = 'Όχι αυτό. Δοκίμασε ξανά!'; }
+        box.querySelector('.sc').textContent = `Σωστά με την πρώτη: ${score} από ${total}`;
+      };
+      ch.appendChild(b);
+    });
+    return ch;
+  }
+  function next() {
+    delete box.dataset.done; box.innerHTML = '';
+    const P = pool();
+    if (mode === 'find') {
+      const right = P[Math.floor(Math.random() * P.length)];
+      box.innerHTML = '<div class="q">Άκου και πάτησε το γράμμα που ακούς. <button class="btn" type="button">🔊 Άκου ξανά</button></div>';
+      box.querySelector('.q button').onclick = () => speak(right[2]);
+      box.appendChild(choices(pick(P, 4, right), right));
+      setTimeout(() => speak(right[2]), 300);
+    } else {
+      const i = Math.floor(Math.random() * (ALFA.length - 3)), gap = 1 + Math.floor(Math.random() * 2), right = ALFA[i + gap];
+      const seq = document.createElement('div'); seq.className = 'seq';
+      for (let k = 0; k < 4; k++) { const s = document.createElement('span'); const a = ALFA[i + k]; if (k === gap) { s.className = 'gap'; s.textContent = '?'; } else { s.className = vcls(a[1]); s.textContent = a[0]; } seq.appendChild(s); }
+      box.innerHTML = '<div class="q">Ποιο γράμμα λείπει από τη σειρά της αλφαβήτας;</div>'; box.appendChild(seq);
+      box.appendChild(choices(pick(ALFA, 3, right), right, () => { const g = seq.querySelector('.gap'); g.className = vcls(right[1]); g.textContent = right[0]; }, true));
+    }
+    const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb);
+    const sc = document.createElement('div'); sc.className = 'sc'; sc.textContent = total ? `Σωστά με την πρώτη: ${score} από ${total}` : ''; box.appendChild(sc);
+  }
+  const setMode = m => { mode = m; score = 0; total = 0; $('agFind').classList.toggle('on', m === 'find'); $('agMiss').classList.toggle('on', m === 'miss'); $('agOnly').parentElement.style.display = m === 'find' ? '' : 'none'; next(); };
+  $('agFind').onclick = () => setMode('find'); $('agMiss').onclick = () => setMode('miss'); $('agOnly').onchange = next;
+  $('agFind').classList.add('on');
+  box.innerHTML = '<div class="q">Διαλέξτε παιχνίδι: <b>👂 Βρες το γράμμα</b> ή <b>🧩 Ποιο λείπει;</b></div>';
+})();
+renderAlfa();
 // Γιατί κουτάκια;
 $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
