@@ -1002,7 +1002,8 @@
       <label data-only="t4 t5"><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
       <label data-only="t1 t2 t3 t4 t5 t6 t7"><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
       <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
-      <label style="display:none" title="Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet">🗣️ Φωνή: <select id="voiceSel" class="nolang"></select></label>
+      <label style="display:none" title="Ανδρική ή γυναικεία φωνή, αν η συσκευή έχει και τις δύο">👩👨 Φωνή: <select id="voiceGen"><option value="">Αυτόματα</option><option value="f">👩 Γυναικεία</option><option value="m">👨 Ανδρική</option></select></label>
+      <label style="display:none" title="Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet">🗣️ Συγκεκριμένη φωνή: <select id="voiceSel" class="nolang"></select></label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11" title="Εμφανίζεται στην κορυφή κάθε φύλλου">Όνομα μαθητή: <input type="text" id="studentName" placeholder="(κενό = γραμμή για γράψιμο)" style="width:210px;font-size:15px;padding:3px 6px"></label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headOn" checked> Γραμμή «Όνομα / Ημερομηνία» στα φύλλα</label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headToday"> Σημερινή ημερομηνία</label>
@@ -1285,7 +1286,7 @@
           <b>iPhone/iPad</b>: Settings → Accessibility → Spoken Content → Voices → Greek.</li>
         <li><b>Mac</b>: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Greek (Melina).</li>
         <li>Computer voices read whole words well. Single syllables may sound a little “robotic”, so a teacher’s voice is always best.</li>
-        <li>The app picks the <b>most natural Greek voice</b> on the device by itself (e.g. Edge’s “Natural” voices or Chrome’s Google voice). Offline it switches to a local voice automatically. If there are several voices, you can choose another in “⚙️ More settings → 🗣️ Voice” (☁ = needs internet).</li>
+        <li>The app picks the <b>most natural Greek voice</b> on the device by itself (e.g. Edge’s “Natural” voices or Chrome’s Google voice). Offline it switches to a local voice automatically. In “⚙️ More settings” you can choose a <b>female or male voice</b> (if the device has both, e.g. Edge has Athina and Nestoras) or a specific voice (☁ = needs internet).</li>
       </ul>
 
       <h3 id="en-h-t1">1. Text</h3>
@@ -1510,7 +1511,7 @@
           <b>iPhone/iPad</b>: Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά.</li>
         <li><b>Mac</b>: Ρυθμίσεις συστήματος → Προσβασιμότητα → Εκφωνημένο περιεχόμενο → Φωνή συστήματος → Διαχείριση φωνών → Ελληνικά (Melina).</li>
         <li>Οι μηχανικές φωνές διαβάζουν καλά ολόκληρες λέξεις. Μεμονωμένες συλλαβές μπορεί να ακουστούν λίγο «ρομποτικά», οπότε η φωνή του εκπαιδευτικού μένει πάντα η καλύτερη.</li>
-        <li>Η εφαρμογή διαλέγει μόνη της την <b>πιο φυσική ελληνική φωνή</b> που έχει η συσκευή (π.χ. τις «Natural» φωνές του Edge ή τη φωνή Google του Chrome). Χωρίς internet περνά αυτόματα σε τοπική φωνή. Αν υπάρχουν πολλές φωνές, μπορείτε να διαλέξετε άλλη στο «⚙️ Περισσότερες ρυθμίσεις → 🗣️ Φωνή» (☁ = χρειάζεται internet).</li>
+        <li>Η εφαρμογή διαλέγει μόνη της την <b>πιο φυσική ελληνική φωνή</b> που έχει η συσκευή (π.χ. τις «Natural» φωνές του Edge ή τη φωνή Google του Chrome). Χωρίς internet περνά αυτόματα σε τοπική φωνή. Στο «⚙️ Περισσότερες ρυθμίσεις» μπορείτε να διαλέξετε <b>γυναικεία ή ανδρική φωνή</b> (αν η συσκευή έχει και τις δύο, π.χ. ο Edge έχει την Αθηνά και τον Νέστορα) ή μια συγκεκριμένη φωνή (☁ = χρειάζεται internet).</li>
       </ul>
 
       <h3 id="h-t1">1. Κείμενο</h3>
@@ -2766,7 +2767,12 @@
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
-"🗣️ Φωνή:": "🗣️ Voice:",
+"🗣️ Συγκεκριμένη φωνή:": "🗣️ Specific voice:",
+"👩👨 Φωνή:": "👩👨 Voice:",
+"👩 Γυναικεία": "👩 Female",
+"👨 Ανδρική": "👨 Male",
+"Αυτόματα": "Automatic",
+"Ανδρική ή γυναικεία φωνή, αν η συσκευή έχει και τις δύο": "Male or female voice, if the device has both",
 "Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet": "The app picks the most natural Greek voice by itself. ☁ = needs internet",
 "📲 Εγκατάσταση ως εφαρμογή": "📲 Install as an app",
 "Λειτουργεί και χωρίς internet.": "It also works without internet.",
@@ -3624,11 +3630,14 @@ function voiceScore(v) {
   if (badVoices.has(v.name)) sc -= 200;
   return sc;
 }
+// Ο browser δεν δίνει το φύλο της φωνής: το βρίσκουμε από γνωστά ονόματα φωνών
+const voiceGender = v => /nestoras|stefanos|nikos|dimitris|giorgos|yannis|male(?!.*female)|#male/i.test(v.name) ? 'm' : /athina|melina|google|maria|nikoleta|elena|zoe|female/i.test(v.name) ? 'f' : '';
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
   greekVoices = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
   const want = localStorage.getItem('gk_voice');
-  greekVoice = (want && greekVoices.find(v => v.name === want && !badVoices.has(v.name))) || greekVoices[0] || null;
+  const gen = localStorage.getItem('gk_voiceGender');
+  greekVoice = (want && greekVoices.find(v => v.name === want && !badVoices.has(v.name))) || (gen && greekVoices.find(v => voiceGender(v) === gen && !badVoices.has(v.name))) || greekVoices[0] || null;
   fillVoiceSelect();
 }
 function fillVoiceSelect() {
@@ -3636,9 +3645,11 @@ function fillVoiceSelect() {
   const want = localStorage.getItem('gk_voice') || '';
   sel.innerHTML = '';
   const auto = document.createElement('option'); auto.value = ''; auto.textContent = (EN ? 'Automatic' : 'Αυτόματα') + (greekVoices[0] ? ' (' + greekVoices[0].name.replace(/^Microsoft |\s*-.*$| Online \(Natural\)/g, '') + ')' : ''); sel.appendChild(auto);
-  greekVoices.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + (v.localService ? '' : ' ☁'); sel.appendChild(o); });
+  greekVoices.forEach(v => { const o = document.createElement('option'); o.value = v.name; const g = voiceGender(v); o.textContent = (g === 'f' ? '👩 ' : g === 'm' ? '👨 ' : '') + v.name + (v.localService ? '' : ' ☁'); sel.appendChild(o); });
   sel.value = greekVoices.some(v => v.name === want) ? want : '';
   sel.closest('label').style.display = greekVoices.length > 1 ? '' : 'none';
+  const gs = document.getElementById('voiceGen'), gens = new Set(greekVoices.map(voiceGender));
+  if (gs) { gs.value = want ? '' : (localStorage.getItem('gk_voiceGender') || ''); gs.closest('label').style.display = gens.has('f') && gens.has('m') ? '' : 'none'; }
 }
 function voicesReady() {
   return new Promise(res => {
@@ -3649,6 +3660,7 @@ function voicesReady() {
   });
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; window.addEventListener('online', pickVoice); window.addEventListener('offline', pickVoice); }
+document.getElementById('voiceGen').onchange = e => { if (e.target.value) localStorage.setItem('gk_voiceGender', e.target.value); else localStorage.removeItem('gk_voiceGender'); localStorage.removeItem('gk_voice'); badVoices.clear(); pickVoice(); speak('Γεια σου!'); };
 document.getElementById('voiceSel').onchange = e => { if (e.target.value) localStorage.setItem('gk_voice', e.target.value); else localStorage.removeItem('gk_voice'); badVoices.clear(); pickVoice(); speak(EN ? 'γεια σου' : 'Γεια σου!'); };
 function toast(msg, ms) {
   document.querySelectorAll('.toast').forEach(t => t.remove());
