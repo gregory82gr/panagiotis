@@ -755,8 +755,12 @@
   .themes .langsw { display: inline-flex; border-radius: 18px; background: #fff; box-shadow: var(--e1); overflow: hidden; margin-left: 4px; }
   .themes .langsw button { width: auto; height: 36px; padding: 0 12px; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--headtext); font-weight: 600; font-size: 13px; letter-spacing: .4px; cursor: pointer; }
   .themes .langsw button.on { background: var(--p); color: #fff; }
+  .langsw .flag { display: block; width: 26px; height: 17px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); transition: opacity .2s, filter .2s; }
+  .langsw button:not(.on) .flag { opacity: .55; filter: grayscale(.5); }
+  .langsw button:not(.on):hover .flag { opacity: 1; filter: none; }
+  .langsw button.on .flag { box-shadow: 0 0 0 2px #fff; }
   .gloss { color: #5f6368; font-size: .9em; }
-  @media (max-width: 600px) { .themes .thlabel { display: none; } .themes { gap: 6px; } .themes .langsw { flex: none; margin-left: 0; } .themes .langsw button { height: 32px; padding: 0 8px; font-size: 12px; } .themes button[data-theme] { width: 20px; height: 20px; flex: none; } }
+  @media (max-width: 600px) { .themes .thlabel { display: none; } .themes { gap: 6px; } .themes .langsw { flex: none; margin-left: 0; } .themes .langsw button { height: 32px; padding: 0 8px; font-size: 12px; } .langsw .flag { width: 22px; height: 15px; } .themes button[data-theme] { width: 20px; height: 20px; flex: none; } }
   @media print { .langsw { display: none !important; } }
   @media print { .sheet, .controls, .tcard, .lesson { box-shadow: none !important; } }
   @media print { body { padding-bottom: 0 !important; } .navwrap { display: none !important; } }
@@ -779,7 +783,7 @@
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
   <div class="themes noprint"><button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
     <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
-    <span class="langsw nolang" role="group" aria-label="Γλώσσα / Language"><button type="button" data-lang="el" title="Ελληνικά">ΕΛ</button><button type="button" data-lang="en" title="English">EN</button></span>
+    <span class="langsw nolang" role="group" aria-label="Γλώσσα / Language"><button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M10 7h17M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></button><button type="button" data-lang="en" title="English" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button></span>
     <span class="thlabel">&nbsp;Θέμα:</span>
     <button data-theme="blue" title="Γαλάζιο" style="background:#cfe0f5"></button>
     <button data-theme="mint" title="Μέντα" style="background:#cdeedd"></button>
