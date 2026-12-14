@@ -1528,7 +1528,7 @@
       <ul>
         <li>Κάθε λέξη σε δική της γραμμή, κάθε γράμμα σε δικό του κουτάκι.</li>
         <li><b>Εκτύπωση</b>: τυπώνει μόνο τα κουτάκια, χωρίς κουμπιά και μενού. Στο παράθυρο εκτύπωσης μπορείτε να επιλέξετε και «Αποθήκευση ως PDF».</li>
-        <li><b>Αποθήκευση σε PowerPoint</b>: κατεβάζει αρχείο .pptx με μία λέξη σε κάθε γραμμή. Χωράνε όσες λέξεις μπορούν σε κάθε διαφάνεια και οι υπόλοιπες πάνε στις επόμενες. Χρειάζεται σύνδεση στο διαδίκτυο.</li>
+        <li><b>Αποθήκευση σε PowerPoint</b>: κατεβάζει αρχείο .pptx με μία λέξη σε κάθε γραμμή. Χωράνε όσες λέξεις μπορούν σε κάθε διαφάνεια και οι υπόλοιπες πάνε στις επόμενες. Λειτουργεί και χωρίς internet.</li>
       </ul>
 
       <h3 id="h-t3">3. Ανακατεμένα για κόψιμο</h3>
@@ -2682,7 +2682,7 @@
     </div>
     <div class="sheet biotext l-el">
       <h2>🔒 Απόρρητο και προσωπικά δεδομένα</h2>
-      <p class="hint">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>
+      <p class="hint">Τελευταία ενημέρωση: 14 Δεκεμβρίου 2026</p>
       <h3>Με λίγα λόγια</h3>
       <p>Η εφαρμογή <b>δεν συλλέγει, δεν στέλνει και δεν αποθηκεύει σε κανέναν server</b> το κείμενο που γράφετε ή οποιοδήποτε άλλο στοιχείο σας. Δεν χρησιμοποιεί cookies, εργαλεία στατιστικών (analytics), διαφημίσεις ή παρακολούθηση.</p>
       <h3>Τι αποθηκεύεται και πού</h3>
@@ -6379,13 +6379,26 @@ document.querySelectorAll('.installBtn').forEach(b => b.onclick = async () => { 
 // ===== Σύνδεσμος για το σπίτι: το κείμενο και η καρτέλα μέσα στο URL (#s=…), χωρίς server =====
 const b64e = str => { const by = new TextEncoder().encode(str); let bin = ''; by.forEach(x => bin += String.fromCharCode(x)); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(s + '==='.slice((s.length + 3) % 4)); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
-function shareUrl() {
+// Συμπίεση deflate-raw του browser (χωρίς βιβλιοθήκη): ο σύνδεσμος βγαίνει περίπου μισός (#z=…).
+// Οι παλιοί σύνδεσμοι #s=… (απλό Base64) ανοίγουν κανονικά.
+const u8b64 = by => { let bin = ''; by.forEach(x => bin += String.fromCharCode(x)); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64u8 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(s + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0)); };
+const pipeBytes = async (by, stream) => new Uint8Array(await new Response(new Blob([by]).stream().pipeThrough(stream)).arrayBuffer());
+async function shareUrl() {
   const d = { v: 1, t: $('text').value.slice(0, 1500), tab: curTab, c: $('caseMode').value, col: $('colorMode').value };
-  return location.href.split('#')[0] + '#s=' + b64e(JSON.stringify(d));
+  const json = JSON.stringify(d), base = location.href.split('#')[0];
+  if (typeof CompressionStream === 'function') {
+    try {
+      const z = u8b64(await pipeBytes(new TextEncoder().encode(json), new CompressionStream('deflate-raw')));
+      const plain = b64e(json);
+      return base + (z.length < plain.length ? '#z=' + z : '#s=' + plain);
+    } catch (e) {}
+  }
+  return base + '#s=' + b64e(json);
 }
-function openShare() {
+async function openShare() {
   if (!$('text').value.trim()) { toast(L('Γράψτε πρώτα ένα κείμενο στην καρτέλα «Κείμενο».', 'First type a text in the “Text” tab.')); return; }
-  $('shUrl').value = shareUrl(); $('shMsg').textContent = '';
+  $('shUrl').value = await shareUrl(); $('shMsg').textContent = '';
   $('shSend').hidden = !navigator.share;
   $('shareModal').hidden = false; $('shCopy').focus(); $('shUrl').select();
 }
@@ -6398,9 +6411,12 @@ $('shCopy').onclick = async () => {
 };
 $('shSend').onclick = () => navigator.share({ title: document.title, text: L('Εξάσκηση στο σπίτι', 'Practice at home'), url: $('shUrl').value }).catch(() => {});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shareModal').hidden) closeShare(); });
-(function loadShared() {
-  const m = location.hash.match(/^#s=([A-Za-z0-9_-]+)/); if (!m) return;
-  let d; try { d = JSON.parse(b64d(m[1])); } catch (e) { return; }
+(async function loadShared() {
+  const m = location.hash.match(/^#([sz])=([A-Za-z0-9_-]+)/); if (!m) return;
+  let d;
+  try {
+    d = JSON.parse(m[1] === 's' ? b64d(m[2]) : new TextDecoder().decode(await pipeBytes(b64u8(m[2]), new DecompressionStream('deflate-raw'))));
+  } catch (e) { return; }
   history.replaceState(null, '', location.pathname + location.search);
   if (!d || typeof d.t !== 'string') return;
   if (localStorage.getItem('gk_myText') === null && !isSampleText($('text').value) && $('text').value.trim() && $('text').value !== d.t) localStorage.setItem('gk_myText', $('text').value);
