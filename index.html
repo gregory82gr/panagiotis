@@ -64,6 +64,31 @@
     padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--line); }
   .controls label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
   .controls input[type=range] { width: 160px; }
+  /* Μπάρα ρυθμίσεων: βασικές πάντα, οι υπόλοιπες πίσω από «Περισσότερες ρυθμίσεις» */
+  .setmore { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--tab); color: var(--pd); font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); margin-left: auto; font-family: inherit; }
+  .setmore:hover { box-shadow: inset 0 0 0 1px var(--line), var(--e1); } .setmore:focus-visible { outline: 3px solid var(--p); }
+  .setmore .l2, #settings.open .setmore .l1 { display: none; } #settings.open .setmore .l2 { display: inline; }
+  .setmore .car { transition: transform .2s; } #settings.open .setmore .car { transform: rotate(180deg); }
+  .setx { display: none; flex-basis: 100%; flex-wrap: wrap; gap: 14px 26px; align-items: center; padding-top: 12px; border-top: 1px dashed var(--line); }
+  #settings.open .setx { display: flex; }
+  #settings [data-only].hideonly { display: none !important; }
+  @media (max-width: 600px) { .setmore { margin-left: 0; justify-content: center; } .setx { flex-direction: column; align-items: stretch; gap: 10px; } .setx label { width: 100%; } }
+  @media print { .setmore, .setx { display: none !important; } }
+  .setshare { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; background: #e6f4ea; color: #137333; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1px #b7dfc2; margin-left: auto; font-family: inherit; }
+  .setshare:hover { box-shadow: inset 0 0 0 1px #b7dfc2, var(--e1); } .setshare:focus-visible { outline: 3px solid var(--p); }
+  .setshare + .setmore { margin-left: 0; }
+  .modal:not([hidden]) { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; }
+  .modal .mback { position: absolute; inset: 0; background: rgba(0,0,0,.36); }
+  .modal .mbox { position: relative; background: #fff; border-radius: 24px; padding: 22px 24px; max-width: 560px; width: 100%; box-shadow: 0 8px 32px rgba(0,0,0,.25); animation: mfade .2s; }
+  .modal h2 { margin: 0 0 8px; font-size: 20px; color: var(--pd); }
+  .modal input[type=text] { width: 100%; box-sizing: border-box; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .shacts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 8px; }
+  .shnote { font-size: 13.5px; color: #5f6368; margin: 6px 0 0; }
+  .bkrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .bkrow .btn { padding: 8px 14px; }
+  .planbar .bk { padding: 6px 10px; }
+  @media (max-width: 600px) { .setshare { margin-left: 0; justify-content: center; } }
+  @media print { .setshare { display: none !important; } }
   .btn { background: var(--p); color: #fff; border: 0; padding: 10px 16px; font-size: 15px;
     border-radius: 6px; cursor: pointer; }
   .btn:hover { background: var(--pd); }
@@ -881,6 +906,14 @@
   <button data-group="num"><span class="gi">🔢</span><span class="gl">Αριθμοί</span></button>
   <button data-group="info"><span class="gi">ℹ️</span><span class="gl">Πληροφορίες</span></button>
 </div>
+<div class="modal noprint" id="shareModal" hidden><div class="mback" data-close></div><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <h2 id="shTitle">🔗 Σύνδεσμος για εξάσκηση στο σπίτι</h2>
+  <p class="hint">Στείλτε τον σύνδεσμο στους γονείς. Ανοίγει την εφαρμογή με αυτό το κείμενο, σε αυτή την καρτέλα. Δεν χρειάζεται αντιγραφή ή επικόλληση.</p>
+  <input type="text" id="shUrl" readonly aria-label="Σύνδεσμος">
+  <p class="shacts"><button type="button" class="btn" id="shCopy">📋 Αντιγραφή</button> <button type="button" class="btn outline" id="shSend" hidden>📤 Αποστολή…</button> <button type="button" class="btn outline" data-close>Κλείσιμο</button> <span id="shMsg" class="hint"></span></p>
+  <p class="shnote">🔒 Το κείμενο βρίσκεται μέσα στον ίδιο τον σύνδεσμο και δεν αποθηκεύεται πουθενά. Μη γράφετε ονόματα ή άλλα προσωπικά στοιχεία μαθητών στο κείμενο.</p>
+</div></div>
+<input type="file" id="bkFile" accept=".json,application/json" hidden>
 <div class="msheet noprint" id="msheet" hidden><div class="mback" id="mback"></div><div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="mmTitle"><div class="mhandle" aria-hidden="true"></div><div class="mhead"><h2 class="mtitle" id="mmTitle"></h2><button type="button" class="mclose" id="mclose" aria-label="Κλείσιμο" title="Κλείσιμο">✕</button></div><div id="mlist"></div></div></div>
 <div class="navwrap noprint" id="navwrap">
 <button type="button" class="mmenu" id="mmenu" aria-haspopup="dialog" aria-controls="msheet"><span class="mmic" id="mmIc"></span><span class="mmtx"><small id="mmSub"></small><b id="mmTab"></b></span><span class="mmdn" aria-hidden="true">▾</span></button>
@@ -930,32 +963,36 @@
       <input type="range" id="boxSize" min="8" max="60" value="18"> <span id="boxSizeVal"></span></label>
     <label>Μέγεθος γραμμάτων:
       <input type="range" id="fontSize" min="30" max="95" value="70"> <span id="fontSizeVal"></span></label>
-    <label>Γράμματα:
-      <select id="caseMode">
-        <option value="asis">Όπως τα έγραψα</option>
-        <option value="upper">ΚΕΦΑΛΑΙΑ</option>
-        <option value="upperNoTonos">ΚΕΦΑΛΑΙΑ χωρίς τόνους</option>
-        <option value="lower">πεζά</option>
-      </select></label>
-    <label>Γραμματοσειρά:
-      <select id="family">
-        <option value="Arial, sans-serif">Arial</option>
-        <option value="Verdana, sans-serif">Verdana</option>
-        <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans</option>
-        <option value="'Times New Roman', serif">Times New Roman</option>
-      </select></label>
     <label>Χρώματα:
       <select id="colorMode">
         <option value="none">Χωρίς χρώματα</option>
         <option value="text">Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)</option>
         <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
       </select></label>
-    <label><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
-    <label title="Εμφανίζεται στην κορυφή κάθε φύλλου">Όνομα μαθητή: <input type="text" id="studentName" placeholder="(κενό = γραμμή για γράψιμο)" style="width:210px;font-size:15px;padding:3px 6px"></label>
-    <label><input type="checkbox" id="headOn" checked> Γραμμή «Όνομα / Ημερομηνία» στα φύλλα</label>
-    <label><input type="checkbox" id="headToday"> Σημερινή ημερομηνία</label>
-    <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
-    <label><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
+    <button type="button" class="setshare" id="shareBtn" title="Ένας σύνδεσμος με το κείμενο και την καρτέλα, για εξάσκηση στο σπίτι">🔗 Σύνδεσμος για το σπίτι</button>
+    <button type="button" class="setmore" id="setMore" aria-expanded="false" aria-controls="setX">⚙️ <span class="l1">Περισσότερες ρυθμίσεις</span><span class="l2">Λιγότερες ρυθμίσεις</span> <span class="car" aria-hidden="true">▾</span></button>
+    <div class="setx" id="setX">
+      <label>Γράμματα:
+      <select id="caseMode">
+        <option value="asis">Όπως τα έγραψα</option>
+        <option value="upper">ΚΕΦΑΛΑΙΑ</option>
+        <option value="upperNoTonos">ΚΕΦΑΛΑΙΑ χωρίς τόνους</option>
+        <option value="lower">πεζά</option>
+      </select></label>
+      <label>Γραμματοσειρά:
+      <select id="family">
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+        <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+      </select></label>
+      <label data-only="t4 t5"><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
+      <label data-only="t1 t2 t3 t4 t5 t6 t7"><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
+      <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
+      <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11" title="Εμφανίζεται στην κορυφή κάθε φύλλου">Όνομα μαθητή: <input type="text" id="studentName" placeholder="(κενό = γραμμή για γράψιμο)" style="width:210px;font-size:15px;padding:3px 6px"></label>
+      <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headOn" checked> Γραμμή «Όνομα / Ημερομηνία» στα φύλλα</label>
+      <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headToday"> Σημερινή ημερομηνία</label>
+    </div>
   </div>
 
   <!-- ===== Αρχική ===== -->
@@ -1012,6 +1049,7 @@
       <button data-go="bio" class="author"><img src="panagiotis.jpg?v=2" alt=""><b>Παναγιώτης Αμανατίδης</b><small>Λίγα λόγια για τον δημιουργό</small></button>
     </div>
     <p class="trust">🔒 Δεν χρειάζεται λογαριασμός. Δεν υπάρχουν διαφημίσεις. Τίποτα δεν φεύγει από τη συσκευή σας.</p>
+    <p class="installrow noprint" hidden><button type="button" class="btn installBtn">📲 Εγκατάσταση ως εφαρμογή</button> <span class="hint">Λειτουργεί και χωρίς internet.</span></p>
   </section>
 
   <section id="abc" class="nolang">
@@ -1168,7 +1206,7 @@
         <button class="btn" id="planRestore" style="display:none">↩ Επαναφορά του δικού μου κειμένου</button>
       </div>
       <div class="planbar"><span id="planCount"></span><div class="progress"><div id="planBar"></div></div>
-        <button class="btn" id="planReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
+        <button class="btn" id="planReset" style="padding:6px 10px">Μηδενισμός προόδου</button> <button class="btn outline bk bkSave" title="Αρχείο με την πρόοδο, το κείμενο και τις ρυθμίσεις, για άλλον υπολογιστή">💾 Αντίγραφο</button> <button class="btn outline bk bkLoad" title="Φορτώνει ένα αρχείο αντιγράφου">📂 Φόρτωση</button></div>
       <p class="hint">Συμβουλή: σε κάθε μάθημα προχωράμε με τη σειρά των κουμπιών, δηλαδή βλέπουμε τις λέξεις, κόβουμε τα γράμματα, βρίσκουμε τη λέξη και συμπληρώνουμε. Πάμε στο επόμενο μάθημα μόνο όταν το παιδί νιώθει σίγουρο. Δεν βιαζόμαστε.</p>
       <div class="ex" style="font-size:15px;line-height:1.7;margin-bottom:14px;background:var(--bg);border-radius:8px;padding:8px 12px">
         <b>Τι σημαίνει κάθε κουμπί:</b><br>
@@ -1219,6 +1257,7 @@
         <li><b>Student name / “Name / Date” line</b>: every sheet (tabs 2 to 11) has a line “Name: ____ Date: ____” at the top. If you type a name, it is printed filled in; if not, there is a line for the learner to write on. “Today’s date” fills in the date. For privacy, the name is not saved and is lost when you close the page.</li>
         <li><b>Keep punctuation</b>: when ticked, full stops, commas etc. also go into boxes.</li>
         <li><b>Theme</b> (top right): changes the page colours. It does not affect printing.</li>
+        <li>Size and colours are always visible. The other settings open with “⚙️ More settings”, and only the ones that matter for the current tab are shown. The app remembers if you left them open.</li>
       </ul>
 
       <h3 id="en-h-sound">🔊 Sound</h3>
@@ -1388,6 +1427,31 @@
         <li>To print colours, turn on “Background graphics” in the print window, if it is offered.</li>
         <li>If the boxes don’t fit on the page, make the box size smaller.</li>
       </ul>
+
+      <h3 id="en-h-install">📲 Install as an app and use without internet</h3>
+      <p>After you open the page <b>once with internet</b>, the app is stored on the device and then opens without a connection too, e.g. in a classroom without Wi-Fi. You can also install it, so it gets its own icon like a normal app:</p>
+      <ul>
+        <li><b>Computer (Chrome or Edge)</b>: press “📲 Install as an app” on the Home page, or the install icon at the right of the address bar (a screen with an arrow). Press “Install”.</li>
+        <li><b>Android (Chrome)</b>: menu ⋮ at the top right → “Add to Home screen” or “Install app”.</li>
+        <li><b>iPad / iPhone (Safari)</b>: Share button (a square with an arrow pointing up) → “Add to Home Screen” → “Add”.</li>
+        <li>Updates arrive on their own: when there is internet, the newest version always opens.</li>
+        <li>Everything works offline, including printing and PowerPoint. Sound 🔊 uses the device’s Greek voice, which usually works offline too.</li>
+      </ul>
+
+      <h3 id="en-h-share">🔗 A link for practice at home</h3>
+      <ul>
+        <li>Type the text in the “Text” tab and open the tab you want the child to work on (e.g. “4. Find the word”).</li>
+        <li>Press “🔗 Link for home practice” in the settings bar, then “📋 Copy”. Paste the link into an email, a messaging app or your school platform.</li>
+        <li>The parent opens the link and the app shows the same text, on the same tab, with the same colours and letters. If the parent had their own text, it is kept and can be restored from Lessons.</li>
+        <li>The text is inside the link itself (up to 1,500 characters) and never passes through a server. Do not include students’ names or personal details.</li>
+      </ul>
+
+      <h3 id="en-h-backup">💾 A backup for another computer</h3>
+      <ul>
+        <li>Everything stays only in your device’s browser. To continue on another computer, press “💾 Backup” in Lessons (words or numbers) or in Privacy. A .json file is saved to your Downloads.</li>
+        <li>Move the file (USB stick, email to yourself, cloud drive) and on the other computer press “📂 Load” and choose the file.</li>
+        <li>Loading replaces that device’s data with the file’s: text, settings and lesson progress. The student name is never stored.</li>
+      </ul>
     </div>
     <div class="sheet biotext help l-el">
       <h2>❓ Οδηγίες χρήσης</h2>
@@ -1414,6 +1478,7 @@
         <li><b>Όνομα μαθητή / Γραμμή «Όνομα / Ημερομηνία»</b>: στην κορυφή κάθε φύλλου (καρτέλες 2 έως 11) υπάρχει γραμμή «Όνομα: ____ Ημερομηνία: ____». Αν γράψετε όνομα, τυπώνεται συμπληρωμένο. Αν το αφήσετε κενό, μένει γραμμή για να γράψει το παιδί. Με το «Σημερινή ημερομηνία» μπαίνει αυτόματα η σημερινή ημερομηνία. Για λόγους απορρήτου, το όνομα δεν αποθηκεύεται και χάνεται όταν κλείσει η σελίδα.</li>
         <li><b>Κράτα σημεία στίξης</b>: αν το τσεκάρετε, οι τελείες, τα κόμματα κ.λπ. μπαίνουν κι αυτά σε κουτάκια.</li>
         <li><b>Θέμα</b> (πάνω δεξιά): αλλάζει τα χρώματα της σελίδας. Δεν επηρεάζει τις εκτυπώσεις.</li>
+        <li>Πάντα φαίνονται το μέγεθος και τα χρώματα. Οι υπόλοιπες ρυθμίσεις ανοίγουν με «⚙️ Περισσότερες ρυθμίσεις», και εμφανίζονται μόνο όσες αφορούν την καρτέλα όπου βρίσκεστε. Η εφαρμογή θυμάται αν τις αφήσατε ανοιχτές.</li>
       </ul>
 
       <h3 id="h-sound">🔊 Ήχος</h3>
@@ -1591,6 +1656,31 @@
         <li>Για άδειο φύλλο εργασίας, πατήστε πρώτα «Σβήσε ό,τι γράφτηκε».</li>
         <li>Για να βγουν τα χρώματα, στο παράθυρο εκτύπωσης ενεργοποιήστε τα «Γραφικά φόντου» (Background graphics), αν υπάρχει η επιλογή.</li>
         <li>Αν τα κουτάκια δεν χωράνε στη σελίδα, μικρύνετε το μέγεθος κουτακιών.</li>
+      </ul>
+
+      <h3 id="h-install">📲 Εγκατάσταση ως εφαρμογή και χρήση χωρίς internet</h3>
+      <p>Αφού ανοίξετε τη σελίδα <b>μία φορά με internet</b>, η εφαρμογή αποθηκεύεται στη συσκευή και ανοίγει μετά και χωρίς σύνδεση, π.χ. σε τάξη χωρίς Wi-Fi. Μπορείτε επίσης να την εγκαταστήσετε, ώστε να έχει δικό της εικονίδιο σαν κανονική εφαρμογή:</p>
+      <ul>
+        <li><b>Υπολογιστής (Chrome ή Edge)</b>: πατήστε το κουμπί «📲 Εγκατάσταση ως εφαρμογή» στην Αρχική, ή το εικονίδιο εγκατάστασης δεξιά στη γραμμή διευθύνσεων (μια οθόνη με βελάκι). Πατήστε «Εγκατάσταση».</li>
+        <li><b>Android (Chrome)</b>: μενού ⋮ πάνω δεξιά → «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση εφαρμογής».</li>
+        <li><b>iPad / iPhone (Safari)</b>: κουμπί Κοινοποίηση (τετράγωνο με βελάκι προς τα πάνω) → «Προσθήκη στην οθόνη Αφετηρίας» → «Προσθήκη».</li>
+        <li>Οι ενημερώσεις έρχονται μόνες τους: όταν υπάρχει internet, ανοίγει πάντα η νεότερη έκδοση.</li>
+        <li>Χωρίς internet λειτουργούν όλα, και η εκτύπωση και το PowerPoint. Ο ήχος 🔊 χρησιμοποιεί την ελληνική φωνή της συσκευής, που συνήθως δουλεύει και χωρίς σύνδεση.</li>
+      </ul>
+
+      <h3 id="h-share">🔗 Σύνδεσμος για εξάσκηση στο σπίτι</h3>
+      <ul>
+        <li>Γράψτε το κείμενο στην καρτέλα «Κείμενο» και ανοίξτε την καρτέλα που θέλετε να δουλέψει το παιδί (π.χ. «4. Βρες τη λέξη»).</li>
+        <li>Πατήστε «🔗 Σύνδεσμος για το σπίτι» στη μπάρα ρυθμίσεων και μετά «📋 Αντιγραφή». Επικολλήστε τον σύνδεσμο σε email, Viber, eClass κ.λπ.</li>
+        <li>Ο γονιός πατά τον σύνδεσμο και η εφαρμογή ανοίγει με το ίδιο κείμενο, στην ίδια καρτέλα και με τα ίδια χρώματα και γράμματα. Αν ο γονιός είχε δικό του κείμενο, φυλάγεται και επανέρχεται από τα Μαθήματα.</li>
+        <li>Το κείμενο βρίσκεται μέσα στον ίδιο τον σύνδεσμο (έως 1.500 χαρακτήρες) και δεν περνά από κανέναν server. Μη γράφετε ονόματα ή προσωπικά στοιχεία μαθητών.</li>
+      </ul>
+
+      <h3 id="h-backup">💾 Αντίγραφο για άλλον υπολογιστή</h3>
+      <ul>
+        <li>Όλα μένουν μόνο στον browser της συσκευής σας. Για να συνεχίσετε σε άλλον υπολογιστή, πατήστε «💾 Αντίγραφο» στα Μαθήματα (λέξεων ή αριθμών) ή στο Απόρρητο. Αποθηκεύεται ένα αρχείο .json στις Λήψεις.</li>
+        <li>Μεταφέρετε το αρχείο (USB, email στον εαυτό σας, Google Drive) και στον άλλο υπολογιστή πατήστε «📂 Φόρτωση» και επιλέξτε το αρχείο.</li>
+        <li>Η φόρτωση αντικαθιστά τα δεδομένα εκείνης της συσκευής με όσα έχει το αρχείο: κείμενο, ρυθμίσεις, πρόοδο στα μαθήματα. Το όνομα μαθητή δεν αποθηκεύεται ποτέ.</li>
       </ul>
     </div>
   </section>
@@ -1920,7 +2010,7 @@
         ➕ ➖ ✖️ ➗ <b>Πράξεις</b>: ανοίγει την καρτέλα της πράξης με το σωστό εύρος (καρτέλες 8 έως 11)
       </div>
       <div class="planbar"><span id="nPlanCount"></span><div class="progress"><div id="nPlanBar"></div></div>
-        <button class="btn" id="nPlanReset" style="padding:6px 10px">Μηδενισμός προόδου</button></div>
+        <button class="btn" id="nPlanReset" style="padding:6px 10px">Μηδενισμός προόδου</button> <button class="btn outline bk bkSave" title="Αρχείο με την πρόοδο, το κείμενο και τις ρυθμίσεις, για άλλον υπολογιστή">💾 Αντίγραφο</button> <button class="btn outline bk bkLoad" title="Φορτώνει ένα αρχείο αντιγράφου">📂 Φόρτωση</button></div>
       <div class="lessons" id="nLessons"></div>
     </div>
   </section>
@@ -2494,6 +2584,7 @@
       <h3>Τεχνικά στοιχεία</h3>
       <ul>
         <li>Μία μόνο σελίδα HTML, χωρίς server και χωρίς εξωτερικές γραμματοσειρές ή υπηρεσίες.</li>
+        <li>Λειτουργεί και χωρίς internet και εγκαθίσταται σαν εφαρμογή σε υπολογιστή, tablet και κινητό (Progressive Web App).</li>
         <li>Φιλοξενείται στο GitHub Pages. Η εξαγωγή σε PowerPoint γίνεται με τη βιβλιοθήκη <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a>.</li>
         <li>Ο κώδικας διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</li>
       </ul>
@@ -2527,6 +2618,7 @@
       <h3>Technical details</h3>
       <ul>
         <li>A single HTML page, with no server and no external fonts or services.</li>
+        <li>Works without internet and can be installed as an app on computers, tablets and phones (Progressive Web App).</li>
         <li>Hosted on GitHub Pages. PowerPoint export uses the <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> library.</li>
         <li>The code is released under the <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> licence.</li>
       </ul>
@@ -2551,6 +2643,9 @@
       <p>The page is hosted on GitHub Pages (GitHub, Inc.). Like any hosting provider, GitHub may log technical connection data (e.g. IP address) for security and operation. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>. All the app’s files, including the PowerPoint library, load from the same place. Nothing is loaded from third parties.</p>
       <h3>Children</h3>
       <p>The app is suitable for children under the supervision of a teacher or parent. It does not ask for or process any personal data of children. On shared computers, we recommend not typing students’ full names or other personal details into the text.</p>
+      <h3 id="en-backup">💾 A backup of your data</h3>
+      <p>Want to continue on another computer, e.g. from home to the classroom? Save a backup file (.json) with your text, settings and lesson progress. On the other computer, press “Load backup” and choose the file. The file is made inside your browser and is not sent anywhere.</p>
+      <p class="bkrow"><button class="btn bkSave">💾 Save a backup</button> <button class="btn outline bkLoad">📂 Load a backup</button></p>
       <h3>Deleting your data</h3>
       <p>You can delete everything the app has kept on this device at any time:</p>
       <p><button class="btn" id="wipeBtnEn" style="background:#b23b3b">🗑️ Delete all my data from this device</button> <span id="wipeMsgEn" class="hint"></span></p>
@@ -2576,6 +2671,9 @@
       <p>Η σελίδα φιλοξενείται στο GitHub Pages (GitHub, Inc.). Όπως κάθε πάροχος φιλοξενίας, το GitHub μπορεί να καταγράφει τεχνικά στοιχεία της σύνδεσης (π.χ. διεύθυνση IP) για λόγους ασφάλειας και λειτουργίας. Δείτε τη <a href="https://docs.github.com/el/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">δήλωση απορρήτου του GitHub</a>. Όλα τα αρχεία της εφαρμογής, μαζί με τη βιβλιοθήκη για το PowerPoint, φορτώνονται από τον ίδιο χώρο. Δεν φορτώνεται τίποτα από τρίτους.</p>
       <h3>Παιδιά</h3>
       <p>Η εφαρμογή είναι κατάλληλη για χρήση από παιδιά υπό την επίβλεψη εκπαιδευτικού ή γονέα. Δεν ζητά και δεν επεξεργάζεται κανένα προσωπικό στοιχείο παιδιού. Συνιστούμε να μη γράφονται στο κείμενο ονοματεπώνυμα ή άλλα προσωπικά στοιχεία μαθητών σε κοινόχρηστους υπολογιστές.</p>
+      <h3 id="backup">💾 Αντίγραφο των δεδομένων σας</h3>
+      <p>Θέλετε να συνεχίσετε σε άλλον υπολογιστή, π.χ. από το σπίτι στην τάξη; Αποθηκεύστε ένα αρχείο αντιγράφου (.json) με το κείμενο, τις ρυθμίσεις και την πρόοδο στα μαθήματα. Στον άλλο υπολογιστή, πατήστε «Φόρτωση αντιγράφου» και επιλέξτε το αρχείο. Το αρχείο φτιάχνεται μέσα στον browser σας και δεν στέλνεται πουθενά.</p>
+      <p class="bkrow"><button class="btn bkSave">💾 Αποθήκευση αντιγράφου</button> <button class="btn outline bkLoad">📂 Φόρτωση αντιγράφου</button></p>
       <h3>Διαγραφή των δεδομένων σας</h3>
       <p>Μπορείτε οποιαδήποτε στιγμή να σβήσετε όλα όσα έχει κρατήσει η εφαρμογή σε αυτή τη συσκευή:</p>
       <p><button class="btn" id="wipeBtn" style="background:#b23b3b">🗑️ Διαγραφή όλων των δεδομένων μου από αυτή τη συσκευή</button> <span id="wipeMsg" class="hint"></span></p>
@@ -2646,6 +2744,23 @@
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
+"📲 Εγκατάσταση ως εφαρμογή": "📲 Install as an app",
+"Λειτουργεί και χωρίς internet.": "It also works without internet.",
+"🔗 Σύνδεσμος για το σπίτι": "🔗 Link for home practice",
+"Ένας σύνδεσμος με το κείμενο και την καρτέλα, για εξάσκηση στο σπίτι": "A link with the text and the tab, for practice at home",
+"🔗 Σύνδεσμος για εξάσκηση στο σπίτι": "🔗 A link for practice at home",
+"Στείλτε τον σύνδεσμο στους γονείς. Ανοίγει την εφαρμογή με αυτό το κείμενο, σε αυτή την καρτέλα. Δεν χρειάζεται αντιγραφή ή επικόλληση.": "Send the link to parents. It opens the app with this text, on this tab. No copying or pasting needed.",
+"Σύνδεσμος": "Link",
+"📋 Αντιγραφή": "📋 Copy",
+"📤 Αποστολή…": "📤 Send…",
+"Κλείσιμο": "Close",
+"🔒 Το κείμενο βρίσκεται μέσα στον ίδιο τον σύνδεσμο και δεν αποθηκεύεται πουθενά. Μη γράφετε ονόματα ή άλλα προσωπικά στοιχεία μαθητών στο κείμενο.": "🔒 The text is inside the link itself and is not stored anywhere. Do not put students’ names or other personal details in the text.",
+"💾 Αντίγραφο": "💾 Backup",
+"📂 Φόρτωση": "📂 Load",
+"Αρχείο με την πρόοδο, το κείμενο και τις ρυθμίσεις, για άλλον υπολογιστή": "A file with your progress, text and settings, for another computer",
+"Φορτώνει ένα αρχείο αντιγράφου": "Loads a backup file",
+"Περισσότερες ρυθμίσεις": "More settings",
+"Λιγότερες ρυθμίσεις": "Fewer settings",
 "🧩 Η εφαρμογή": "🧩 The app",
 "🧩 Σχετικά με την εφαρμογή": "🧩 About the app",
 "⚙️ Περισσότερες επιλογές": "⚙️ More options",
@@ -3747,6 +3862,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
+  document.querySelectorAll('#settings [data-only]').forEach(l => l.classList.toggle('hideonly', !l.dataset.only.split(' ').includes(id)));
   $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'app', 'why', 'brain', 'vedic', 'abc', 'alfa'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
@@ -3781,6 +3897,9 @@ function openMenu() {
 function closeMenu() { $('msheet').hidden = true; document.body.style.overflow = ''; }
 $('bMore').onclick = () => { const b = document.querySelector('.brain3d'); b.classList.toggle('bopen'); $('bMore').setAttribute('aria-expanded', b.classList.contains('bopen')); };
 if (matchMedia('(max-width: 600px)').matches) $('bNeurons').checked = false;
+(() => { const st = $('settings'), b = $('setMore'); let o = false; try { o = localStorage.getItem('gk_setOpen') === '1'; } catch (e) {}
+  const set = v => { st.classList.toggle('open', v); b.setAttribute('aria-expanded', v); try { localStorage.setItem('gk_setOpen', v ? '1' : '0'); } catch (e) {} };
+  set(o); b.onclick = () => set(!st.classList.contains('open')); })();
 $('mmenu').onclick = openMenu; $('mback').onclick = closeMenu; $('mclose').onclick = closeMenu;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('msheet').hidden) { closeMenu(); $('mmenu').focus(); } });
 document.querySelectorAll('nav button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => showTab(b.dataset.tab); });
@@ -6087,6 +6206,76 @@ $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 $('privLink').onclick = e => { e.preventDefault(); showTab('privacy'); window.scrollTo(0, 0); };
 $('appLink').onclick = e => { e.preventDefault(); showTab('app'); window.scrollTo(0, 0); };
 document.querySelectorAll('#app a[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); showTab(a.dataset.go); window.scrollTo(0, 0); });
+// ===== Εφαρμογή (PWA): λειτουργία χωρίς internet και εγκατάσταση =====
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+let installEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; document.querySelectorAll('.installrow').forEach(r => r.hidden = false); });
+window.addEventListener('appinstalled', () => { installEv = null; document.querySelectorAll('.installrow').forEach(r => r.hidden = true); toast(L('📲 Η εφαρμογή εγκαταστάθηκε!', '📲 The app was installed!')); });
+document.querySelectorAll('.installBtn').forEach(b => b.onclick = async () => { if (!installEv) { showTab('help'); const h = document.getElementById((EN ? 'en-h-' : 'h-') + 'install'); if (h) h.scrollIntoView(); return; } installEv.prompt(); await installEv.userChoice.catch(() => {}); installEv = null; document.querySelectorAll('.installrow').forEach(r => r.hidden = true); });
+
+// ===== Σύνδεσμος για το σπίτι: το κείμενο και η καρτέλα μέσα στο URL (#s=…), χωρίς server =====
+const b64e = str => { const by = new TextEncoder().encode(str); let bin = ''; by.forEach(x => bin += String.fromCharCode(x)); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(s + '==='.slice((s.length + 3) % 4)); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
+function shareUrl() {
+  const d = { v: 1, t: $('text').value.slice(0, 1500), tab: curTab, c: $('caseMode').value, col: $('colorMode').value };
+  return location.href.split('#')[0] + '#s=' + b64e(JSON.stringify(d));
+}
+function openShare() {
+  if (!$('text').value.trim()) { toast(L('Γράψτε πρώτα ένα κείμενο στην καρτέλα «Κείμενο».', 'First type a text in the “Text” tab.')); return; }
+  $('shUrl').value = shareUrl(); $('shMsg').textContent = '';
+  $('shSend').hidden = !navigator.share;
+  $('shareModal').hidden = false; $('shCopy').focus(); $('shUrl').select();
+}
+const closeShare = () => { $('shareModal').hidden = true; $('shareBtn').focus(); };
+$('shareBtn').onclick = openShare;
+$('shareModal').querySelectorAll('[data-close]').forEach(e => e.onclick = closeShare);
+$('shCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('shUrl').value); } catch (e) { $('shUrl').select(); document.execCommand('copy'); }
+  $('shMsg').textContent = L('✓ Αντιγράφηκε!', '✓ Copied!');
+};
+$('shSend').onclick = () => navigator.share({ title: document.title, text: L('Εξάσκηση στο σπίτι', 'Practice at home'), url: $('shUrl').value }).catch(() => {});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shareModal').hidden) closeShare(); });
+(function loadShared() {
+  const m = location.hash.match(/^#s=([A-Za-z0-9_-]+)/); if (!m) return;
+  let d; try { d = JSON.parse(b64d(m[1])); } catch (e) { return; }
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!d || typeof d.t !== 'string') return;
+  if (localStorage.getItem('gk_myText') === null && !isSampleText($('text').value) && $('text').value.trim() && $('text').value !== d.t) localStorage.setItem('gk_myText', $('text').value);
+  $('text').value = d.t.slice(0, 1500);
+  if ([...$('caseMode').options].some(o => o.value === d.c)) $('caseMode').value = d.c;
+  if ([...$('colorMode').options].some(o => o.value === d.col)) $('colorMode').value = d.col;
+  save(); $('text').dispatchEvent(new Event('input')); if (typeof refresh === 'function') refresh(); if (typeof renderDig === 'function') renderDig(); if (typeof renderAdv === 'function') renderAdv();
+  const tab = /^t([1-9]|1[01])$/.test(d.tab) ? d.tab : 't2';
+  setTimeout(() => { showTab(tab); toast(L('📩 Ανοίξατε μια άσκηση από σύνδεσμο. Το δικό σας κείμενο φυλάχτηκε και επανέρχεται από τα Μαθήματα.', '📩 You opened an exercise from a link. Your own text was kept and can be restored from Lessons.'), 6500); }, 50);
+})();
+
+// ===== Αντίγραφο ασφαλείας: όλα τα gk_* του localStorage σε αρχείο .json =====
+function backupSave() {
+  const data = {}; Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => data[k] = localStorage.getItem(k));
+  const file = { app: 'grammata-se-koutakia', version: 1, saved: new Date().toISOString(), data };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }));
+  a.download = 'grammata-antigrafo-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast(L('💾 Το αντίγραφο αποθηκεύτηκε στις Λήψεις.', '💾 The backup was saved to your Downloads.'));
+}
+$('bkFile').onchange = () => {
+  const f = $('bkFile').files[0]; $('bkFile').value = ''; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let j; try { j = JSON.parse(r.result); } catch (e) { j = null; }
+    if (!j || j.app !== 'grammata-se-koutakia' || !j.data || typeof j.data !== 'object') { toast(L('⚠️ Αυτό δεν είναι αρχείο αντιγράφου της εφαρμογής.', '⚠️ This is not a backup file of this app.')); return; }
+    if (!confirm(L('Να αντικατασταθούν τα δεδομένα αυτής της συσκευής με το αντίγραφο της ' + new Date(j.saved).toLocaleDateString('el-GR') + ';', 'Replace the data on this device with the backup from ' + new Date(j.saved).toLocaleDateString('en-GB') + '?'))) return;
+    Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => localStorage.removeItem(k));
+    Object.entries(j.data).forEach(([k, v]) => { if (k.startsWith('gk_') && typeof v === 'string') localStorage.setItem(k, v); });
+    try { sessionStorage.setItem('gk_reloadTab', curTab); } catch (e) {}
+    toast(L('✓ Το αντίγραφο φορτώθηκε. Η σελίδα ξαναφορτώνεται…', '✓ Backup loaded. Reloading…')); setTimeout(() => location.reload(), 1200);
+  };
+  r.readAsText(f);
+};
+document.querySelectorAll('.bkSave').forEach(b => b.onclick = backupSave);
+document.querySelectorAll('.bkLoad').forEach(b => b.onclick = () => $('bkFile').click());
+
 $('wipeBtn').onclick = $('wipeBtnEn').onclick = () => {
   Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => localStorage.removeItem(k));
   $('wipeMsg').textContent = '✓ Όλα τα δεδομένα διαγράφηκαν. Η σελίδα θα ξαναφορτωθεί…';
