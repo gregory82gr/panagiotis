@@ -74,6 +74,8 @@
   #settings [data-only].hideonly { display: none !important; }
   @media (max-width: 600px) { .setmore { margin-left: 0; justify-content: center; } .setx { flex-direction: column; align-items: stretch; gap: 10px; } .setx label { width: 100%; } }
   @media print { .setmore, .setx { display: none !important; } }
+  .setreset { all: unset; box-sizing: border-box; height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13.5px; font-weight: 600; color: var(--pd); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); font-family: inherit; }
+  .setreset:hover { background: var(--tab); } .setreset:focus-visible { outline: 3px solid var(--p); } @media print { .setreset { display: none !important; } }
   .setshare { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; background: #e6f4ea; color: #137333; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1px #b7dfc2; margin-left: auto; font-family: inherit; }
   .setshare:hover { box-shadow: inset 0 0 0 1px #b7dfc2, var(--e1); } .setshare:focus-visible { outline: 3px solid var(--p); }
   .setshare + .setmore { margin-left: 0; }
@@ -976,6 +978,7 @@
       <input type="range" id="boxSize" min="8" max="60" value="18"> <span id="boxSizeVal"></span></label>
     <label>Μέγεθος γραμμάτων:
       <input type="range" id="fontSize" min="30" max="95" value="70"> <span id="fontSizeVal"></span></label>
+    <button type="button" class="setreset" id="sizeReset" title="Αρχικά μεγέθη: κουτάκια 1,8 εκ., γράμματα 70%" aria-label="Αρχικά μεγέθη">↺ Αρχικά</button>
     <label>Χρώματα:
       <select id="colorMode">
         <option value="none">Χωρίς χρώματα</option>
@@ -2767,6 +2770,9 @@
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
+"↺ Αρχικά": "↺ Default",
+"Αρχικά μεγέθη: κουτάκια 1,8 εκ., γράμματα 70%": "Default sizes: boxes 1.8 cm, letters 70%",
+"Αρχικά μεγέθη": "Default sizes",
 "🗣️ Συγκεκριμένη φωνή:": "🗣️ Specific voice:",
 "👩👨 Φωνή:": "👩👨 Voice:",
 "👩 Γυναικεία": "👩 Female",
@@ -3529,6 +3535,11 @@ document.querySelectorAll('.themes button').forEach(b => b.onclick = () => setTh
 setTheme(localStorage.getItem('gk_theme') || 'blue');
 const els = ['text','boxSize','fontSize','caseMode','family','keepPunct','colorMode','strictTonos','slowSpeech','headOn','headToday'];
 
+// Μία φορά: τα μεγέθη που είχαν μεγαλώσει από τα μαθήματα γυρίζουν στα αρχικά
+if (!localStorage.getItem('gk_sizeReset1')) {
+  localStorage.removeItem('gk_boxSize'); localStorage.removeItem('gk_fontSize'); localStorage.removeItem('gk_preLessonBox');
+  localStorage.setItem('gk_sizeReset1', '1');
+}
 // Load saved settings
 els.forEach(id => {
   const v = localStorage.getItem('gk_' + id);
@@ -3994,6 +4005,7 @@ if (matchMedia('(max-width: 600px)').matches) $('bNeurons').checked = false;
 (() => { const st = $('settings'), b = $('setMore'); let o = false; try { o = localStorage.getItem('gk_setOpen') === '1'; } catch (e) {}
   const set = v => { st.classList.toggle('open', v); b.setAttribute('aria-expanded', v); try { localStorage.setItem('gk_setOpen', v ? '1' : '0'); } catch (e) {} };
   set(o); b.onclick = () => set(!st.classList.contains('open')); })();
+$('sizeReset').onclick = () => { $('boxSize').value = 18; $('fontSize').value = 70; localStorage.removeItem('gk_preLessonBox'); refresh(); toast(L('↺ Αρχικά μεγέθη: κουτάκια 1,8 εκ., γράμματα 70%.', '↺ Default sizes: boxes 1.8 cm, letters 70%.')); };
 $('mmenu').onclick = openMenu; $('mback').onclick = closeMenu; $('mclose').onclick = closeMenu;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('msheet').hidden) { closeMenu(); $('mmenu').focus(); } });
 document.querySelectorAll('nav button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => showTab(b.dataset.tab); });
@@ -4216,7 +4228,9 @@ function applyLesson(i, tab) {
     localStorage.setItem('gk_myText', $('text').value);
   $('text').value = L.x;
   if ($('planKid').checked) {
-    $('boxSize').value = L.box;
+    // κρατάμε το μέγεθος που είχατε, για να επανέλθει όταν τελειώσει το μάθημα
+    if (localStorage.getItem('gk_preLessonBox') === null) localStorage.setItem('gk_preLessonBox', $('boxSize').value);
+    $('boxSize').value = L.box > 18 ? Math.round(18 + (L.box - 18) * 0.4) : L.box;
     $('colorMode').value = 'bg';
     $('caseMode').value = 'asis';
   }
@@ -4230,7 +4244,11 @@ function applyLesson(i, tab) {
 }
 function showLessonBanner() {
   document.querySelectorAll('.lessonBanner').forEach(b => b.remove());
-  if (activeLesson === null) return;
+  if (activeLesson === null) {
+    const pb = localStorage.getItem('gk_preLessonBox');
+    if (pb !== null) { localStorage.removeItem('gk_preLessonBox'); $('boxSize').value = pb; refresh(); }
+    return;
+  }
   const L = LESSONS[activeLesson];
   ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11'].forEach(id => {
     const d = document.createElement('div');
