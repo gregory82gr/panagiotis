@@ -331,6 +331,18 @@
   .mixed .box { margin-bottom: -1.5px; border-style: dashed; }
   .biotext { font-size: 17px; line-height: 1.55; max-width: 820px; }
   #help > .biotext, #bio > .biotext, #privacy > .biotext { margin-left: auto; margin-right: auto; }
+  #app > .biotext { margin-left: auto; margin-right: auto; }
+  .apppeople { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0 8px; }
+  .appcard { position: relative; border-radius: 20px; background: var(--tab); box-shadow: inset 0 0 0 1px var(--line); padding: 20px 22px 18px; display: flex; flex-direction: column; }
+  .appico { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: var(--e1); margin-bottom: 12px; }
+  .approle { font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--pd); text-transform: uppercase; }
+  .appname { font-size: 21px; font-weight: 700; color: #1d1b20; margin: 2px 0 8px; }
+  .appcard p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; color: #3c4043; flex: 1; }
+  .applink { align-self: flex-start; font-weight: 600; text-decoration: none; color: var(--pd); background: #fff; border-radius: 18px; padding: 7px 14px; box-shadow: var(--e1); font-size: 14.5px; }
+  .applink:hover { box-shadow: var(--e2); }
+  .appchips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .appchips li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 6px 14px; font-size: 14.5px; font-weight: 500; }
+  .appsign { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: #5f6368; text-align: center; }
   .biohead { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 10px; }
   .biohead > div { flex: 1 1 280px; }
   .photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--head); }
@@ -906,6 +918,7 @@
   <button data-group="info" data-sub="sci" data-tab="vedic">🧮 Βεδικά μαθηματικά</button>
   <button data-group="info" data-sub="guide" data-tab="help">❓ Βοήθεια</button>
   <button data-group="info" data-sub="about" data-tab="bio">👤 Βιογραφικό</button>
+  <button data-group="info" data-sub="about" data-tab="app">🧩 Η εφαρμογή</button>
   <button data-group="info" data-sub="about" data-tab="privacy">🔒 Απόρρητο</button>
 </nav>
 </div>
@@ -2451,6 +2464,72 @@
     </article>
   </section>
 
+  <section id="app">
+    <div class="sheet biotext appabout l-el">
+      <h2>🧩 Σχετικά με την εφαρμογή</h2>
+      <p class="hint">«Γράμματα σε κουτάκια»: ένα δωρεάν εργαλείο για τα πρώτα βήματα στην ανάγνωση, τη γραφή και τους αριθμούς.</p>
+      <div class="apppeople">
+        <div class="appcard">
+          <div class="appico" aria-hidden="true">🎓</div>
+          <div class="approle">Εκπαιδευτική μεθοδολογία</div>
+          <div class="appname">Παναγιώτης Αμανατίδης</div>
+          <p>Η εκπαιδευτική μεθοδολογία της εφαρμογής ανήκει εξ ολοκλήρου στον Παναγιώτη Αμανατίδη, δάσκαλο με περισσότερα από 30 χρόνια στη δημόσια εκπαίδευση. Ο ίδιος τη μετέφερε στον μηχανικό λογισμικού για να γίνει εφαρμογή.</p>
+          <a href="#" class="applink" data-go="bio">👤 Βιογραφικό ➜</a>
+        </div>
+        <div class="appcard">
+          <div class="appico" aria-hidden="true">💻</div>
+          <div class="approle">Σχεδιασμός και ανάπτυξη λογισμικού</div>
+          <div class="appname">Γρηγόρης Αγαθαγγελίδης</div>
+          <p>Ο μηχανικός λογισμικού που πήρε τις αρχιτεκτονικές αποφάσεις και έκανε την υλοποίηση και την αισθητική της εφαρμογής. Σε αυτόν ανήκει και το αποθετήριο στο GitHub όπου φιλοξενείται.</p>
+          <a href="https://github.com/gregory82gr/panagiotis" class="applink" target="_blank" rel="noopener">⌨️ Ο κώδικας στο GitHub ➜</a>
+        </div>
+      </div>
+      <h3>Οι αρχές της εφαρμογής</h3>
+      <ul class="appchips">
+        <li>💚 Μη κερδοσκοπική</li><li>🍪 Χωρίς cookies</li><li>👤 Χωρίς λογαριασμούς</li><li>🚫 Χωρίς διαφημίσεις</li><li>📵 Χωρίς παρακολούθηση</li>
+      </ul>
+      <p>Η εφαρμογή δεν ζητά και δεν κρατά προσωπικά στοιχεία. Ό,τι χρειάζεται για να συνεχίσετε από εκεί που σταματήσατε (το κείμενο, οι ρυθμίσεις και η πρόοδος στα μαθήματα) μένει <b>μόνο στη δική σας συσκευή</b>, στον αποθηκευτικό χώρο του browser (localStorage), και μπορείτε να το σβήσετε όποτε θέλετε. <a href="#" data-go="privacy">🔒 Περισσότερα στο Απόρρητο</a></p>
+      <h3>Τεχνικά στοιχεία</h3>
+      <ul>
+        <li>Μία μόνο σελίδα HTML, χωρίς server και χωρίς εξωτερικές γραμματοσειρές ή υπηρεσίες.</li>
+        <li>Φιλοξενείται στο GitHub Pages. Η εξαγωγή σε PowerPoint γίνεται με τη βιβλιοθήκη <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a>.</li>
+        <li>Ο κώδικας διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</li>
+      </ul>
+      <p class="appsign">© 2026 · Μεθοδολογία: Παναγιώτης Αμανατίδης · Λογισμικό: Γρηγόρης Αγαθαγγελίδης</p>
+    </div>
+    <div class="sheet biotext appabout l-en">
+      <h2>🧩 About the app</h2>
+      <p class="hint">“Letters in boxes”: a free tool for the first steps in reading, writing and numbers in Greek.</p>
+      <div class="apppeople">
+        <div class="appcard">
+          <div class="appico" aria-hidden="true">🎓</div>
+          <div class="approle">Teaching methodology</div>
+          <div class="appname">Panagiotis Amanatidis</div>
+          <p>The teaching methodology belongs entirely to Panagiotis Amanatidis, a primary teacher with more than 30 years in public education. He passed it on to the software engineer, who turned it into this app.</p>
+          <a href="#" class="applink" data-go="bio">👤 About the author ➜</a>
+        </div>
+        <div class="appcard">
+          <div class="appico" aria-hidden="true">💻</div>
+          <div class="approle">Software design and development</div>
+          <div class="appname">Grigoris Agathangelidis</div>
+          <p>The software engineer who made the architectural decisions and was responsible for the implementation and the visual design. He also owns the GitHub repository where the app is hosted.</p>
+          <a href="https://github.com/gregory82gr/panagiotis" class="applink" target="_blank" rel="noopener">⌨️ Source code on GitHub ➜</a>
+        </div>
+      </div>
+      <h3>Our principles</h3>
+      <ul class="appchips">
+        <li>💚 Non-profit</li><li>🍪 No cookies</li><li>👤 No accounts</li><li>🚫 No ads</li><li>📵 No tracking</li>
+      </ul>
+      <p>The app does not ask for or keep any personal data. What it needs so you can carry on where you left off (your text, settings and lesson progress) stays <b>only on your own device</b>, in the browser’s storage (localStorage), and you can delete it at any time. <a href="#" data-go="privacy">🔒 More in Privacy</a></p>
+      <h3>Technical details</h3>
+      <ul>
+        <li>A single HTML page, with no server and no external fonts or services.</li>
+        <li>Hosted on GitHub Pages. PowerPoint export uses the <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> library.</li>
+        <li>The code is released under the <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> licence.</li>
+      </ul>
+      <p class="appsign">© 2026 · Methodology: Panagiotis Amanatidis · Software: Grigoris Agathangelidis</p>
+    </div>
+  </section>
   <section id="privacy">
     <div class="sheet biotext l-en">
       <h2>🔒 Privacy and personal data</h2>
@@ -2559,11 +2638,13 @@
     </div>
   </section>
 </main>
-<footer class="noprint"><img src="panagiotis.jpg?v=2" alt="">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · <a href="#" id="privLink">🔒 Απόρρητο</a></footer>
+<footer class="noprint"><img src="panagiotis.jpg?v=2" alt="">© 2026 Παναγιώτης Αμανατίδης · Διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · <a href="#" id="privLink">🔒 Απόρρητο</a> · <a href="#" id="appLink">🧩 Σχετικά με την εφαρμογή</a></footer>
 
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
+"🧩 Η εφαρμογή": "🧩 The app",
+"🧩 Σχετικά με την εφαρμογή": "🧩 About the app",
 "⚙️ Περισσότερες επιλογές": "⚙️ More options",
 "🧠 Ζωντανός εγκέφαλος: από τη γάτα στη λέξη «γάτα» (και στον αριθμό «3»)": "🧠 Living brain: from a cat to the word «γάτα» (cat), and to the number “3”",
 "Τρισδιάστατο, απλοποιημένο μοντέλο. Δείτε πώς ταξιδεύει η πληροφορία στον εγκέφαλο όταν βλέπουμε κάτι, το αναγνωρίζουμε, το λέμε και το γράφουμε. Σύρετε με το ποντίκι ή το δάχτυλο για να περιστρέψετε τον εγκέφαλο.": "A simplified 3D model. See how information travels through the brain when we see something, recognise it, say it and write it. Drag with the mouse or a finger to rotate the brain.",
@@ -3663,7 +3744,7 @@ function showTab(id) {
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
     if (x.offsetLeft + x.offsetWidth > el.scrollLeft + el.clientWidth - 12 || x.offsetLeft < el.scrollLeft + 12) el.scrollLeft = Math.max(0, x.offsetLeft - 24); };
   reveal(navEl, act); reveal(subs, subs.querySelector('.active'));
-  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'why', 'brain', 'vedic', 'abc', 'alfa'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
+  $('settings').style.display = ['home', 'bio', 'help', 'plan', 'privacy', 'app', 'why', 'brain', 'vedic', 'abc', 'alfa'].includes(id) || /^n\d+$/.test(id) ? 'none' : '';
   if ($('numbar')) $('numbar').style.display = /^n[1-5]$/.test(id) ? 'flex' : 'none';
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   updMenu(g, sub, id, list, vis);
@@ -6001,6 +6082,8 @@ $('whyBtn').onclick = () => { showTab('why'); window.scrollTo(0, 0); };
 
 // Απόρρητο
 $('privLink').onclick = e => { e.preventDefault(); showTab('privacy'); window.scrollTo(0, 0); };
+$('appLink').onclick = e => { e.preventDefault(); showTab('app'); window.scrollTo(0, 0); };
+document.querySelectorAll('#app a[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); showTab(a.dataset.go); window.scrollTo(0, 0); });
 $('wipeBtn').onclick = $('wipeBtnEn').onclick = () => {
   Object.keys(localStorage).filter(k => k.startsWith('gk_')).forEach(k => localStorage.removeItem(k));
   $('wipeMsg').textContent = '✓ Όλα τα δεδομένα διαγράφηκαν. Η σελίδα θα ξαναφορτωθεί…';
