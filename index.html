@@ -614,6 +614,10 @@
   .capw .cl { border-radius: .2em; padding: 0 .06em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .capw.start .cl { background: #d2e3fc; color: #174ea6; box-shadow: inset 0 -3px 0 #1a73e8; }
   .capw.prop .cl { background: #feefc3; color: #8a4b00; box-shadow: inset 0 -3px 0 #f9ab00; }
+  .capw.cap .cl { background: #eceff1; color: #37474f; box-shadow: inset 0 -3px 0 #90a4ae; }
+  .capw.capfix { cursor: pointer; border-radius: .2em; } .capw.capfix:hover { outline: 2px dashed #f9ab00; outline-offset: 2px; } .capw.capfix:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
+  .capw.fixed::after { content: '✎'; position: absolute; right: -.35em; top: -.6em; font-size: .38em; color: #8a4b00; }
+  @media print { .capw.fixed::after { display: none; } .capw.capfix { outline: none !important; } }
   .capw.prop::before { content: '👑'; position: absolute; left: 0; top: -.72em; font-size: .5em; line-height: 1; }
   .capbtn { display: inline; min-height: 0; border: 0; background: transparent; font: inherit; color: inherit; padding: 0 .05em; border-radius: .2em; cursor: pointer; }
   .capbtn:hover { background: var(--tab); }
@@ -644,6 +648,15 @@
   .stchip .pos { display: inline-flex; gap: 3px; }
   .stchip .pos i { width: 11px; height: 11px; border-radius: 50%; background: #dadce0; }
   .stchip .pos i.on { background: #d93025; }
+  .syledit { all: unset; cursor: pointer; margin-left: 8px; width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; opacity: .45; transition: opacity .2s, background .2s; }
+  .sylrow:hover .syledit, .syledit:focus-visible, .syledit.fixed { opacity: 1; } .syledit:hover { background: var(--tab); } .syledit:focus-visible { outline: 3px solid var(--p); }
+  .syledit.fixed { background: #fef7e0; }
+  .syled { border: 2px dashed #f9ab00; border-radius: 14px; padding: 12px; margin: 8px 0; background: #fffdf5; }
+  .syledline { display: flex; align-items: center; flex-wrap: wrap; --box: 12mm; }
+  .sylgap { all: unset; cursor: pointer; width: 18px; height: calc(var(--box) + 10px); display: grid; place-items: center; position: relative; }
+  .sylgap::after { content: ''; width: 3px; height: 60%; border-radius: 2px; background: #dadce0; }
+  .sylgap:hover::after { background: #f9ab00; } .sylgap.on::after { width: 5px; height: 100%; background: #d93025; } .sylgap:focus-visible { outline: 3px solid var(--p); border-radius: 4px; }
+  .syledacts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; } .syledacts .hint { flex-basis: 100%; margin: 0 0 4px; } .syledacts .btn { padding: 7px 14px; }
   .stchip.warn { background: #fef7e0; border-color: #f9ab00; }
   .nbtns { display: inline-flex; gap: 6px; margin-left: calc(var(--box) * 0.3); align-items: center; }
   .nbtns b { font-weight: normal; font-size: 15px; color: #555; margin-right: 4px; }
@@ -989,6 +1002,7 @@
       <label data-only="t4 t5"><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
       <label data-only="t1 t2 t3 t4 t5 t6 t7"><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
       <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
+      <label style="display:none" title="Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet">🗣️ Φωνή: <select id="voiceSel" class="nolang"></select></label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11" title="Εμφανίζεται στην κορυφή κάθε φύλλου">Όνομα μαθητή: <input type="text" id="studentName" placeholder="(κενό = γραμμή για γράψιμο)" style="width:210px;font-size:15px;padding:3px 6px"></label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headOn" checked> Γραμμή «Όνομα / Ημερομηνία» στα φύλλα</label>
       <label data-only="t2 t3 t4 t5 t6 t7 t8 t9 t10 t11"><input type="checkbox" id="headToday"> Σημερινή ημερομηνία</label>
@@ -1271,6 +1285,7 @@
           <b>iPhone/iPad</b>: Settings → Accessibility → Spoken Content → Voices → Greek.</li>
         <li><b>Mac</b>: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Greek (Melina).</li>
         <li>Computer voices read whole words well. Single syllables may sound a little “robotic”, so a teacher’s voice is always best.</li>
+        <li>The app picks the <b>most natural Greek voice</b> on the device by itself (e.g. Edge’s “Natural” voices or Chrome’s Google voice). Offline it switches to a local voice automatically. If there are several voices, you can choose another in “⚙️ More settings → 🗣️ Voice” (☁ = needs internet).</li>
       </ul>
 
       <h3 id="en-h-t1">1. Text</h3>
@@ -1309,6 +1324,7 @@
         <li>With “all” and “random” you can tick <b>“Colour in empty boxes”</b>, so each empty box shows which kind of letter is expected: pink for a vowel, light blue for a consonant. The colours print too.</li>
         <li>With random letters, the <b>Hide other letters</b> button makes a new version.</li>
         <li>Filling in and checking work as in tab 4.</li>
+        <li><b>Keyboard</b>: after each letter the cursor moves to the next box. <b>Backspace</b> erases and goes back, <b>← →</b> move, <b>Home / End</b> jump to the start / end of the word. <b>Pasting</b> spreads the letters over the boxes. The same works in tab 4.</li>
       </ul>
 
       <h3 id="en-h-t6">6. Vowel pairs</h3>
@@ -1351,6 +1367,7 @@
         <li><b>👑 Add a crown</b>: the whole text is written in lower case. The learner taps the words that need a capital, then “✔ Check”.</li>
         <li><b>🃏 Cards</b>: pairs of a name and an ordinary word (Μαρία and κορίτσι “girl”, Αθήνα and πόλη “city”…) to cut out and sort.</li>
         <li>This tab always shows the letters as typed, whatever the “Letters” setting. The app treats any word with a capital that is not at the start of a sentence as a name.</li>
+        <li><b>Teacher correction</b>: in “👀 See”, click a capitalised word to add or remove its crown 👑, e.g. for acronyms or titles. The app remembers it. “↺ Reset automatic crowns” clears your corrections.</li>
       </ul>
 
       <h3 id="en-h-t10">10. Syllables</h3>
@@ -1358,6 +1375,7 @@
         <li>Each word is split into syllables in alternating colours, and next to it you see how many claps (👏) it needs. Tap a syllable to hear it.</li>
         <li>The split follows Greek school grammar: vowel pairs stay together, consonants go to the next syllable when a Greek word can start with them (ά-στρο, but άν-θρω-πος, αγ-γού-ρι), and an unstressed «ι» before a vowel joins it (παι-διά). A few words have two accepted splits.</li>
         <li><b>✏️ How many syllables?</b>: the learner hears the word, claps and taps the number. Each word appears once.</li>
+        <li><b>Teacher correction</b>: syllables follow the Greek school-grammar rule. For learned or compound words, or vowels said separately (e.g. βι-ο-λο-γί-α), press ✂️ next to the word, click between letters to add or remove a break and press “✓ Save”. The correction applies to that word everywhere.</li>
       </ul>
 
       <h3 id="en-h-t11">11. The stress mark</h3>
@@ -1492,6 +1510,7 @@
           <b>iPhone/iPad</b>: Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά.</li>
         <li><b>Mac</b>: Ρυθμίσεις συστήματος → Προσβασιμότητα → Εκφωνημένο περιεχόμενο → Φωνή συστήματος → Διαχείριση φωνών → Ελληνικά (Melina).</li>
         <li>Οι μηχανικές φωνές διαβάζουν καλά ολόκληρες λέξεις. Μεμονωμένες συλλαβές μπορεί να ακουστούν λίγο «ρομποτικά», οπότε η φωνή του εκπαιδευτικού μένει πάντα η καλύτερη.</li>
+        <li>Η εφαρμογή διαλέγει μόνη της την <b>πιο φυσική ελληνική φωνή</b> που έχει η συσκευή (π.χ. τις «Natural» φωνές του Edge ή τη φωνή Google του Chrome). Χωρίς internet περνά αυτόματα σε τοπική φωνή. Αν υπάρχουν πολλές φωνές, μπορείτε να διαλέξετε άλλη στο «⚙️ Περισσότερες ρυθμίσεις → 🗣️ Φωνή» (☁ = χρειάζεται internet).</li>
       </ul>
 
       <h3 id="h-t1">1. Κείμενο</h3>
@@ -1540,6 +1559,7 @@
         <li>Στα «όλα» και «τυχαία» μπορείτε να τσεκάρετε <b>«Χρώμα στα άδεια κουτάκια»</b>. Έτσι κάθε άδειο κουτάκι δείχνει τι γράμμα περιμένουμε: ροζ για φωνήεν, γαλάζιο για σύμφωνο. Τα χρώματα βγαίνουν και στην εκτύπωση.</li>
         <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
         <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
+        <li><b>Πληκτρολόγιο</b>: μετά από κάθε γράμμα ο κέρσορας πάει στο επόμενο κουτάκι. Το <b>Backspace</b> σβήνει και γυρίζει πίσω, τα <b>βελάκια ← →</b> μετακινούν, το <b>Home / End</b> πάει στην αρχή / στο τέλος της λέξης. Με <b>επικόλληση</b> τα γράμματα μοιράζονται στα κουτάκια. Ισχύει και για την καρτέλα 4.</li>
       </ul>
 
       <h3 id="h-t6">6. Δίφθογγοι</h3>
@@ -1582,6 +1602,7 @@
         <li><b>👑 Βάλε κορώνα</b>: όλο το κείμενο γράφεται με μικρά. Το παιδί πατάει τις λέξεις που θέλουν κεφαλαίο και μετά «✔ Έλεγχος».</li>
         <li><b>🃏 Κάρτες</b>: ζευγάρια κύριου και κοινού ονόματος (Μαρία και κορίτσι, Αθήνα και πόλη…) για κόψιμο και ταξινόμηση.</li>
         <li>Η καρτέλα δείχνει πάντα τα γράμματα όπως τα γράψατε, ανεξάρτητα από τη ρύθμιση «Γράμματα». Η εφαρμογή καταλαβαίνει ως κύριο όνομα κάθε λέξη με κεφαλαίο που δεν είναι στην αρχή πρότασης.</li>
+        <li><b>Διόρθωση από τον δάσκαλο</b>: στο «👀 Δες», πατήστε μια λέξη με κεφαλαίο για να της βάλετε ή να της βγάλετε την κορώνα 👑, π.χ. σε ακρωνύμια (ΟΗΕ) ή τίτλους (ο Πρόεδρος). Η εφαρμογή το θυμάται. Το «↺ Επαναφορά αυτόματων κορωνών» σβήνει τις διορθώσεις.</li>
       </ul>
 
       <h3 id="h-t10">10. Συλλαβές</h3>
@@ -1589,6 +1610,7 @@
         <li>Κάθε λέξη χωρίζεται σε συλλαβές με εναλλασσόμενα χρώματα, και δίπλα φαίνεται πόσα παλαμάκια (👏) χρειάζονται. Πατώντας μια συλλαβή, την ακούτε.</li>
         <li>Ο χωρισμός ακολουθεί τους κανόνες της σχολικής γραμματικής: οι δίφθογγοι μένουν μαζί, τα σύμφωνα πάνε στην επόμενη συλλαβή όταν με αυτά αρχίζει ελληνική λέξη (ά-στρο, αλλά άν-θρω-πος, αγ-γού-ρι), και το άτονο «ι» πριν από φωνήεν ενώνεται μαζί του (παι-διά). Σε λίγες λέξεις υπάρχουν δύο αποδεκτοί χωρισμοί.</li>
         <li><b>✏️ Πόσες συλλαβές;</b>: το παιδί ακούει τη λέξη, χτυπάει παλαμάκια και πατάει τον αριθμό. Κάθε λέξη εμφανίζεται μία φορά.</li>
+        <li><b>Διόρθωση από τον δάσκαλο</b>: ο συλλαβισμός ακολουθεί τον κανόνα της σχολικής γραμματικής (π.χ. ει-σπράτ-τω, γιατί λέξη μπορεί να αρχίζει από «σπ»). Για λόγιες ή σύνθετες λέξεις ή για χασμωδία (π.χ. βι-ο-λο-γί-α), πατήστε το ✂️ δίπλα στη λέξη, πατήστε ανάμεσα στα γράμματα για να βάλετε ή να βγάλετε κόψιμο και «✓ Αποθήκευση». Η διόρθωση ισχύει παντού για αυτή τη λέξη.</li>
       </ul>
 
       <h3 id="h-t11">11. Ο τόνος</h3>
@@ -2744,6 +2766,8 @@
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
+"🗣️ Φωνή:": "🗣️ Voice:",
+"Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet": "The app picks the most natural Greek voice by itself. ☁ = needs internet",
 "📲 Εγκατάσταση ως εφαρμογή": "📲 Install as an app",
 "Λειτουργεί και χωρίς internet.": "It also works without internet.",
 "🔗 Σύνδεσμος για το σπίτι": "🔗 Link for home practice",
@@ -3584,11 +3608,37 @@ function updateHeads() {
 // ===== Ήχος (ελληνική φωνή του browser) =====
 // Μιλάμε ΜΟΝΟ με ελληνική φωνή. Αν η συσκευή δεν έχει, δεν μιλάμε με ξένη προφορά, εξηγούμε τι να κάνει ο χρήστης.
 let greekVoice = null;
+// Βαθμολογία φωνής: οι «φυσικές» νευρωνικές φωνές (Edge Natural/Online, Google, Apple Enhanced/Premium) ακούγονται
+// πολύ καλύτερα από τις παλιές τοπικές (SAPI). Οι διαδικτυακές θέλουν internet, οπότε χωρίς σύνδεση προτιμάμε τοπικές.
+let greekVoices = [], badVoices = new Set();
+function voiceScore(v) {
+  const n = v.name, on = navigator.onLine !== false;
+  let sc = 0;
+  if (/natural/i.test(n)) sc += 50;
+  if (/premium|enhanced|neural|siri/i.test(n)) sc += 40;
+  if (/google/i.test(n)) sc += 30;
+  if (/online/i.test(n)) sc += 20;
+  if (!v.localService) sc += on ? 5 : -100;
+  if (/desktop|espeak|compact/i.test(n)) sc -= 20;
+  if (/^el[-_]GR$/i.test(v.lang)) sc += 2;
+  if (badVoices.has(v.name)) sc -= 200;
+  return sc;
+}
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
-  const vs = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang));
-  // προτιμάμε «φυσικές» φωνές (π.χ. Microsoft Athina/Nestoras Online, Google)
-  greekVoice = vs.find(v => /natural|online|google/i.test(v.name)) || vs[0] || null;
+  greekVoices = speechSynthesis.getVoices().filter(v => /^el([-_]|$)/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+  const want = localStorage.getItem('gk_voice');
+  greekVoice = (want && greekVoices.find(v => v.name === want && !badVoices.has(v.name))) || greekVoices[0] || null;
+  fillVoiceSelect();
+}
+function fillVoiceSelect() {
+  const sel = document.getElementById('voiceSel'); if (!sel) return;
+  const want = localStorage.getItem('gk_voice') || '';
+  sel.innerHTML = '';
+  const auto = document.createElement('option'); auto.value = ''; auto.textContent = (EN ? 'Automatic' : 'Αυτόματα') + (greekVoices[0] ? ' (' + greekVoices[0].name.replace(/^Microsoft |\s*-.*$| Online \(Natural\)/g, '') + ')' : ''); sel.appendChild(auto);
+  greekVoices.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + (v.localService ? '' : ' ☁'); sel.appendChild(o); });
+  sel.value = greekVoices.some(v => v.name === want) ? want : '';
+  sel.closest('label').style.display = greekVoices.length > 1 ? '' : 'none';
 }
 function voicesReady() {
   return new Promise(res => {
@@ -3598,7 +3648,8 @@ function voicesReady() {
     speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); res(); }, { once: true });
   });
 }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; window.addEventListener('online', pickVoice); window.addEventListener('offline', pickVoice); }
+document.getElementById('voiceSel').onchange = e => { if (e.target.value) localStorage.setItem('gk_voice', e.target.value); else localStorage.removeItem('gk_voice'); badVoices.clear(); pickVoice(); speak(EN ? 'γεια σου' : 'Γεια σου!'); };
 function toast(msg, ms) {
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
@@ -3629,7 +3680,11 @@ async function speak(text, btn) {
   u.lang = greekVoice.lang;
   u.voice = greekVoice;
   u.rate = $('slowSpeech').checked ? 0.6 : 0.95;
-  if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+  if (btn) { btn.classList.add('on'); u.onend = () => btn.classList.remove('on'); }
+  // αν μια διαδικτυακή φωνή αποτύχει (π.χ. χωρίς internet), ξαναδοκιμάζουμε με την επόμενη καλύτερη
+  u.onerror = ev => { if (btn) btn.classList.remove('on');
+    if (ev.error === 'interrupted' || ev.error === 'canceled') return;
+    if (u.voice && !u.voice.localService && !u._retry) { badVoices.add(u.voice.name); pickVoice(); if (greekVoice && greekVoice !== u.voice) { const r = new SpeechSynthesisUtterance(u.text); r._retry = 1; r.voice = greekVoice; r.lang = greekVoice.lang; r.rate = u.rate; speechSynthesis.speak(r); } } };
   speechSynthesis.speak(u);
 }
 function speakBtn(text) {
@@ -3744,6 +3799,7 @@ const norm = x => {
 function check(inp) {
   inp.classList.remove('ok', 'bad');
   if (inp.value) inp.classList.add(norm(inp.value) === norm(inp.dataset.answer) ? 'ok' : 'bad');
+  if (inp.value && inp.classList.contains('bad')) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
 }
 $('strictTonos').addEventListener('change', () => { save(); document.querySelectorAll('.box input').forEach(check); });
 document.addEventListener('input', e => {
@@ -3761,13 +3817,39 @@ document.addEventListener('input', e => {
     if (next) next.focus();
   }
 });
+// Πληκτρολόγιο στα κουτάκια: Backspace σβήνει και γυρίζει πίσω, βελάκια/Home/End για μετακίνηση, Delete σβήνει
+const isBoxIn = el => el && el.dataset && el.dataset.answer !== undefined;
+const boxInputs = inp => Array.from(inp.closest('section').querySelectorAll('.box input'));
 document.addEventListener('keydown', e => {
   const inp = e.target;
-  if (e.key !== 'Backspace' || !inp.dataset || inp.dataset.answer === undefined || inp.value) return;
-  const all = Array.from(inp.closest('section').querySelectorAll('.box input'));
-  const prev = all[all.indexOf(inp) - 1];
-  if (prev) { prev.focus(); e.preventDefault(); }
+  if (!isBoxIn(inp) || e.isComposing) return;
+  const all = boxInputs(inp), i = all.indexOf(inp), go = j => { const t = all[j]; if (t) { t.focus(); t.select(); } };
+  const rowIns = Array.from(inp.closest('.word').querySelectorAll('.box input'));
+  if (e.key === 'Backspace') {
+    if (inp.value) { inp.value = ''; check(inp); e.preventDefault(); return; }
+    const prev = all[i - 1]; if (prev) { prev.value = ''; check(prev); prev.focus(); } e.preventDefault();
+  } else if (e.key === 'Delete') { inp.value = ''; check(inp); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
+  else if (e.key === 'Home') { go(all.indexOf(rowIns[0])); e.preventDefault(); }
+  else if (e.key === 'End') { go(all.indexOf(rowIns[rowIns.length - 1])); e.preventDefault(); }
 });
+// Επικόλληση: τα γράμματα μοιράζονται στα επόμενα κουτάκια της ίδιας λέξης
+document.addEventListener('paste', e => {
+  const inp = e.target; if (!isBoxIn(inp)) return;
+  const txt = (e.clipboardData || window.clipboardData).getData('text').normalize('NFC').replace(/[^\p{L}\p{M}]/gu, '');
+  if (!txt) return; e.preventDefault();
+  const rowIns = Array.from(inp.closest('.word').querySelectorAll('.box input'));
+  const g = letters(txt); let k = rowIns.indexOf(inp);
+  g.forEach(ch => { const t = rowIns[k++]; if (t) { t.value = ch; check(t); } });
+  const nx = rowIns[Math.min(k, rowIns.length - 1)]; if (nx) nx.focus();
+});
+// Προσβασιμότητα: ετικέτα σε κάθε κουτάκι και ανακοίνωση σωστού/λάθους στους αναγνώστες οθόνης
+function labelBoxInputs(root) {
+  (root || document).querySelectorAll('.word').forEach(w => { const ins = w.querySelectorAll('.box input'); ins.forEach((x, j) => {
+    x.setAttribute('aria-label', L(`Γράμμα ${j + 1} από ${ins.length}`, `Letter ${j + 1} of ${ins.length}`)); x.setAttribute('lang', 'el'); x.setAttribute('autocapitalize', 'off'); }); });
+}
+new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.('.box input') || n.querySelector?.('.box input'))))) labelBoxInputs(); }).observe(document.body, { childList: true, subtree: true });
 
 function renderUnscramble() {
   const box = $('unscramble'); box.innerHTML = '';
@@ -5195,8 +5277,13 @@ function capInfo() {
   const key = w => noTonos(w.toLocaleLowerCase('el'));
   const proper = new Set(words.filter(x => x.cap && !x.startPos && !(x.w.length > 1 && x.w === x.w.toLocaleUpperCase('el'))).map(x => key(x.w)));
   words.forEach(x => { x.kind = !x.cap ? '' : proper.has(key(x.w)) ? 'prop' : x.startPos ? 'start' : 'prop'; });
+  // διόρθωση του δασκάλου: κορώνα ναι/όχι για συγκεκριμένη λέξη (π.χ. ακρωνύμια, τίτλοι)
+  const fix = capFix();
+  words.forEach(x => { const f = fix[key(x.w)]; if (!x.cap || !f) return; x.fixed = true;
+    if (f === 'prop') x.kind = 'prop'; else if (x.kind === 'prop') x.kind = x.startPos ? 'start' : 'cap'; });
   return { S, words };
 }
+function capFix() { try { return JSON.parse(localStorage.getItem('gk_capfix') || '{}'); } catch (e) { return {}; } }
 function capWordEl(w, kind) {
   const s = document.createElement('span'); s.className = 'capw' + (kind ? ' ' + kind : '');
   const L = letters(w);
@@ -5230,8 +5317,14 @@ function renderT9() {
     S.forEach(ts => out.appendChild(sentRow(ts, t => {
       if (t.s) return document.createTextNode(' ');
       if (t.p) return document.createTextNode(t.p);
-      const x = byTok.get(t); return capWordEl(t.w, x ? x.kind : '');
+      const x = byTok.get(t), el = capWordEl(t.w, x ? x.kind : '');
+      if (x && x.cap) { el.classList.add('capfix'); if (x.fixed) el.classList.add('fixed'); el.tabIndex = 0; el.setAttribute('role', 'button');
+        el.title = L('Πατήστε για να βάλετε ή να βγάλετε την κορώνα 👑', 'Click to add or remove the crown 👑');
+        const tog = () => { const f = capFix(), k = noTonos(x.w.toLocaleLowerCase('el')); f[k] = x.kind === 'prop' ? 'no' : 'prop'; localStorage.setItem('gk_capfix', JSON.stringify(f)); renderT9(); };
+        el.onclick = tog; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }; }
+      return el;
     })));
+    if (Object.keys(capFix()).length) { const r = document.createElement('p'); r.className = 'noprint'; r.innerHTML = '<button type="button" class="btn outline" style="padding:6px 12px">↺ ' + L('Επαναφορά αυτόματων κορωνών', 'Reset automatic crowns') + '</button>'; r.firstChild.onclick = () => { localStorage.removeItem('gk_capfix'); renderT9(); }; out.appendChild(r); }
     const pr = [...new Set(words.filter(x => x.kind === 'prop').map(x => x.w))];
     advSetHint('t9', `Κεφαλαία στην αρχή πρότασης: <b>${words.filter(x => x.kind === 'start').length}</b> · Κύρια ονόματα: <b>${pr.length}</b>` + (pr.length ? ' (' + pr.map(w => w.replace(/[<&]/g, '')).join(', ') + ')' : ''));
     return;
@@ -5284,7 +5377,14 @@ function sylUnits(word) {
   }
   return { info, U };
 }
+function sylFix() { try { return JSON.parse(localStorage.getItem('gk_sylfix') || '{}'); } catch (e) { return {}; } }
+const sylKey = w => noTonos(w.toLocaleLowerCase('el'));
 function syllabify(word) {
+  const f = sylFix()[sylKey(word)];
+  if (f) { const L = letters(word), out = []; let from = 0; [...f, L.length].forEach(to => { if (to > from && to <= L.length) { out.push(L.slice(from, to).join('')); from = to; } }); if (from === L.length) return out; }
+  return syllabifyAuto(word);
+}
+function syllabifyAuto(word) {
   const { info, U } = sylUnits(word), nuc = [];
   let merge = false;
   U.forEach((u, j) => {
@@ -5328,7 +5428,13 @@ function renderT10() {
     W.forEach(w => {
       const s = syllabify(w), row = document.createElement('div'); row.className = 'word sylrow';
       row.appendChild(speakBtn(w)); s.forEach((x, k) => row.appendChild(sylBand(x, k)));
-      row.appendChild(clapChip(s.length)); out.appendChild(row);
+      row.appendChild(clapChip(s.length));
+      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'syledit noprint'; ed.textContent = '✂️';
+      const fixed = !!sylFix()[sylKey(w)]; if (fixed) ed.classList.add('fixed');
+      ed.title = L('Διόρθωση συλλαβισμού', 'Correct the syllables') + (fixed ? L(' (διορθωμένο)', ' (corrected)') : '');
+      ed.setAttribute('aria-label', ed.title + ': ' + w);
+      ed.onclick = () => sylEditor(row, w); row.appendChild(ed);
+      out.appendChild(row);
     });
     advSetHint('t10', 'Κάθε συλλαβή έχει δικό της χρώμα. Πατήστε μια συλλαβή για να την ακούσετε. Χτυπάμε παλαμάκια σε κάθε συλλαβή.');
     return;
@@ -5357,6 +5463,33 @@ function renderT10() {
     body.appendChild(nb); t.appendChild(body); out.appendChild(t);
   });
   advSetHint('t10', 'Το παιδί ακούει τη λέξη, χτυπάει παλαμάκια και πατάει τον αριθμό. Όταν βρει τη σωστή απάντηση, οι συλλαβές χρωματίζονται. Στο χαρτί κυκλώνει τον αριθμό.');
+}
+
+// Διόρθωση συλλαβισμού από τον δάσκαλο: πατάμε ανάμεσα στα γράμματα για να βάλουμε ή να βγάλουμε κόψιμο
+function sylEditor(row, w) {
+  const Ls = letters(w); let cuts = []; let p = 0; syllabify(w).forEach(x => { p += letters(x).length; if (p < Ls.length) cuts.push(p); });
+  const ed = document.createElement('div'); ed.className = 'syled';
+  const draw = () => {
+    ed.innerHTML = '';
+    const line = document.createElement('div'); line.className = 'syledline';
+    Ls.forEach((ch, i) => {
+      if (i) { const g = document.createElement('button'); g.type = 'button'; g.className = 'sylgap' + (cuts.includes(i) ? ' on' : '');
+        g.setAttribute('aria-label', L('Κόψιμο ανάμεσα στο ', 'Break between ') + Ls[i - 1] + L(' και στο ', ' and ') + ch); g.setAttribute('aria-pressed', cuts.includes(i));
+        g.onclick = () => { cuts = cuts.includes(i) ? cuts.filter(x => x !== i) : [...cuts, i].sort((a, b) => a - b); draw(); ed.querySelectorAll('.sylgap')[i - 1].focus(); };
+        line.appendChild(g); }
+      const b = makeBox(ch); line.appendChild(b);
+    });
+    ed.appendChild(line);
+    const prev = []; let f = 0; [...cuts, Ls.length].forEach(t => { prev.push(Ls.slice(f, t).join('')); f = t; });
+    const acts = document.createElement('div'); acts.className = 'syledacts';
+    acts.innerHTML = `<span class="hint">${L('Πατήστε ανάμεσα στα γράμματα:', 'Click between the letters:')} <b>${prev.join(' - ')}</b></span>`;
+    const mk = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; b.onclick = fn; acts.appendChild(b); };
+    mk(L('✓ Αποθήκευση', '✓ Save'), '', () => { const fx = sylFix(); fx[sylKey(w)] = cuts; localStorage.setItem('gk_sylfix', JSON.stringify(fx)); renderT10(); });
+    mk(L('↺ Αυτόματα', '↺ Automatic'), 'outline', () => { const fx = sylFix(); delete fx[sylKey(w)]; localStorage.setItem('gk_sylfix', JSON.stringify(fx)); renderT10(); });
+    mk(L('Άκυρο', 'Cancel'), 'outline', () => renderT10());
+    ed.appendChild(acts);
+  };
+  draw(); row.replaceWith(ed); ed.querySelector('.sylgap')?.focus();
 }
 
 // --- Καρτέλα 11: ο τόνος ---
