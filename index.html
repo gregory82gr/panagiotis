@@ -3959,6 +3959,7 @@ function showTab(id) {
   if (id === 'plan' && typeof renderPlan === 'function' && typeof LESSONS !== 'undefined') renderPlan();
   updMenu(g, sub, id, list, vis);
   fitBoxes();
+  syncUrl(id);
 }
 // Κινητό: κουμπί-μενού με όλες τις υποενότητες και καρτέλες της ενότητας
 const tabVisible = b => !b.classList.contains(EN ? 'l-el' : 'l-en');
@@ -3994,6 +3995,51 @@ if (matchMedia('(max-width: 600px)').matches) $('bNeurons').checked = false;
 $('sizeReset').onclick = () => { $('boxSize').value = 18; $('fontSize').value = 70; localStorage.removeItem('gk_preLessonBox'); refresh(); toast(L('↺ Αρχικά μεγέθη: κουτάκια 1,8 εκ., γράμματα 70%.', '↺ Default sizes: boxes 1.8 cm, letters 70%.')); };
 $('mmenu').onclick = openMenu; $('mback').onclick = closeMenu; $('mclose').onclick = closeMenu;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('msheet').hidden) { closeMenu(); $('mmenu').focus(); } });
+// ===== Διαδρομές: κάθε σελίδα έχει δικό της σύνδεσμο, π.χ. #/words/basics/text =====
+// Τα id των καρτελών (t1, alfa, n8…) δεν αλλάζουν ποτέ· εδώ αντιστοιχίζονται μόνο σε αναγνώσιμα ονόματα.
+const GROUP_SLUG = { words: 'words', num: 'numbers', info: 'info' };
+const SUB_SLUG = { basic: 'basics', ex: 'exercises', dig: 'pairs', adv: 'advanced', plan: 'lessons',
+  intro: 'intro', games: 'games', ops: 'operations', vedic: 'vedic', nplan: 'lessons',
+  sci: 'science', guide: 'guide', about: 'about' };
+const TAB_SLUG = { t1: 'text', t2: 'boxes', t3: 'cut-out', abc: 'greek-alphabet', alfa: 'alphabet',
+  t4: 'find-the-word', t5: 'fill-in', t6: 'diphthongs', t7: 'consonant-pairs',
+  t8: 'punctuation', t9: 'capitals', t10: 'syllables', t11: 'accent', plan: 'plan',
+  n1: 'number', n5: 'cards', n2: 'quick-look', n3: 'number-line', n4: 'which-is-more',
+  n8: 'addition', n9: 'subtraction', n10: 'multiplication', n11: 'division',
+  n12: 'vertically-crosswise', n13: 'near-10-and-100', n14: 'quick-tricks', n6: 'plan',
+  brain: 'brain', why: 'why-boxes', n7: 'why-numbers', vedic: 'vedic-maths',
+  help: 'help', bio: 'bio', app: 'app', privacy: 'privacy' };
+const routeOf = id => { const b = document.querySelector('nav button[data-tab="' + id + '"]');
+  return b ? [GROUP_SLUG[b.dataset.group], SUB_SLUG[b.dataset.sub], TAB_SLUG[id]].join('/') : ''; };
+// Από το hash (#/λέξεις/…) στο id της καρτέλας· δέχεται και μισές διαδρομές (#/words, #/words/basics).
+function tabFromHash(h) {
+  const parts = (h || '').replace(/^#\/?/, '').split(/[?&]/)[0].split('/').filter(Boolean).map(x => decodeURIComponent(x).toLowerCase());
+  if (!parts.length) return 'home';
+  const g = Object.keys(GROUP_SLUG).find(k => GROUP_SLUG[k] === parts[0]); if (!g) return null;
+  let tabs = tabsOf(g);
+  if (parts[1]) { tabs = tabs.filter(b => SUB_SLUG[b.dataset.sub] === parts[1]); if (!tabs.length) return null; }
+  if (parts[2]) { tabs = tabs.filter(b => TAB_SLUG[b.dataset.tab] === parts[2]); if (!tabs.length) return null; }
+  let id = (tabs.find(tabVisible) || tabs[0]).dataset.tab;
+  if (id === 'alfa' && EN) id = 'abc'; else if (id === 'abc' && !EN) id = 'alfa';
+  return id;
+}
+let routerOn = false;
+function syncUrl(id, replace) {
+  if (!routerOn) return;
+  const r = id === 'home' ? '' : routeOf(id), url = location.pathname + location.search + (r ? '#/' + r : '');
+  if (location.pathname + location.search + location.hash === url) return;
+  // Πραγματικά βήματα στο ιστορικό (κουμπί Πίσω), εκτός αν το τρέχον hash δεν είναι διαδρομή.
+  const h = location.hash;
+  if (!replace && (h === '' || h === '#' || h.startsWith('#/'))) history.pushState(null, '', url); else history.replaceState(null, '', url);
+}
+function routeFromUrl() {
+  if (/^#[sz]=|[?&][sz]=/.test(location.hash)) { if (routerOn) loadShared(); return; } // σύνδεσμος με κείμενο
+  const id = tabFromHash(location.hash);
+  if (id === null) { history.replaceState(null, '', location.pathname + location.search); if (curTab !== 'home') showTab('home'); return; }
+  if (id !== curTab) { showTab(id); window.scrollTo(0, 0); }
+}
+window.addEventListener('popstate', routeFromUrl);
+window.addEventListener('hashchange', routeFromUrl);
 document.querySelectorAll('nav button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => showTab(b.dataset.tab); });
 document.querySelectorAll('.groups button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => {
   const g = b.dataset.group;
@@ -6372,15 +6418,15 @@ const b64u8 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); return Uint8Ar
 const pipeBytes = async (by, stream) => new Uint8Array(await new Response(new Blob([by]).stream().pipeThrough(stream)).arrayBuffer());
 async function shareUrl() {
   const d = { v: 1, t: $('text').value.slice(0, 1500), tab: curTab, c: $('caseMode').value, col: $('colorMode').value };
-  const json = JSON.stringify(d), base = location.href.split('#')[0];
+  const json = JSON.stringify(d), r = routeOf(curTab), base = location.href.split('#')[0] + '#/' + (r ? r + '?' : '');
   if (typeof CompressionStream === 'function') {
     try {
       const z = u8b64(await pipeBytes(new TextEncoder().encode(json), new CompressionStream('deflate-raw')));
       const plain = b64e(json);
-      return base + (z.length < plain.length ? '#z=' + z : '#s=' + plain);
+      return base + (z.length < plain.length ? 'z=' + z : 's=' + plain);
     } catch (e) {}
   }
-  return base + '#s=' + b64e(json);
+  return base + 's=' + b64e(json);
 }
 async function openShare() {
   if (!$('text').value.trim()) { toast(L('Γράψτε πρώτα ένα κείμενο στην καρτέλα «Κείμενο».', 'First type a text in the “Text” tab.')); return; }
@@ -6397,22 +6443,24 @@ $('shCopy').onclick = async () => {
 };
 $('shSend').onclick = () => navigator.share({ title: document.title, text: L('Εξάσκηση στο σπίτι', 'Practice at home'), url: $('shUrl').value }).catch(() => {});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shareModal').hidden) closeShare(); });
-(async function loadShared() {
-  const m = location.hash.match(/^#([sz])=([A-Za-z0-9_-]+)/); if (!m) return;
+async function loadShared() {
+  // Μορφές: #/words/basics/boxes?z=…  και οι παλιές #z=… / #s=…
+  const m = location.hash.match(/(?:^#|[?&])([sz])=([A-Za-z0-9_-]+)/); if (!m) return;
   let d;
   try {
     d = JSON.parse(m[1] === 's' ? b64d(m[2]) : new TextDecoder().decode(await pipeBytes(b64u8(m[2]), new DecompressionStream('deflate-raw'))));
   } catch (e) { return; }
-  history.replaceState(null, '', location.pathname + location.search);
-  if (!d || typeof d.t !== 'string') return;
+  if (!d || typeof d.t !== 'string') { history.replaceState(null, '', location.pathname + location.search); return; }
+  const tab = /^t([1-9]|1[01])$/.test(d.tab) ? d.tab : 't2';
+  history.replaceState(null, '', location.pathname + location.search + '#/' + routeOf(tab));
   if (localStorage.getItem('gk_myText') === null && !isSampleText($('text').value) && $('text').value.trim() && $('text').value !== d.t) localStorage.setItem('gk_myText', $('text').value);
   $('text').value = d.t.slice(0, 1500);
   if ([...$('caseMode').options].some(o => o.value === d.c)) $('caseMode').value = d.c;
   if ([...$('colorMode').options].some(o => o.value === d.col)) $('colorMode').value = d.col;
   save(); $('text').dispatchEvent(new Event('input')); if (typeof refresh === 'function') refresh(); if (typeof renderDig === 'function') renderDig(); if (typeof renderAdv === 'function') renderAdv();
-  const tab = /^t([1-9]|1[01])$/.test(d.tab) ? d.tab : 't2';
   setTimeout(() => { showTab(tab); toast(L('📩 Ανοίξατε μια άσκηση από σύνδεσμο. Το δικό σας κείμενο φυλάχτηκε και επανέρχεται από τα Μαθήματα.', '📩 You opened an exercise from a link. Your own text was kept and can be restored from Lessons.'), 6500); }, 50);
-})();
+}
+loadShared();
 
 // ===== Αντίγραφο ασφαλείας: όλα τα gk_* του localStorage σε αρχείο .json =====
 function backupSave() {
@@ -6518,6 +6566,11 @@ document.querySelectorAll('.langsw button').forEach(b => { b.classList.toggle('o
 { const t = sessionStorage.getItem('gk_reloadTab'), y = +sessionStorage.getItem('gk_reloadY') || 0;
   sessionStorage.removeItem('gk_reloadTab'); sessionStorage.removeItem('gk_reloadY');
   if (t && document.getElementById(t) && t !== 'home') { showTab(t); setTimeout(() => window.scrollTo(0, y), 60); } }
+// Άνοιγμα από σύνδεσμο σελίδας (#/…): πηγαίνει κατευθείαν εκεί. Η διαδρομή του URL κερδίζει.
+// (Χωρίς hash κρατάμε τη σελίδα που ίσως επανήλθε μετά από αλλαγή γλώσσας.)
+if (location.hash.length > 1) routeFromUrl();
+routerOn = true;
+if (!/^#[sz]=|[?&][sz]=/.test(location.hash)) syncUrl(curTab, true);
 </script>
 </body>
 </html>
