@@ -963,6 +963,16 @@
   #qrPrint .qimg svg { width: 100%; height: 100%; }
   #qrPrint .qtxt { font-size: 13pt; font-style: italic; color: #444; }
   #qrPrint .qsig { font-size: 9pt; color: #777; margin-top: 4mm; }
+
+  /* ===== Σύρσιμο γραμμάτων στο «Βρες τη λέξη» ===== */
+  #unscramble .task .stack > .word:first-child .box { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .12s, opacity .2s, box-shadow .12s; }
+  #unscramble .task .stack > .word:first-child .box:hover { transform: translateY(-2px); box-shadow: 0 3px 8px rgba(0,0,0,.15); position: relative; z-index: 1; }
+  #unscramble .task .stack > .word:first-child .box.used { opacity: .28; cursor: default; transform: none; box-shadow: none; }
+  #unscramble .box.dragsrc { opacity: .35; }
+  #unscramble .box.blank.dropok { background: #fff3c4 !important; box-shadow: inset 0 0 0 3px var(--p); }
+  .dndghost { position: fixed; left: 0; top: 0; z-index: 130; pointer-events: none; display: grid; place-items: center; border: 1.5px solid #000; background: #fff;
+    box-shadow: 0 10px 24px rgba(0,0,0,.25); transform-origin: center; line-height: 1; }
+  @media print { #unscramble .box.used { opacity: 1 !important; } }
 </style>
 </head>
 <body>
@@ -1193,7 +1203,7 @@
       <button class="btn" id="shuffle4">🔀 Ανακάτεμα ξανά</button>
       <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
       <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
-      <span class="hint">Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια.</span>
+      <span class="hint">Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια ή σέρνει εκεί τα γράμματα (με το δάχτυλο ή το ποντίκι).</span>
     </p>
     <div class="sheet"><h2 class="title">Βάλε τα γράμματα στη σωστή σειρά και γράψε τη λέξη</h2><div id="unscramble"></div></div>
   </section>
@@ -1397,6 +1407,7 @@
         <li>Each word with its letters mixed up and empty boxes underneath.</li>
         <li>The learner writes the correct word on paper or on screen: tap a box and type, and the cursor moves on by itself.</li>
         <li>On screen, a correct letter turns <span style="color:#2e8b57"><b>green</b></span> and a wrong one <span style="color:#c62828"><b>red</b></span>.</li>
+        <li>👆 On a tablet or interactive whiteboard, the learner can also <b>drag</b> a mixed-up letter into an empty box, or just tap it to fill the next empty box. Letters already used fade out.</li>
         <li><b>Shuffle again</b>: a new order of letters. <b>Erase answers</b>: clears what was written.</li>
         <li>One-letter words and repeated words are left out.</li>
       </ul>
@@ -1647,6 +1658,7 @@
         <li>Κάθε λέξη με ανακατεμένα γράμματα και από κάτω άδεια κουτάκια.</li>
         <li>Ο μαθητής γράφει τη σωστή λέξη είτε στο χαρτί είτε στην οθόνη: πατάει σε κουτάκι και γράφει, και ο κέρσορας πάει μόνος του στο επόμενο.</li>
         <li>Στην οθόνη, το σωστό γράμμα γίνεται <span style="color:#2e8b57"><b>πράσινο</b></span> και το λάθος <span style="color:#c62828"><b>κόκκινο</b></span>.</li>
+        <li>👆 Σε tablet ή διαδραστικό πίνακα, το παιδί μπορεί και να <b>σύρει</b> ένα ανακατεμένο γράμμα στο άδειο κουτάκι, ή απλώς να το πατήσει για να μπει στο επόμενο άδειο. Τα γράμματα που χρησιμοποιήθηκαν ξεθωριάζουν.</li>
         <li><b>Ανακάτεμα ξανά</b>: νέα σειρά γραμμάτων. <b>Σβήσε ό,τι γράφτηκε</b>: καθαρίζει τις απαντήσεις.</li>
         <li>Οι λέξεις με ένα γράμμα και όσες επαναλαμβάνονται παραλείπονται.</li>
       </ul>
@@ -3058,7 +3070,7 @@ const I18N = {
 "🔀 Ανακάτεμα ξανά": "🔀 Shuffle again",
 "Όλα τα γράμματα ανακατεμένα, έτοιμα για εκτύπωση και κόψιμο.": "All the letters mixed up, ready to print and cut out.",
 "🧽 Σβήσε ό,τι γράφτηκε": "🧽 Erase answers",
-"Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια.": "Each word with its letters mixed up. The learner writes the correct word in the empty boxes.",
+"Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια ή σέρνει εκεί τα γράμματα (με το δάχτυλο ή το ποντίκι).": "Each word with its letters mixed up. The learner types the correct word in the empty boxes, or drags the letters there (with a finger or the mouse).",
 "Βάλε τα γράμματα στη σωστή σειρά και γράψε τη λέξη": "Put the letters in the right order and write the word",
 "Κρύψε:": "Hide:",
 "τα φωνήεντα": "the vowels",
@@ -6577,6 +6589,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 let installEv = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; document.querySelectorAll('.installrow').forEach(r => r.hidden = false); });
 window.addEventListener('appinstalled', () => { installEv = null; document.querySelectorAll('.installrow').forEach(r => r.hidden = true); toast(L('📲 Η εφαρμογή εγκαταστάθηκε!', '📲 The app was installed!')); });
+// Το κουμπί φαίνεται πάντα (εκτός αν τρέχει ήδη ως εφαρμογή). Όπου ο browser δεν δίνει δική του εγκατάσταση
+// (Safari, Firefox, iPhone/iPad), το κουμπί ανοίγει τις οδηγίες για τη συγκεκριμένη συσκευή.
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (!isStandalone()) document.querySelectorAll('.installrow').forEach(r => r.hidden = false);
 document.querySelectorAll('.installBtn').forEach(b => b.onclick = async () => { if (!installEv) { showTab('help'); const h = document.getElementById((EN ? 'en-h-' : 'h-') + 'install'); if (h) h.scrollIntoView(); return; } installEv.prompt(); await installEv.userChoice.catch(() => {}); installEv = null; document.querySelectorAll('.installrow').forEach(r => r.hidden = true); });
 
 // ===== Σύνδεσμος για το σπίτι: το κείμενο και η καρτέλα μέσα στο URL (#s=…), χωρίς server =====
@@ -6686,7 +6702,7 @@ $('text').addEventListener('input', refresh);
 $('shuffleBtn').onclick = renderMixed;
 $('shuffle4').onclick = renderUnscramble;
 document.querySelectorAll('.clearBtn').forEach(b => b.onclick = () =>
-  b.closest('section').querySelectorAll('.box input').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad'); }));
+  { b.closest('section').querySelectorAll('.box input').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad'); }); if (typeof dndSyncAll === 'function') dndSyncAll(); });
 $('shuffle5').onclick = renderFill;
 function updateHideBtn() {
   $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none';
@@ -6932,6 +6948,55 @@ $('shQrPrint').onclick = () => {
   addEventListener('afterprint', done, { once: true });
   setTimeout(() => window.print(), 30);
 };
+
+// ===== «4. Βρες τη λέξη»: σύρσιμο των ανακατεμένων γραμμάτων στα άδεια κουτάκια (αφή, πένα, ποντίκι) =====
+// Πάτημα χωρίς σύρσιμο = το γράμμα μπαίνει στο πρώτο άδειο κουτάκι. Η πληκτρολόγηση δουλεύει όπως πριν.
+const dndSrc = task => [...task.querySelectorAll('.stack > .word:first-child .box')];
+const dndIns = task => [...task.querySelectorAll('.box.blank input')];
+function dndSync(task) {   // ποια γράμματα «χρησιμοποιήθηκαν»: ανάλογα με ό,τι γράφει τώρα η κάτω σειρά
+  const left = {}; dndIns(task).forEach(i => { if (i.value) { const k = norm(i.value); left[k] = (left[k] || 0) + 1; } });
+  dndSrc(task).forEach(b => { const k = norm(b.textContent); const u = left[k] > 0; if (u) left[k]--; b.classList.toggle('used', u); });
+}
+function dndSyncAll() { document.querySelectorAll('#unscramble .task').forEach(dndSync); }
+function dndPut(inp, ch) {
+  // isComposing: ο έλεγχος γίνεται κανονικά, αλλά δεν ανοίγει το πληκτρολόγιο της οθόνης σε tablet
+  inp.value = ch; inp.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
+}
+document.addEventListener('input', e => { const t = e.target.closest && e.target.closest('#unscramble .task'); if (t) dndSync(t); });
+new MutationObserver(() => dndSyncAll()).observe($('unscramble'), { childList: true });
+{ let d = null;
+  const target = (x, y) => { const el = document.elementFromPoint(x, y); const b = el && el.closest && el.closest('#unscramble .box.blank'); return b && b.closest('.task') === d.task ? b : null; };
+  $('unscramble').addEventListener('pointerdown', e => {
+    const b = e.target.closest('.stack > .word:first-child .box'); if (!b || b.classList.contains('used') || e.button > 0) return;
+    e.preventDefault();
+    d = { b, task: b.closest('.task'), x0: e.clientX, y0: e.clientY, id: e.pointerId, moving: false, ghost: null, over: null };
+    try { b.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  $('unscramble').addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.moving && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6) return;
+    if (!d.moving) {
+      d.moving = true; const r = d.b.getBoundingClientRect(), cs = getComputedStyle(d.b);
+      const g = d.ghost = document.createElement('div'); g.className = 'dndghost'; g.textContent = d.b.textContent;
+      g.style.cssText += `width:${r.width}px;height:${r.height}px;font-size:${r.height * parseFloat(cs.fontSize) / d.b.offsetHeight}px;font-family:${cs.fontFamily};color:${cs.color};background:${cs.backgroundColor}`;
+      d.w = r.width; d.h = r.height; document.body.appendChild(g); d.b.classList.add('dragsrc');
+    }
+    d.ghost.style.transform = `translate(${e.clientX - d.w / 2}px, ${e.clientY - d.h / 2}px) scale(1.08) rotate(-3deg)`;
+    const t = target(e.clientX, e.clientY);
+    if (t !== d.over) { if (d.over) d.over.classList.remove('dropok'); d.over = t; if (t) t.classList.add('dropok'); }
+  });
+  const end = (e, cancel) => {
+    if (!d || e.pointerId !== d.id) return;
+    const { b, task, moving, ghost, over } = d; d = null;
+    if (ghost) ghost.remove(); b.classList.remove('dragsrc'); if (over) over.classList.remove('dropok');
+    if (cancel) return;
+    if (moving) { if (over) dndPut(over.querySelector('input'), b.textContent); return; }
+    const free = dndIns(task).find(i => !i.value); if (free) dndPut(free, b.textContent);   // απλό πάτημα
+  };
+  $('unscramble').addEventListener('pointerup', e => end(e, false));
+  $('unscramble').addEventListener('pointercancel', e => end(e, true));
+}
+dndSyncAll();
 </script>
 </body>
 </html>
