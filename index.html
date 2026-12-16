@@ -610,6 +610,7 @@
   .prosody .ph { display: flex; align-items: center; gap: 10px; font-size: 19px; font-family: var(--family); }
   .prosody .ph .speak { --box: 11mm; margin: 0; }
   .prosody svg { width: 100%; height: 38px; }
+  .prosody > div:has(.speak.on) { border-color: var(--acc, #1a73e8); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc, #1a73e8) 25%, transparent); }
   .prosody small { color: #555; font-size: 13.5px; }
   /* Κεφαλαία */
   .capw { position: relative; display: inline-block; }
@@ -3676,7 +3677,30 @@ function speechForm(text) {
   const i = w.search(/[αεηιουω][^αεηιουω]*$/);
   return i < 0 ? w : (w.slice(0, i + 1) + '\u0301' + w.slice(i + 1)).normalize('NFC');
 }
-async function speak(text, btn) {
+// Επιτονισμός: οι ελληνικές μηχανικές φωνές συχνά διαβάζουν ίδια την καταφατική, την ερωτηματική και
+// τη θαυμαστική πρόταση (το «;» το παίρνουν για άνω τελεία). Χωρίζουμε το κείμενο σε προτάσεις και
+// δίνουμε σε καθεμιά δικό της ύψος/ρυθμό· στην ερώτηση και στο θαυμαστικό η τελευταία λέξη λέγεται χωριστά,
+// ψηλότερα (↗) ή πιο δυνατά, ώστε η διαφορά να ακούγεται σε κάθε φωνή.
+function prosodyChunks(text) {
+  const t = text.replace(/[;\u037E]/g, '?').replace(/[·\u0387]/g, ',');
+  if (!/\S\s+\S/.test(t.trim())) return [{ text: t, pitch: 1, rate: 1 }];
+  const out = [];
+  (t.match(/[^.?!…]+(?:[.?!…]+["»”’']*|$)/g) || [t]).forEach(raw => {
+    const sen = raw.trim(); if (!/[\p{L}\p{N}]/u.test(sen)) return;
+    const end = (sen.replace(/["»”’'\s]+$/, '').match(/[.?!…]$/) || [''])[0];
+    const m = sen.match(/^(.*\s)(\S+)$/s), many = m && m[1].trim().split(/\s+/).length >= 2;
+    if (end === '?') {                           // ερώτηση: η φωνή ανεβαίνει στο τέλος
+      if (many) { out.push({ text: m[1].trim(), pitch: 1.1, rate: 1 }); out.push({ text: m[2], pitch: 1.75, rate: 0.85 }); }
+      else out.push({ text: sen, pitch: 1.6, rate: 0.9 });
+    } else if (end === '!') {                    // θαυμαστικό: φωνή με ενθουσιασμό, δυνατά
+      if (many) { out.push({ text: m[1].trim(), pitch: 1.3, rate: 1.1 }); out.push({ text: m[2], pitch: 1.45, rate: 0.9 }); }
+      else out.push({ text: sen, pitch: 1.4, rate: 1.05 });
+    } else if (end === '…') out.push({ text: sen, pitch: 0.9, rate: 0.8 });   // αποσιωπητικά: σιγά, αφήνω τη φράση να σβήσει
+    else out.push({ text: sen, pitch: 0.85, rate: 0.95 });                  // καταφατική: η φωνή πέφτει, σταματώ
+  });
+  return out.length ? out : [{ text: t, pitch: 1, rate: 1 }];
+}
+async function speak(text, btn, retry) {
   if (!('speechSynthesis' in window)) { toast('Ο browser σας δεν υποστηρίζει εκφώνηση.'); return; }
   await voicesReady();
   pickVoice();
@@ -3685,16 +3709,20 @@ async function speak(text, btn) {
     return;
   }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(speechForm(text));
-  u.lang = greekVoice.lang;
-  u.voice = greekVoice;
-  u.rate = $('slowSpeech').checked ? 0.6 : 0.95;
-  if (btn) { btn.classList.add('on'); u.onend = () => btn.classList.remove('on'); }
-  // αν μια διαδικτυακή φωνή αποτύχει (π.χ. χωρίς internet), ξαναδοκιμάζουμε με την επόμενη καλύτερη
-  u.onerror = ev => { if (btn) btn.classList.remove('on');
-    if (ev.error === 'interrupted' || ev.error === 'canceled') return;
-    if (u.voice && !u.voice.localService && !u._retry) { badVoices.add(u.voice.name); pickVoice(); if (greekVoice && greekVoice !== u.voice) { const r = new SpeechSynthesisUtterance(u.text); r._retry = 1; r.voice = greekVoice; r.lang = greekVoice.lang; r.rate = u.rate; speechSynthesis.speak(r); } } };
-  speechSynthesis.speak(u);
+  const base = $('slowSpeech').checked ? 0.6 : 0.95, voice = greekVoice;
+  const parts = prosodyChunks(speechForm(text));
+  if (btn) btn.classList.add('on');
+  parts.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c.text);
+    u.lang = voice.lang; u.voice = voice;
+    u.rate = Math.max(0.1, base * c.rate); u.pitch = c.pitch; u.volume = 1;
+    if (i === parts.length - 1 && btn) u.onend = () => btn.classList.remove('on');
+    // αν μια διαδικτυακή φωνή αποτύχει (π.χ. χωρίς internet), ξαναδοκιμάζουμε με την επόμενη καλύτερη
+    u.onerror = ev => { if (btn) btn.classList.remove('on');
+      if (ev.error === 'interrupted' || ev.error === 'canceled') return;
+      if (!voice.localService && !retry) { badVoices.add(voice.name); pickVoice(); if (greekVoice && greekVoice !== voice) speak(text, btn, 1); } };
+    speechSynthesis.speak(u);
+  });
 }
 function speakBtn(text) {
   const b = document.createElement('button');
