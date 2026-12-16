@@ -1,8 +1,8 @@
 // Service worker: η εφαρμογή λειτουργεί και χωρίς internet.
 // Σελίδα: πρώτα από το δίκτυο (για να έρχονται αμέσως οι ενημερώσεις), αλλιώς από την προσωρινή μνήμη.
 // Υπόλοιπα αρχεία: από την προσωρινή μνήμη, με ανανέωση στο παρασκήνιο.
-const CACHE = 'grammata-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'lib/pptxgen.bundle.js', 'panagiotis.jpg?v=2', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'grammata-v2';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'lib/pptxgen.bundle.js', 'lib/qrcode.min.js', 'panagiotis.jpg?v=2', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

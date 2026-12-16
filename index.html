@@ -455,7 +455,7 @@
   textarea { border-radius: 8px; padding: 16px; }
   textarea:hover, select:hover, input[type=number]:hover, input[type=text]:hover { border-color: #1d1b20; }
   textarea:focus, select:focus, input[type=number]:focus, input[type=text]:focus, input:not([type]):focus { outline: none; border-color: var(--p); box-shadow: inset 0 0 0 1px var(--p); }
-  .box input { border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  .box input { font-size: inherit !important; font-family: inherit !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 0 !important; border-radius: 0 !important; }
   input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; }
   input[type=range] { cursor: pointer; }
   /* Chips (επιλογές εύρους αριθμών) */
@@ -901,12 +901,85 @@
     .box input { color: #000 !important; background: transparent !important; }
     .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  /* ===== Λειτουργία Πίνακα (προβολή σε διαδραστικό πίνακα) ===== */
+  @media (max-width: 600px) { .themes button.boardBtn { display: none; } }
+  body.board header, body.board #groups, body.board #navwrap, body.board #settings, body.board footer, body.board #doodles,
+  body.board section.active > p.noprint, body.board section.active > .advbar, body.board section.active .hint,
+  body.board section.active .sheet > h2.title, body.board section.active .printhead, body.board .toast { display: none !important; }
+  body.board { background: #fff; }
+  body.board main { max-width: none; padding: 0 0 80px; margin: 0; display: flex; min-height: 100vh; }
+  body.board section.active { padding: 0; margin: auto; box-shadow: none; background: transparent; animation: none; max-width: 100%; }
+  body.board section.active .sheet { box-shadow: none; border: 0; margin: 0 auto; padding: 24px; background: transparent; width: max-content; max-width: 1150px; transform-origin: top center; }
+  body.board .bstep .bunit:not(.bcur) { display: none !important; }
+  body.board .bstep .bunit.bcur { margin: 0 !important; animation: bdin .35s ease; }
+  body.board .bstep .task .num { display: none; }
+  @keyframes bdin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .boardbar:not([hidden]) { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 28px; padding: 6px 8px; box-shadow: 0 4px 18px rgba(0,0,0,.16); opacity: .55; transition: opacity .25s; }
+  .boardbar:hover, .boardbar:focus-within { opacity: 1; }
+  .boardbar button { min-width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--pd); font-size: 20px; cursor: pointer; padding: 0 10px; }
+  .boardbar button:hover { background: var(--tab); } .boardbar button:focus-visible { outline: 3px solid var(--p); }
+  .boardbar button[hidden], .boardbar .bdpos:empty { display: none; }
+  .boardbar button.on { background: var(--tab); }
+  .boardbar .bdpos { min-width: 54px; text-align: center; font-size: 16px; color: var(--tabtext); font-variant-numeric: tabular-nums; }
+  .boardbar .bdsep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; }
+  .boardbar .bdexit { font-size: 16px; font-weight: 600; background: var(--p); color: #fff; margin-left: 4px; }
+  .boardbar .bdexit:hover { background: var(--pd); }
+  @media (prefers-reduced-motion: reduce) { body.board .bstep .bunit.bcur { animation: none; } }
+
+  /* ===== Επιβράβευση: αστεράκια ===== */
+  .rwfx { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 120; font-size: var(--s, 18px); line-height: 1; will-change: transform, opacity;
+    animation: rwpop var(--d, .9s) cubic-bezier(.2,.7,.3,1) forwards; color: var(--c, #f5b301); text-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  @keyframes rwpop {
+    0% { transform: translate(var(--x0), var(--y0)) scale(.3) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(var(--x1), var(--y1)) scale(1) rotate(var(--r, 90deg)); opacity: 0; } }
+  .rwglow { animation: rwglow .9s ease; border-radius: 10px; }
+  @keyframes rwglow { 0% { box-shadow: 0 0 0 0 rgba(245,179,1,.0); } 30% { box-shadow: 0 0 0 6px rgba(245,179,1,.45); } 100% { box-shadow: 0 0 0 14px rgba(245,179,1,0); } }
+  @media (prefers-reduced-motion: reduce) { .rwfx { display: none; } .rwglow { animation: none; } }
+
+  /* ===== QR για το σπίτι ===== */
+  .shqr { display: flex; gap: 16px; align-items: center; margin: 14px 0 4px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; }
+  .shqr[hidden] { display: none; }
+  .qrbox { flex: none; width: 168px; height: 168px; background: #fff; border-radius: 10px; padding: 8px; display: grid; place-items: center; }
+  .qrbox svg { width: 100%; height: 100%; display: block; }
+  .qrbox.long { width: 200px; height: 200px; }
+  .qrside { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 15px; color: var(--pd); }
+  .qrside .hint { font-size: 13px; color: #555; }
+  .qrerr { font-size: 13px; color: #8a5a00; text-align: center; }
+  @media (max-width: 600px) { .shqr { flex-direction: column; text-align: center; } .qrside { align-items: center; } }
+  #qrPrint { display: none; }
+  @media print {
+    body.qrprint > *:not(#qrPrint) { display: none !important; }
+    body.qrprint #qrPrint { display: block; }
+  }
+  #qrPrint .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  #qrPrint .qcard { break-inside: avoid; border: 1.5px dashed #999; border-radius: 5mm; padding: 6mm 5mm; text-align: center; font-family: Arial, sans-serif; color: #222; }
+  #qrPrint h2 { margin: 0 0 2mm; font-size: 16pt; }
+  #qrPrint p { margin: 1.5mm 0; font-size: 10.5pt; }
+  #qrPrint .qimg { width: 52mm; height: 52mm; margin: 3mm auto; }
+  #qrPrint .qimg svg { width: 100%; height: 100%; }
+  #qrPrint .qtxt { font-size: 13pt; font-style: italic; color: #444; }
+  #qrPrint .qsig { font-size: 9pt; color: #777; margin-top: 4mm; }
 </style>
 </head>
 <body>
 <div id="doodles" aria-hidden="true"></div>
+<div class="boardbar noprint" id="boardBar" role="toolbar" aria-label="Λειτουργία Πίνακα" hidden>
+  <button type="button" id="bdPrev" title="Προηγούμενη λέξη" aria-label="Προηγούμενη λέξη">◀</button><span class="bdpos" id="bdPos" aria-live="polite"></span><button type="button" id="bdNext" title="Επόμενη λέξη" aria-label="Επόμενη λέξη">▶</button>
+  <button type="button" id="bdNew" title="Νέα πράξη" aria-label="Νέα πράξη">🎲</button>
+  <span class="bdsep" aria-hidden="true"></span>
+  <button type="button" id="bdAll" title="Όλες οι λέξεις μαζί / μία λέξη τη φορά" aria-label="Όλες οι λέξεις μαζί">☰</button>
+  <button type="button" id="bdSmall" title="Μικρότερα" aria-label="Μικρότερα">A−</button><button type="button" id="bdBig" title="Μεγαλύτερα" aria-label="Μεγαλύτερα">A+</button>
+  <button type="button" id="bdFull" title="Πλήρης οθόνη" aria-label="Πλήρης οθόνη">⛶</button>
+  <button type="button" class="bdexit" id="bdExit" title="Έξοδος από τη Λειτουργία Πίνακα (Esc)">✕ Έξοδος</button>
+</div>
+<div id="qrPrint" aria-hidden="true"></div>
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
-  <div class="themes noprint"><button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
+  <div class="themes noprint"><button class="helpBtn boardBtn" id="boardBtn" title="Λειτουργία Πίνακα: μόνο η λέξη ή η πράξη, σε μεγάλη προβολή για τον διαδραστικό πίνακα">📺 Πίνακας</button>
+    <button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
     <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
     <span class="langsw nolang" role="group" aria-label="Γλώσσα / Language"><button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M10 7h17M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></button><button type="button" data-lang="en" title="English" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button></span>
     <span class="thlabel">&nbsp;Θέμα:</span>
@@ -926,6 +999,9 @@
   <h2 id="shTitle">🔗 Σύνδεσμος για εξάσκηση στο σπίτι</h2>
   <p class="hint">Στείλτε τον σύνδεσμο στους γονείς. Ανοίγει την εφαρμογή με αυτό το κείμενο, σε αυτή την καρτέλα. Δεν χρειάζεται αντιγραφή ή επικόλληση.</p>
   <input type="text" id="shUrl" readonly aria-label="Σύνδεσμος">
+  <div class="shqr" id="shQrWrap"><div class="qrbox" id="shQr" role="img" aria-label="QR code του συνδέσμου"></div>
+    <div class="qrside"><b>📱 Σκανάρισμα με το κινητό</b><span class="hint">Ο γονιός ανοίγει την κάμερα του κινητού και τη στρέφει στον κωδικό, στην οθόνη ή στο χαρτί.</span>
+    <button type="button" class="btn outline" id="shQrPrint">🖨️ Εκτύπωση καρτέλας με QR</button></div></div>
   <p class="shacts"><button type="button" class="btn" id="shCopy">📋 Αντιγραφή</button> <button type="button" class="btn outline" id="shSend" hidden>📤 Αποστολή…</button> <button type="button" class="btn outline" data-close>Κλείσιμο</button> <span id="shMsg" class="hint"></span></p>
   <p class="shnote">🔒 Το κείμενο βρίσκεται μέσα στον ίδιο τον σύνδεσμο και δεν αποθηκεύεται πουθενά. Μη γράφετε ονόματα ή άλλα προσωπικά στοιχεία μαθητών στο κείμενο.</p>
 </div></div>
@@ -1005,6 +1081,7 @@
       </select></label>
       <label data-only="t4 t5"><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
       <label data-only="t1 t2 t3 t4 t5 t6 t7"><input type="checkbox" id="keepPunct"> Κράτα σημεία στίξης</label>
+      <label title="Αστεράκια και απαλός ήχος όταν το παιδί τα καταφέρνει">🌟 Επιβράβευση: <select id="rewardMode"><option value="all">Αστεράκια και ήχος</option><option value="stars">Μόνο αστεράκια</option><option value="off">Χωρίς</option></select></label>
       <label title="Ταχύτητα του ήχου στα κουμπιά 🔊"><input type="checkbox" id="slowSpeech" checked> 🐢 Αργή εκφώνηση (🔊)</label>
       <label style="display:none" title="Ανδρική ή γυναικεία φωνή, αν η συσκευή έχει και τις δύο">👩👨 Φωνή: <select id="voiceGen"><option value="">Αυτόματα</option><option value="f">👩 Γυναικεία</option><option value="m">👨 Ανδρική</option></select></label>
       <label style="display:none" title="Η εφαρμογή διαλέγει μόνη της την πιο φυσική ελληνική φωνή. ☁ = χρειάζεται internet">🗣️ Συγκεκριμένη φωνή: <select id="voiceSel" class="nolang"></select></label>
@@ -1468,6 +1545,20 @@
         <li>Press “🔗 Link for home practice” in the settings bar, then “📋 Copy”. Paste the link into an email, a messaging app or your school platform.</li>
         <li>The parent opens the link and the app shows the same text, on the same tab, with the same colours and letters. If the parent had their own text, it is kept and can be restored from Lessons.</li>
         <li>The text is inside the link itself (up to 1,500 characters) and never passes through a server. Do not include students’ names or personal details.</li>
+        <li>📱 The same window also shows a QR code. The parent scans it with the phone camera from the screen, or from the card you print with “🖨️ Print a card with the QR code”. The code is made inside the app, even offline.</li>
+      </ul>
+
+      <h3 id="en-h-board">📺 Board mode</h3>
+      <ul>
+        <li>Press “📺 Board” at the top. Menus and settings are hidden and only the exercise stays, shown large for an interactive whiteboard or a projector.</li>
+        <li>With words, one word is shown at a time: ◀ ▶ (or the arrow keys) for the next one. ☰ shows all the words together. With operations, 🎲 brings a new one.</li>
+        <li>A− / A+ change the size, ⛶ goes full screen. Leave with “✕ Exit” or Esc.</li>
+      </ul>
+
+      <h3 id="en-h-reward">🌟 Rewards</h3>
+      <ul>
+        <li>When the learner finds a right answer, a few little stars pop up with a soft sound. When a whole exercise is finished, or you tick a lesson “✓ Done”, the celebration is a little bigger.</li>
+        <li>Under ⚙️ “More settings” → “🌟 Rewards” you can keep only the stars or switch them off. If the device asks for reduced motion, the stars do not move.</li>
       </ul>
 
       <h3 id="en-h-backup">💾 A backup for another computer</h3>
@@ -1703,6 +1794,20 @@
         <li>Πατήστε «🔗 Σύνδεσμος για το σπίτι» στη μπάρα ρυθμίσεων και μετά «📋 Αντιγραφή». Επικολλήστε τον σύνδεσμο σε email, Viber, eClass κ.λπ.</li>
         <li>Ο γονιός πατά τον σύνδεσμο και η εφαρμογή ανοίγει με το ίδιο κείμενο, στην ίδια καρτέλα και με τα ίδια χρώματα και γράμματα. Αν ο γονιός είχε δικό του κείμενο, φυλάγεται και επανέρχεται από τα Μαθήματα.</li>
         <li>Το κείμενο βρίσκεται μέσα στον ίδιο τον σύνδεσμο (έως 1.500 χαρακτήρες) και δεν περνά από κανέναν server. Μη γράφετε ονόματα ή προσωπικά στοιχεία μαθητών.</li>
+        <li>📱 Στο ίδιο παράθυρο υπάρχει και QR code. Ο γονιός το σκανάρει με την κάμερα του κινητού από την οθόνη, ή από την καρτέλα που τυπώνετε με «🖨️ Εκτύπωση καρτέλας με QR». Ο κωδικός φτιάχνεται μέσα στην εφαρμογή, και χωρίς internet.</li>
+      </ul>
+
+      <h3 id="h-board">📺 Λειτουργία Πίνακα</h3>
+      <ul>
+        <li>Πατήστε «📺 Πίνακας» στην κορυφή. Κρύβονται τα μενού και οι ρυθμίσεις και μένει μόνο η άσκηση, σε μεγάλη προβολή για τον διαδραστικό πίνακα ή τον προβολέα.</li>
+        <li>Στις λέξεις εμφανίζεται μία λέξη τη φορά: ◀ ▶ (ή τα βελάκια του πληκτρολογίου) για την επόμενη. Το ☰ δείχνει όλες τις λέξεις μαζί. Στις πράξεις, το 🎲 φέρνει νέα πράξη.</li>
+        <li>A− / A+ αλλάζουν το μέγεθος, ⛶ βάζει πλήρη οθόνη. Έξοδος με «✕ Έξοδος» ή Esc.</li>
+      </ul>
+
+      <h3 id="h-reward">🌟 Επιβράβευση</h3>
+      <ul>
+        <li>Όταν το παιδί βρίσκει μια σωστή απάντηση, πετάγονται λίγα αστεράκια και ακούγεται ένας απαλός ήχος. Όταν ολοκληρώνει όλη την άσκηση ή σημειώνετε ένα μάθημα «✓ Το κάναμε», η γιορτή είναι λίγο μεγαλύτερη.</li>
+        <li>Στο ⚙️ «Περισσότερες ρυθμίσεις» → «🌟 Επιβράβευση» μπορείτε να κρατήσετε μόνο τα αστεράκια ή να την κλείσετε. Αν η συσκευή ζητά λιγότερη κίνηση, τα αστεράκια δεν κινούνται.</li>
       </ul>
 
       <h3 id="h-backup">💾 Αντίγραφο για άλλον υπολογιστή</h3>
@@ -2759,6 +2864,28 @@
 <script>
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
+"📺 Πίνακας": "📺 Board",
+"Λειτουργία Πίνακα: μόνο η λέξη ή η πράξη, σε μεγάλη προβολή για τον διαδραστικό πίνακα": "Board mode: only the word or the operation, shown large for the interactive whiteboard",
+"Λειτουργία Πίνακα": "Board mode",
+"Προηγούμενη λέξη": "Previous word",
+"Επόμενη λέξη": "Next word",
+"Νέα πράξη": "New operation",
+"Όλες οι λέξεις μαζί / μία λέξη τη φορά": "All words together / one word at a time",
+"Όλες οι λέξεις μαζί": "All words together",
+"Μικρότερα": "Smaller",
+"Μεγαλύτερα": "Larger",
+"Πλήρης οθόνη": "Full screen",
+"✕ Έξοδος": "✕ Exit",
+"Έξοδος από τη Λειτουργία Πίνακα (Esc)": "Leave board mode (Esc)",
+"QR code του συνδέσμου": "QR code of the link",
+"📱 Σκανάρισμα με το κινητό": "📱 Scan with a phone",
+"Ο γονιός ανοίγει την κάμερα του κινητού και τη στρέφει στον κωδικό, στην οθόνη ή στο χαρτί.": "The parent opens the phone camera and points it at the code, on the screen or on paper.",
+"🖨️ Εκτύπωση καρτέλας με QR": "🖨️ Print a card with the QR code",
+"🌟 Επιβράβευση:": "🌟 Rewards:",
+"Αστεράκια και απαλός ήχος όταν το παιδί τα καταφέρνει": "Little stars and a soft sound when the learner gets it right",
+"Αστεράκια και ήχος": "Stars and sound",
+"Μόνο αστεράκια": "Stars only",
+"Χωρίς": "Off",
 "↺ Αρχικά": "↺ Default",
 "Αρχικά μεγέθη: κουτάκια 1,8 εκ., γράμματα 70%": "Default sizes: boxes 1.8 cm, letters 70%",
 "Αρχικά μεγέθη": "Default sizes",
@@ -4284,7 +4411,7 @@ function renderPlan() {
     });
     c.querySelector('input').onchange = e => {
       planDone = planDone.filter(n => n !== i);
-      if (e.target.checked) planDone.push(i);
+      if (e.target.checked) { planDone.push(i); rewardFx(c, true); }
       localStorage.setItem('gk_planDone28', JSON.stringify(planDone));
       renderPlan();
       renderAlfa();
@@ -4892,7 +5019,7 @@ function n2Answers() {
     b.onclick = () => {
       if (n2.answered) return;
       n2.answered = true; n2.all++;
-      const ok = k === n2.n; if (ok) n2.ok++;
+      const ok = k === n2.n; if (ok) { n2.ok++; rewardFx(b); }
       b.classList.add(ok ? 'ok' : 'bad');
       [...A.children].forEach(c => { if (+c.textContent === n2.n) c.classList.add('ok'); });
       $('n2Fb').innerHTML = EN ? (ok ? `✅ Well done! It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}).` : `It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}). Look again:`)
@@ -4945,7 +5072,7 @@ $('n3Svg').addEventListener('click', e => {
   v = Math.max(nState.from, Math.min(nState.to, v));
   n3.done = true; n3.all++;
   const diff = Math.abs(v - n3.n), tol = span > 20 ? Math.round(span * 0.04) : 0;
-  const ok = diff <= tol; if (ok) n3.ok++;
+  const ok = diff <= tol; if (ok) { n3.ok++; rewardFx($('n3Fb')); }
   const mark = (val, col, lab) => `<circle cx="${n3X(val)}" cy="90" r="13" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${n3X(val)}" y="50" text-anchor="middle" font-size="22" font-family="Arial" font-weight="bold" fill="${col}">${lab}</text>`;
   n3Draw((ok ? '' : mark(v, '#c62828', v)) + mark(n3.n, '#2e8b57', n3.n));
   $('n3Fb').innerHTML = EN ? (diff === 0 ? `✅ Exactly! <b>${n3.n}</b> is right there.` : ok ? `👍 Very close! <b>${n3.n}</b> is at the green mark.` : `You tapped ${v}. <b>${n3.n}</b> is at the green mark.`) : diff === 0 ? `✅ Ακριβώς! Το <b>${n3.n}</b> είναι εκεί.` : ok ? `👍 Πολύ κοντά! Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.` : `Πάτησες το ${v}. Το <b>${n3.n}</b> είναι στο πράσινο σημάδι.`;
@@ -4977,7 +5104,7 @@ function n4Pick(which) {
   if (n4.done) return; n4.done = true; n4.all++;
   const more = $('n4Q').value === 'more';
   const right = (more ? n4.a > n4.b : n4.a < n4.b) ? 'A' : 'B';
-  const ok = which === right; if (ok) n4.ok++;
+  const ok = which === right; if (ok) { n4.ok++; rewardFx($('n4' + which)); }
   $('n4' + which).classList.add(ok ? 'ok' : 'bad');
   if (!ok) $('n4' + right).classList.add('ok');
   const big = Math.max(n4.a, n4.b), small = Math.min(n4.a, n4.b);
@@ -5073,7 +5200,7 @@ function renderNPlan() {
     c.querySelector('.goal').textContent = L.g;
     c.querySelector('.ex').textContent = L.x || ('Αριθμοί: ' + L.r[0] + ' έως ' + L.r[1] + (L.step ? ' (ανά ' + L.step + ')' : ''));
     L.a.forEach(tab => { const b = document.createElement('button'); b.textContent = NACT[tab]; b.onclick = () => { if (L.op) { Object.entries(L.op).forEach(([t, o]) => opLesson(t, o)); showTab(tab); window.scrollTo(0, 0); return; } nApply(L.r[0], L.r[1], L.step); nState.cur = L.c !== undefined ? L.c : (L.r[0] === 0 ? 1 : L.r[0]); renderN1(); showTab(tab); window.scrollTo(0, 0); }; c.querySelector('.acts').appendChild(b); });
-    c.querySelector('input').onchange = e => { nDone = nDone.filter(k => k !== i); if (e.target.checked) nDone.push(i); localStorage.setItem('gk_nPlanDone', JSON.stringify(nDone)); renderNPlan(); };
+    c.querySelector('input').onchange = e => { nDone = nDone.filter(k => k !== i); if (e.target.checked) { nDone.push(i); rewardFx(c, true); } localStorage.setItem('gk_nPlanDone', JSON.stringify(nDone)); renderNPlan(); };
     box.appendChild(c);
   });
   $('nPlanCount').textContent = 'Ολοκληρώθηκαν ' + nDone.length + ' από ' + NLESSONS.length;
@@ -6405,7 +6532,7 @@ function renderAlfa() {
       b.onclick = () => {
         if (b.classList.contains('wrong') || box.dataset.done) return;
         tries++;
-        if (a === right) { b.classList.add('right'); box.dataset.done = 1; total++; if (tries === 1) score++; box.querySelector('.fb').innerHTML = ['🎉 Μπράβο!', '⭐ Σωστά!', '👏 Τέλεια!'][Math.floor(Math.random() * 3)] + ` Είναι το <b>${right[2]}</b>.`; after && after(); speak(right[2]); setTimeout(next, 1700); }
+        if (a === right) { b.classList.add('right'); rewardFx(b); box.dataset.done = 1; total++; if (tries === 1) score++; box.querySelector('.fb').innerHTML = ['🎉 Μπράβο!', '⭐ Σωστά!', '👏 Τέλεια!'][Math.floor(Math.random() * 3)] + ` Είναι το <b>${right[2]}</b>.`; after && after(); speak(right[2]); setTimeout(next, 1700); }
         else { b.classList.add('wrong'); box.querySelector('.fb').textContent = 'Όχι αυτό. Δοκίμασε ξανά!'; }
         box.querySelector('.sc').textContent = `Σωστά με την πρώτη: ${score} από ${total}`;
       };
@@ -6615,6 +6742,196 @@ document.querySelectorAll('.langsw button').forEach(b => { b.classList.toggle('o
 if (location.hash.length > 1) routeFromUrl();
 routerOn = true;
 if (!/^#[sz]=|[?&][sz]=/.test(location.hash)) syncUrl(curTab, true);
+</script>
+<script>
+// ===== Επιβράβευση: λίγα αστεράκια (CSS) και απαλός ήχος (Web Audio, χωρίς αρχεία ήχου) =====
+let rwMode = localStorage.getItem('gk_reward') || 'all', rwCtx = null, rwLastBig = 0;
+$('rewardMode').value = rwMode;
+$('rewardMode').onchange = () => { rwMode = $('rewardMode').value; localStorage.setItem('gk_reward', rwMode); if (rwMode !== 'off') rewardFx($('rewardMode'), true); };
+function rwTone(notes, vol) {
+  if (rwMode !== 'all') return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    rwCtx = rwCtx || new AC(); if (rwCtx.state === 'suspended') rwCtx.resume();
+    const t0 = rwCtx.currentTime + 0.02, out = rwCtx.createGain(); out.gain.value = vol; out.connect(rwCtx.destination);
+    notes.forEach(([f, dt, dur]) => [[f, 1, 'sine'], [f * 2, 0.18, 'sine'], [f * 3, 0.05, 'triangle']].forEach(([fr, g0, type]) => {
+      const o = rwCtx.createOscillator(), g = rwCtx.createGain(); o.type = type; o.frequency.value = fr;
+      g.gain.setValueAtTime(0.0001, t0 + dt); g.gain.exponentialRampToValueAtTime(g0, t0 + dt + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + dur);
+      o.connect(g); g.connect(out); o.start(t0 + dt); o.stop(t0 + dt + dur + 0.05);
+    }));
+  } catch (e) {}
+}
+// el: το στοιχείο από όπου «πετάγονται» τα αστεράκια. big: ολοκλήρωση άσκησης ή μαθήματος.
+function rewardFx(el, big) {
+  if (rwMode === 'off') return;
+  const now = Date.now(); if (!big && now - rwLastBig < 600) return; if (big) rwLastBig = now;
+  rwTone(big ? [[523.25, 0, .5], [659.25, .11, .5], [783.99, .22, .55], [1046.5, .34, .9]] : [[880, 0, .35], [1318.5, .08, .5]], big ? 0.09 : 0.06);
+  const r = el && el.isConnected ? el.getBoundingClientRect() : null;
+  const cx = r && r.width ? r.left + r.width / 2 : innerWidth / 2, cy = r && r.height ? r.top + r.height / 2 : innerHeight / 3;
+  if (el && el.classList && !big) { el.classList.remove('rwglow'); void el.offsetWidth; el.classList.add('rwglow'); setTimeout(() => el.classList.remove('rwglow'), 950); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#f5b301', '#ffcf33', '#ec6f9c', '#4aa3df', '#3fae6b', getComputedStyle(document.body).getPropertyValue('--p').trim() || '#4a7bb7'];
+  const n = big ? 28 : 9, sz = Math.max(60, Math.min(r ? Math.max(r.width, r.height) : 80, 260));
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'rwfx'; s.setAttribute('aria-hidden', 'true');
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.6, d = big ? 110 + Math.random() * 170 : sz * (0.55 + Math.random() * 0.4);
+    s.textContent = big ? '★✦●★◆★'[i % 6] : (i % 3 ? '★' : '✦');
+    s.style.setProperty('--c', big ? cols[i % cols.length] : cols[i % 2]);
+    s.style.setProperty('--s', (big ? 14 + Math.random() * 16 : (12 + Math.random() * 9) * Math.min(2.2, Math.max(1, sz / 100))) + 'px');
+    s.style.setProperty('--x0', cx - 8 + 'px'); s.style.setProperty('--y0', cy - 8 + 'px');
+    s.style.setProperty('--x1', cx - 8 + Math.cos(a) * d + 'px'); s.style.setProperty('--y1', cy - 8 + Math.sin(a) * d + (big ? 70 : 8) + 'px');
+    s.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg'); s.style.setProperty('--d', (big ? 1.1 + Math.random() * .5 : .75 + Math.random() * .25) + 's');
+    s.addEventListener('animationend', () => s.remove()); document.body.appendChild(s); setTimeout(() => s.remove(), 2200);
+  }
+}
+// Κουτάκια (Βρες τη λέξη, Συμπλήρωσε): σωστή λέξη → αστεράκια, όλες οι λέξεις → γιορτή
+// Πράξεις: κάθε σωστή απάντηση → αστεράκια
+document.addEventListener('input', e => {
+  const inp = e.target;
+  if (inp.classList && inp.classList.contains('opin')) { if (inp.classList.contains('ok')) rewardFx(inp); return; }
+  if (!isBoxIn(inp) || !inp.classList.contains('ok')) return;
+  const w = inp.closest('.word'), sec = inp.closest('section'); if (!w || !sec) return;
+  if (![...w.querySelectorAll('.box input')].every(x => x.classList.contains('ok'))) return;
+  if ([...sec.querySelectorAll('.box input')].every(x => x.classList.contains('ok'))) { rewardFx(w, true); boardWordDone(); return; }
+  rewardFx(w); boardWordDone();
+});
+// Ασκήσεις με βαθμολογία (Προχωρημένα, Πράξεις, Βεδικά): όλα σωστά → γιορτή
+{ const full = {}; const orig = advScore;
+  advScore = function (tab, ok, total, extra) {
+    orig.apply(this, arguments);
+    const f = total > 0 && ok === total && !(extra && extra.includes('#d93025'));
+    if (f && full[tab] === false) rewardFx(document.querySelector('#' + tab + ' .sheet'), true);
+    full[tab] = f;
+  };
+}
+
+// ===== Λειτουργία Πίνακα: μόνο η άσκηση, μεγάλη, για τον διαδραστικό πίνακα =====
+const BD = { on: false, step: true, i: 0, k: 1, fs: false, units: [] };
+const BOARD_TABS = ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 'alfa', 'abc', 'n1', 'n2', 'n3', 'n4', 'n5', 'n8', 'n9', 'n10', 'n11', 'n12', 'n13', 'n14'];
+const bdSec = () => document.querySelector('section.active');
+const bdSheet = () => { const s = bdSec(); return s && (s.querySelector('.sheet') || s); };
+function bdUnits(sh) { return [...sh.querySelectorAll('.task, .word')].filter(e => !e.parentElement.closest('.task, .word, .printhead')); }
+function bdApply() {
+  if (!BD.on) return;
+  const sec = bdSec(), sh = bdSheet(); if (!sh) return;
+  document.querySelectorAll('.bstep, .bunit').forEach(e => e.classList.remove('bstep', 'bunit', 'bcur'));
+  BD.units = bdUnits(sh);
+  const canStep = BD.units.length > 1, step = canStep && BD.step;
+  if (step) {
+    BD.i = Math.max(0, Math.min(BD.i, BD.units.length - 1));
+    sh.classList.add('bstep'); BD.units.forEach((u, j) => { u.classList.add('bunit'); u.classList.toggle('bcur', j === BD.i); });
+  }
+  $('bdPrev').hidden = $('bdNext').hidden = !step; $('bdAll').hidden = !canStep;
+  $('bdAll').classList.toggle('on', canStep && !BD.step);
+  $('bdPos').textContent = step ? (BD.i + 1) + ' / ' + BD.units.length : '';
+  $('bdPrev').disabled = step && BD.i === 0; $('bdNext').disabled = step && BD.i === BD.units.length - 1;
+  $('bdNew').hidden = !(sec && sec.querySelector('.opNew, .vNew'));
+  document.querySelector('.boardbar .bdsep').hidden = !step && $('bdNew').hidden;
+  $('bdFull').hidden = !document.documentElement.requestFullscreen;
+  bdFit();
+}
+function bdFit() {
+  const sh = bdSheet(); if (!BD.on || !sh) return;
+  sh.style.zoom = 1;
+  const w = sh.scrollWidth, h = sh.scrollHeight; if (!w || !h) return;
+  // Όχι υπερβολικά: ένα κουτάκι το πολύ ~1/3 του ύψους της οθόνης (π.χ. μονογράμματη λέξη «Η»)
+  const bx = sh.querySelector('.box'), bw = bx ? bx.getBoundingClientRect().width : 0;
+  const cap = bw ? Math.min(innerHeight * 0.32, innerWidth * 0.2) / bw : 4;
+  // Ψηλές σελίδες (π.χ. φύλλο με πολλές πράξεις) δεν μικραίνουν: χωράνε στο πλάτος και κυλάνε προς τα κάτω.
+  const z = Math.max(0.5, Math.min((innerWidth - 40) / w, Math.max((innerHeight - 96) / h, 1), cap, 4)) * BD.k;
+  sh.style.zoom = z.toFixed(3);
+}
+function bdGo(d) {
+  if (!BD.on || !BD.step || BD.units.length < 2) return;
+  const j = Math.max(0, Math.min(BD.i + d, BD.units.length - 1)); if (j === BD.i) return;
+  BD.i = j; bdApply();
+  const f = BD.units[BD.i].querySelector('.box input:not(.ok)'); if (f) f.focus({ preventScroll: true });
+}
+// Μια λέξη συμπληρώθηκε σωστά στη Λειτουργία Πίνακα → μετά από λίγο, η επόμενη
+function boardWordDone() { if (BD.on && BD.step && BD.units.length > 1 && BD.i < BD.units.length - 1) { const i = BD.i; setTimeout(() => { if (BD.i === i) bdGo(1); }, 1500); } }
+function boardEnter() {
+  if (!BOARD_TABS.includes(curTab)) showTab(curTab && curTab[0] === 'n' && /^n\d/.test(curTab) ? 'n1' : 't2');
+  BD.on = true; BD.i = 0; BD.k = 1; document.body.classList.add('board'); $('boardBar').hidden = false;
+  window.scrollTo(0, 0); bdApply(); setTimeout(bdFit, 60);
+  $('bdExit').focus({ preventScroll: true });
+}
+function boardExit() {
+  if (!BD.on) return;
+  BD.on = false; document.body.classList.remove('board'); $('boardBar').hidden = true;
+  document.querySelectorAll('.bstep, .bunit').forEach(e => e.classList.remove('bstep', 'bunit', 'bcur'));
+  document.querySelectorAll('section .sheet').forEach(sh => sh.style.zoom = '');
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  fitBoxes(); $('boardBtn').focus({ preventScroll: true });
+}
+$('boardBtn').onclick = boardEnter;
+$('bdExit').onclick = boardExit;
+$('bdPrev').onclick = () => bdGo(-1);
+$('bdNext').onclick = () => bdGo(1);
+$('bdAll').onclick = () => { BD.step = !BD.step; bdApply(); };
+$('bdSmall').onclick = () => { BD.k = Math.max(0.4, BD.k / 1.2); bdFit(); };
+$('bdBig').onclick = () => { BD.k = Math.min(3, BD.k * 1.2); bdFit(); };
+$('bdNew').onclick = () => { const b = bdSec() && bdSec().querySelector('.opNew, .vNew'); if (b) b.click(); };
+$('bdFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen().catch(() => {}); };
+addEventListener('resize', () => { if (BD.on) requestAnimationFrame(bdFit); });
+document.addEventListener('fullscreenchange', () => { $('bdFull').classList.toggle('on', !!document.fullscreenElement); if (BD.on) setTimeout(bdFit, 80); });
+document.addEventListener('keydown', e => {
+  if (!BD.on || e.altKey || e.ctrlKey || e.metaKey) return;
+  const typing = e.target.matches && e.target.matches('input, textarea, select');
+  if (e.key === 'Escape') { boardExit(); e.preventDefault(); return; }
+  if (typing) return;
+  // και τα «κλικ» παρουσίασης (PageDown / PageUp)
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { bdGo(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { bdGo(-1); e.preventDefault(); }
+});
+// Νέο περιεχόμενο (π.χ. νέα πράξη, αλλαγή καρτέλας) → ξανά προσαρμογή στην οθόνη
+{ let pend = false; new MutationObserver(ms => {
+    if (!BD.on || pend || !ms.some(m => m.type === 'childList' && m.target.closest && m.target.closest('section.active') && !m.target.closest('.bunit.bcur input'))) return;
+    pend = true; requestAnimationFrame(() => { pend = false; bdApply(); });
+  }).observe(document.querySelector('main'), { childList: true, subtree: true });
+  const orig = showTab;
+  showTab = function (id) { const r = orig.apply(this, arguments); if (BD.on) { BD.i = 0; requestAnimationFrame(bdApply); } return r; };
+}
+
+// ===== QR για το σπίτι: φτιάχνεται μέσα στην εφαρμογή (βιβλιοθήκη lib/qrcode.min.js), και χωρίς internet =====
+let qrLib = null;
+const loadQR = () => qrLib || (qrLib = window.qrcode ? Promise.resolve() : new Promise((res, rej) => {
+  const sc = document.createElement('script'); sc.src = 'lib/qrcode.min.js'; sc.onload = res; sc.onerror = () => { qrLib = null; rej(); }; document.head.appendChild(sc);
+}));
+function qrSvg(text) {
+  let q = null;
+  for (const ec of ['M', 'L']) { try { q = qrcode(0, ec); q.addData(text); q.make(); break; } catch (e) { q = null; } }
+  if (!q) return null;
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return { n, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><rect x="-4" y="-4" width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${d}" fill="#000"/></svg>` };
+}
+let qrCur = null;
+async function renderShareQR() {
+  const box = $('shQr'), url = $('shUrl').value; qrCur = null;
+  if (!url) return;
+  box.innerHTML = ''; box.classList.remove('long'); $('shQrPrint').disabled = true;
+  try { await loadQR(); } catch (e) { box.innerHTML = `<span class="qrerr">${L('Το QR δεν φορτώθηκε. Ανανεώστε τη σελίδα.', 'The QR code could not load. Please reload the page.')}</span>`; return; }
+  const q = qrSvg(url);
+  if (!q) { box.innerHTML = `<span class="qrerr">${L('Το κείμενο είναι πολύ μεγάλο για QR. Χρησιμοποιήστε τον σύνδεσμο ή μικρότερο κείμενο.', 'The text is too long for a QR code. Use the link, or a shorter text.')}</span>`; return; }
+  box.innerHTML = q.svg; box.classList.toggle('long', q.n > 60); qrCur = q; $('shQrPrint').disabled = false;
+}
+new MutationObserver(() => { if (!$('shareModal').hidden) renderShareQR(); }).observe($('shareModal'), { attributes: true, attributeFilter: ['hidden'] });
+$('shQrPrint').onclick = () => {
+  if (!qrCur) return;
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const txt = $('text').value.trim().replace(/\s+/g, ' '), short = txt.length > 70 ? txt.slice(0, 68).replace(/\s\S*$/, '') + '…' : txt;
+  const tb = document.querySelector('nav button[data-tab="' + curTab + '"]'), tabName = tb ? tb.textContent.trim() : '';
+  const card = `<div class="qcard"><h2>📚 ${L('Εξάσκηση στο σπίτι', 'Practice at home')}</h2>
+    <p>${L('Ανοίξτε την κάμερα του κινητού και στρέψτε την στον κωδικό.', 'Open the phone camera and point it at the code.')}</p>
+    <div class="qimg">${qrCur.svg}</div>
+    ${tabName ? `<p><b>${esc(tabName)}</b></p>` : ''}<p class="qtxt">«${esc(short)}»</p>
+    <p class="qsig">🔤 ${L('Γράμματα σε κουτάκια', 'Letters in boxes')}</p></div>`;
+  $('qrPrint').innerHTML = `<div class="qgrid">${card.repeat(4)}</div>`;
+  document.body.classList.add('qrprint');
+  const done = () => { document.body.classList.remove('qrprint'); $('qrPrint').innerHTML = ''; };
+  addEventListener('afterprint', done, { once: true });
+  setTimeout(() => window.print(), 30);
+};
 </script>
 </body>
 </html>
