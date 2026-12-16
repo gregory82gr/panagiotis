@@ -903,7 +903,7 @@
   }
 
   /* ===== Λειτουργία Πίνακα (προβολή σε διαδραστικό πίνακα) ===== */
-  @media (max-width: 600px) { .themes button.boardBtn { display: none; } }
+  @media (max-width: 600px) { .themes { flex-wrap: wrap; justify-content: flex-start; row-gap: 8px; } .themes button.boardBtn { padding: 0 10px; } .themes button.boardBtn .bl { display: none; } }
   body.board header, body.board #groups, body.board #navwrap, body.board #settings, body.board footer, body.board #doodles,
   body.board section.active > p.noprint, body.board section.active > .advbar, body.board section.active .hint,
   body.board section.active .sheet > h2.title, body.board section.active .printhead, body.board .toast { display: none !important; }
@@ -988,7 +988,7 @@
 </div>
 <div id="qrPrint" aria-hidden="true"></div>
 <header><h1>🔤 Γράμματα σε κουτάκια</h1>
-  <div class="themes noprint"><button class="helpBtn boardBtn" id="boardBtn" title="Λειτουργία Πίνακα: μόνο η λέξη ή η πράξη, σε μεγάλη προβολή για τον διαδραστικό πίνακα">📺 Πίνακας</button>
+  <div class="themes noprint"><button class="helpBtn boardBtn" id="boardBtn" title="Λειτουργία Πίνακα: μόνο η λέξη ή η πράξη, σε μεγάλη προβολή για τον διαδραστικό πίνακα" aria-label="Λειτουργία Πίνακα">📺<span class="bl"> Πίνακας</span></button>
     <button class="helpBtn" id="whyBtn" title="Η επιστημονική βάση της μεθόδου">💡 Γιατί κουτάκια;</button>
     <button class="helpBtn" id="helpBtn" title="Οδηγίες για αυτή τη σελίδα">❓ Βοήθεια</button>
     <span class="langsw nolang" role="group" aria-label="Γλώσσα / Language"><button type="button" data-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M10 7h17M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg></button><button type="button" data-lang="en" title="English" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button></span>
@@ -2877,6 +2877,7 @@
 // ===== Λεξικό διεπαφής: ελληνικά → αγγλικά (μόνο για τη γλώσσα EN) =====
 const I18N = {
 "📺 Πίνακας": "📺 Board",
+"Πίνακας": "Board",
 "Λειτουργία Πίνακα: μόνο η λέξη ή η πράξη, σε μεγάλη προβολή για τον διαδραστικό πίνακα": "Board mode: only the word or the operation, shown large for the interactive whiteboard",
 "Λειτουργία Πίνακα": "Board mode",
 "Προηγούμενη λέξη": "Previous word",
