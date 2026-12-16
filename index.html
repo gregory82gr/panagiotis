@@ -1289,6 +1289,7 @@
           <b>Android</b>: Settings → Accessibility → Text-to-speech → Greek ·
           <b>iPhone/iPad</b>: Settings → Accessibility → Spoken Content → Voices → Greek.</li>
         <li><b>Mac</b>: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Greek (Melina).</li>
+        <li><b>For a clearer, more natural voice</b>: on a computer, <b>Microsoft Edge</b> with internet gives the best Greek voices (Athina, Nestoras “Natural”), then Chrome (Google voice) · on <b>iPhone/iPad/Mac</b> download the <b>Enhanced or Premium</b> version of Melina from the same voices menu · on <b>Android</b> open Text-to-speech → ⚙️ Speech Services by Google → Install voice data → Greek and pick a high-quality voice. Then reopen the app.</li>
         <li>Computer voices read whole words well. Single syllables may sound a little “robotic”, so a teacher’s voice is always best.</li>
         <li>The app picks the <b>most natural Greek voice</b> on the device by itself (e.g. Edge’s “Natural” voices or Chrome’s Google voice). Offline it switches to a local voice automatically. In “⚙️ More settings” you can choose a <b>female or male voice</b> (if the device has both, e.g. Edge has Athina and Nestoras) or a specific voice (☁ = needs internet).</li>
       </ul>
@@ -1514,6 +1515,7 @@
           <b>Android</b>: Ρυθμίσεις → Προσβασιμότητα → Μετατροπή κειμένου σε ομιλία → Ελληνικά ·
           <b>iPhone/iPad</b>: Ρυθμίσεις → Προσβασιμότητα → Εκφώνηση περιεχομένου → Φωνές → Ελληνικά.</li>
         <li><b>Mac</b>: Ρυθμίσεις συστήματος → Προσβασιμότητα → Εκφωνημένο περιεχόμενο → Φωνή συστήματος → Διαχείριση φωνών → Ελληνικά (Melina).</li>
+        <li><b>Για πιο καθαρή και φυσική φωνή</b>: σε υπολογιστή ο <b>Microsoft Edge</b> με internet δίνει τις καλύτερες ελληνικές φωνές (Αθηνά, Νέστορας «Natural»), και μετά ο Chrome (φωνή Google) · σε <b>iPhone/iPad/Mac</b> κατεβάστε την έκδοση <b>«Βελτιωμένη» (Enhanced) ή «Premium»</b> της Melina από το ίδιο μενού φωνών · σε <b>Android</b> ανοίξτε Μετατροπή κειμένου σε ομιλία → ⚙️ Υπηρεσίες ομιλίας Google → Εγκατάσταση φωνητικών δεδομένων → Ελληνικά και διαλέξτε φωνή υψηλής ποιότητας. Μετά ανοίξτε ξανά την εφαρμογή.</li>
         <li>Οι μηχανικές φωνές διαβάζουν καλά ολόκληρες λέξεις. Μεμονωμένες συλλαβές μπορεί να ακουστούν λίγο «ρομποτικά», οπότε η φωνή του εκπαιδευτικού μένει πάντα η καλύτερη.</li>
         <li>Η εφαρμογή διαλέγει μόνη της την <b>πιο φυσική ελληνική φωνή</b> που έχει η συσκευή (π.χ. τις «Natural» φωνές του Edge ή τη φωνή Google του Chrome). Χωρίς internet περνά αυτόματα σε τοπική φωνή. Στο «⚙️ Περισσότερες ρυθμίσεις» μπορείτε να διαλέξετε <b>γυναικεία ή ανδρική φωνή</b> (αν η συσκευή έχει και τις δύο, π.χ. ο Edge έχει την Αθηνά και τον Νέστορα) ή μια συγκεκριμένη φωνή (☁ = χρειάζεται internet).</li>
       </ul>
@@ -3681,9 +3683,21 @@ function speechForm(text) {
 // τη θαυμαστική πρόταση (το «;» το παίρνουν για άνω τελεία). Χωρίζουμε το κείμενο σε προτάσεις και
 // δίνουμε σε καθεμιά δικό της ύψος/ρυθμό· στην ερώτηση και στο θαυμαστικό η τελευταία λέξη λέγεται χωριστά,
 // ψηλότερα (↗) ή πιο δυνατά, ώστε η διαφορά να ακούγεται σε κάθε φωνή.
-function prosodyChunks(text) {
+// Οι νευρωνικές φωνές (Edge Natural, Google, Apple Enhanced/Premium, Android) κάνουν μόνες τους φυσικό επιτονισμό
+// όταν βλέπουν «?» και «!». Εκεί κρατάμε την πρόταση ολόκληρη, με πολύ ήπιες διαφορές, γιατί το έντονο pitch
+// και το κόψιμο της τελευταίας λέξης τις κάνει να ακούγονται «παραμορφωμένες». Τις έντονες διαφορές τις κρατάμε
+// για τις παλιές μηχανικές φωνές, που αλλιώς διαβάζουν όλες τις προτάσεις ίδια.
+const isHQVoice = v => !!v && (/natural|premium|enhanced|neural|siri|google/i.test(v.name) || (/Android/i.test(navigator.userAgent) && !/espeak/i.test(v.name)));
+function prosodyChunks(text, hq) {
   const t = text.replace(/[;\u037E]/g, '?').replace(/[·\u0387]/g, ',');
   if (!/\S\s+\S/.test(t.trim())) return [{ text: t, pitch: 1, rate: 1 }];
+  if (hq) {
+    const soft = (t.match(/[^.?!…]+(?:[.?!…]+["»”’']*|$)/g) || [t]).map(raw => raw.trim()).filter(x => /[\p{L}\p{N}]/u.test(x)).map(sen => {
+      const end = (sen.replace(/["»”’'\s]+$/, '').match(/[.?!…]$/) || [''])[0];
+      return end === '?' ? { text: sen, pitch: 1.08, rate: 0.97 } : end === '!' ? { text: sen, pitch: 1.1, rate: 1.03 } : end === '…' ? { text: sen, pitch: 0.97, rate: 0.9 } : { text: sen, pitch: 1, rate: 1 };
+    });
+    return soft.length ? soft : [{ text: t, pitch: 1, rate: 1 }];
+  }
   const out = [];
   (t.match(/[^.?!…]+(?:[.?!…]+["»”’']*|$)/g) || [t]).forEach(raw => {
     const sen = raw.trim(); if (!/[\p{L}\p{N}]/u.test(sen)) return;
@@ -3709,8 +3723,10 @@ async function speak(text, btn, retry) {
     return;
   }
   speechSynthesis.cancel();
-  const base = $('slowSpeech').checked ? 0.6 : 0.95, voice = greekVoice;
-  const parts = prosodyChunks(speechForm(text));
+  // Πολύ χαμηλή ταχύτητα «τεντώνει» τη φωνή και την κάνει ρομποτική: η αργή εκφώνηση είναι ήπια (0,8)
+  const voice = greekVoice, hq = isHQVoice(voice);
+  const base = $('slowSpeech').checked ? (hq ? 0.8 : 0.72) : 1;
+  const parts = prosodyChunks(speechForm(text), hq);
   if (btn) btn.classList.add('on');
   parts.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c.text);
