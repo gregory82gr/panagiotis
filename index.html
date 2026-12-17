@@ -97,6 +97,7 @@
   .btn.outline { background: #fff; color: var(--pd); border: 1px solid var(--outline, #79747e); }
   .btn.outline:hover { background: var(--tab); }
   .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+  .needoff, .themes button.needoff { opacity: .42; cursor: not-allowed; box-shadow: none; filter: grayscale(.5); }
   .t1acts { display: flex; flex-wrap: wrap; gap: 10px; }
   .toast button { margin-left: 14px; background: none; border: 0; color: #d0bcff; font: inherit; font-weight: bold; cursor: pointer; padding: 4px 6px; }
   .btn.green { background: #2e8b57; } .btn.green:hover { background: #226b43; }
@@ -1072,7 +1073,7 @@
         <option value="text">Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)</option>
         <option value="bg">Χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια)</option>
       </select></label>
-    <button type="button" class="setshare" id="shareBtn" title="Ένας σύνδεσμος με το κείμενο και την καρτέλα, για εξάσκηση στο σπίτι">🔗 Σύνδεσμος για το σπίτι</button>
+    <button type="button" class="setshare needtext" id="shareBtn" title="Ένας σύνδεσμος με το κείμενο και την καρτέλα, για εξάσκηση στο σπίτι">🔗 Σύνδεσμος για το σπίτι</button>
     <button type="button" class="setmore" id="setMore" aria-expanded="false" aria-controls="setX">⚙️ <span class="l1">Περισσότερες ρυθμίσεις</span><span class="l2">Λιγότερες ρυθμίσεις</span> <span class="car" aria-hidden="true">▾</span></button>
     <div class="setx" id="setX">
       <label>Γράμματα:
@@ -1177,14 +1178,14 @@
   <section id="t1">
     <p class="hint">Γράψτε ή επικολλήστε το κείμενο εδώ. Οι λέξεις θα εμφανιστούν στις άλλες καρτέλες.</p>
     <textarea id="text" placeholder="π.χ. Η μαμά αγαπάει το παιδί."></textarea>
-    <p class="noprint t1acts"><button class="btn" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button>
+    <p class="noprint t1acts"><button class="btn needtext" data-goto="t2">Δείτε τις λέξεις σε κουτάκια ➜</button>
       <button class="btn outline" id="clearText" title="Σβήνει όλο το κείμενο. Μπορείτε να το φέρετε πίσω με την «Αναίρεση».">🧹 Καθαρισμός κειμένου</button></p>
   </section>
 
   <section id="t2">
     <p class="noprint">
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
-      <button class="btn green" id="pptBtn">📊 Αποθήκευση σε PowerPoint</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext" id="pptBtn">📊 Αποθήκευση σε PowerPoint</button>
       <span class="hint">Μία λέξη σε κάθε γραμμή.</span>
     </p>
     <div class="sheet" id="words"></div>
@@ -1192,17 +1193,17 @@
 
   <section id="t3">
     <p class="noprint">
-      <button class="btn" id="shuffleBtn">🔀 Ανακάτεμα ξανά</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn needtext" id="shuffleBtn">🔀 Ανακάτεμα ξανά</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Όλα τα γράμματα ανακατεμένα, έτοιμα για εκτύπωση και κόψιμο.</span>
     </p>
     <div class="sheet"><div class="mixed" id="mixed"></div></div>
   </section>
   <section id="t4">
     <p class="noprint">
-      <button class="btn" id="shuffle4">🔀 Ανακάτεμα ξανά</button>
-      <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn needtext" id="shuffle4">🔀 Ανακάτεμα ξανά</button>
+      <button class="btn clearBtn needtext">🧽 Σβήσε ό,τι γράφτηκε</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Κάθε λέξη με ανακατεμένα γράμματα. Ο μαθητής γράφει τη σωστή λέξη στα άδεια κουτάκια ή σέρνει εκεί τα γράμματα (με το δάχτυλο ή το ποντίκι).</span>
     </p>
     <div class="sheet"><h2 class="title">Βάλε τα γράμματα στη σωστή σειρά και γράψε τη λέξη</h2><div id="unscramble"></div></div>
@@ -1217,9 +1218,9 @@
         <option value="all">όλα τα γράμματα</option>
       </select></label>
       <label id="hintWrap" style="display:none"><input type="checkbox" id="hintColors"> Χρώμα στα άδεια κουτάκια (ροζ = φωνήεν, γαλάζιο = σύμφωνο)</label>
-      <button class="btn" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
-      <button class="btn clearBtn">🧽 Σβήσε ό,τι γράφτηκε</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn needtext" id="shuffle5" style="display:none">🔀 Κρύψε άλλα γράμματα</button>
+      <button class="btn clearBtn needtext">🧽 Σβήσε ό,τι γράφτηκε</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
       <span class="hint">Ο μαθητής συμπληρώνει τα γράμματα που λείπουν.</span>
     </p>
     <div class="sheet"><h2 class="title">Συμπλήρωσε τα γράμματα που λείπουν</h2><div id="fill"></div></div>
@@ -1233,8 +1234,8 @@
       <label style="border-color:transparent"><input type="checkbox" id="dgOnly" checked> Μόνο λέξεις με δίφθογγο</label>
     </div>
     <p class="noprint">
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
-      <button class="btn green" id="pptDig">📊 Αποθήκευση σε PowerPoint</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext" id="pptDig">📊 Αποθήκευση σε PowerPoint</button>
       <span class="hint">Οι δίφθογγοι εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο.</span>
     </p>
     <div class="sheet"><p class="digStats" id="digStats"></p><div id="digWords"></div></div>
@@ -1248,8 +1249,8 @@
       <label style="border-color:transparent"><input type="checkbox" id="dgOnly2" checked> Μόνο λέξεις με δίψηφο σύμφωνο</label>
     </div>
     <p class="noprint">
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
-      <button class="btn green" id="pptDig2">📊 Αποθήκευση σε PowerPoint</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext" id="pptDig2">📊 Αποθήκευση σε PowerPoint</button>
       <span class="hint">Τα δίψηφα σύμφωνα εμφανίζονται μαζί, σε ένα χρωματιστό παραλληλόγραμμο.</span>
     </p>
     <div class="sheet"><p class="digStats" id="digStats2"></p><div id="digWords2"></div></div>
@@ -1260,8 +1261,8 @@
       <div class="advseg" data-for="t8" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Άσκηση</button></div>
       <button class="btn outline advEx" data-tab="t8">📝 Βάλε παράδειγμα</button>
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
-      <button class="btn outline advAgain" data-tab="t8">🔄 Ξανά</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn outline advAgain needtext" data-tab="t8">🔄 Ξανά</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
     </div>
     <p class="hint noprint advhint" id="t8hint"></p>
     <div class="sheet"><h2 class="title" id="t8title"></h2><div id="t8out"></div></div>
@@ -1272,8 +1273,8 @@
       <div class="advseg" data-for="t9" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">👑 Βάλε κορώνα</button><button data-mode="cards">🃏 Κάρτες</button></div>
       <button class="btn outline advEx" data-tab="t9">📝 Βάλε παράδειγμα</button>
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
-      <button class="btn outline advAgain" data-tab="t9">🔄 Ξανά</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn outline advAgain needtext" data-tab="t9">🔄 Ξανά</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
     </div>
     <p class="hint noprint advhint" id="t9hint"></p>
     <div class="sheet"><h2 class="title" id="t9title"></h2><div id="t9out"></div></div>
@@ -1284,8 +1285,8 @@
       <div class="advseg" data-for="t10" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Πόσες συλλαβές;</button></div>
       <button class="btn outline advEx" data-tab="t10">📝 Βάλε παράδειγμα</button>
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
-      <button class="btn outline advAgain" data-tab="t10">🔄 Ξανά</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn outline advAgain needtext" data-tab="t10">🔄 Ξανά</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
     </div>
     <p class="hint noprint advhint" id="t10hint"></p>
     <div class="sheet"><h2 class="title" id="t10title"></h2><div id="t10out"></div></div>
@@ -1296,8 +1297,8 @@
       <div class="advseg" data-for="t11" role="group" aria-label="Τρόπος"><button data-mode="see">👀 Δες</button><button data-mode="do">✏️ Βάλε τον τόνο</button></div>
       <button class="btn outline advEx" data-tab="t11">📝 Βάλε παράδειγμα</button>
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
-      <button class="btn outline advAgain" data-tab="t11">🔄 Ξανά</button>
-      <button class="btn" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn outline advAgain needtext" data-tab="t11">🔄 Ξανά</button>
+      <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
     </div>
     <p class="hint noprint advhint" id="t11hint"></p>
     <div class="sheet"><h2 class="title" id="t11title"></h2><div id="t11out"></div></div>
@@ -4084,7 +4085,7 @@ function renderFill() {
   });
 }
 
-function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); updateHeads(); }
+function refresh() { save(); updateStyle(); renderWords(); renderMixed(); renderUnscramble(); renderFill(); updateHeads(); updNeedText(); }
 
 // Tabs
 // ===== Πλοήγηση σε 3 επίπεδα: ομάδα → υποομάδα → καρτέλα =====
@@ -4132,6 +4133,7 @@ function showTab(id) {
   document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
   if (curTab !== id) { const sec = $(id); if (sec) { sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); } }
   curTab = id;
+  updNeedText();
   document.body.classList.toggle('wide', id === 'brain');
   const navEl = document.querySelector('nav'), act = btn && vis.length > 1 ? btn : null;
   const reveal = (el, x) => { if (!x || el.scrollWidth <= el.clientWidth) return;
@@ -5274,6 +5276,26 @@ document.addEventListener('pointerdown', e => {
 // Καθαρισμός κειμένου (με δυνατότητα αναίρεσης)
 function updClear() { $('clearText').disabled = !$('text').value.trim(); }
 $('text').addEventListener('input', updClear);
+// Κουμπιά που χρειάζονται κείμενο: «σβηστά» όσο το «Κείμενο» είναι άδειο. Στο κλικ εξηγούν τι λείπει
+// (και στο κινητό / στον διαδραστικό πίνακα, όπου δεν φαίνεται το title).
+// Ο Πίνακας μένει ενεργός στις καρτέλες με δικό τους περιεχόμενο (Αλφάβητο, Αριθμοί).
+function needTextMsg() { return L('Γράψτε πρώτα κάτι στην καρτέλα «Κείμενο».', 'First type something in the “Text” tab.'); }
+function updNeedText() {
+  const empty = !$('text').value.trim(), own = curTab === 'alfa' || curTab === 'abc' || /^n\d/.test(curTab || '');
+  const set = (b, off) => {
+    if (b.dataset.t0 === undefined) b.dataset.t0 = b.getAttribute('title') || '';
+    if (b.classList.contains('needoff') === off) return;
+    b.classList.toggle('needoff', off); b.setAttribute('aria-disabled', off);
+    if (off) b.title = needTextMsg(); else if (b.dataset.t0) b.title = b.dataset.t0; else b.removeAttribute('title');
+  };
+  document.querySelectorAll('.needtext').forEach(b => set(b, empty));
+  set($('boardBtn'), empty && !own);
+}
+$('text').addEventListener('input', updNeedText);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.needoff'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation(); toast(needTextMsg());
+}, true);
 $('clearText').onclick = () => {
   const old = $('text').value;
   if (!old) return;
@@ -5284,7 +5306,7 @@ $('clearText').onclick = () => {
   u.onclick = () => { $('text').value = old; $('text').dispatchEvent(new Event('input')); t.remove(); };
   t.appendChild(u);
 };
-updClear();
+updClear(); updNeedText();
 
 // Ζωντανός εγκέφαλος: πλήρης οθόνη με λεζάντα του τρέχοντος βήματος
 (function () {
