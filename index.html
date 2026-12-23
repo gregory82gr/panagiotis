@@ -974,9 +974,150 @@
   .dndghost { position: fixed; left: 0; top: 0; z-index: 130; pointer-events: none; display: grid; place-items: center; border: 1.5px solid #000; background: #fff;
     box-shadow: 0 10px 24px rgba(0,0,0,.25); transform-origin: center; line-height: 1; }
   @media print { #unscramble .box.used { opacity: 1 !important; } }
+  /* ===== Εισαγωγή: κουτάκια από τον σωρό στη σειρά (μόνο την πρώτη φορά) ===== */
+  #intro { position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; touch-action: none; }
+  #intro .inbg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #fff 0, var(--bg) 45%, var(--head) 130%); }
+  #intro .inbox { position: absolute; left: 0; top: 0; will-change: transform; opacity: 0; }
+  #intro .inbox i { position: absolute; inset: 0; background: #fff; border: var(--ib) solid #333; border-radius: 4px; box-shadow: 0 3px 10px rgba(31,58,95,.18); }
+  #intro .inbox i.tint { box-shadow: none; opacity: 0; background: #d6ebff; } #intro .inbox.v i.tint { background: #ffd6e0; }
+  #intro .inbox svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #1e4fa8; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  #intro .inbox.v svg { stroke: #b3124a; }
+  #intro .inbox path { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+  @media print { #intro { display: none !important; } }
 </style>
 </head>
 <body>
+<script>
+// ===== Εισαγωγή 3 δευτερολέπτων =====
+// Κουτάκια πέφτουν σε σωρό, μπαίνουν στη σειρά, γράφονται τα γράμματα και ο τίτλος πετάει στη θέση του.
+// Παίζει μία φορά ανά συσκευή και μόνο στην αρχική· ξανά με ?intro στη διεύθυνση. Πάτημα, πλήκτρο ή κύλιση: παράλειψη.
+(() => {
+  let seen = false, theme = null;
+  try { seen = !!localStorage.getItem('gk_introSeen'); theme = localStorage.getItem('gk_theme'); } catch (e) { seen = true; }
+  const force = new URLSearchParams(location.search).has('intro');
+  if ((seen && !force) || !/^#?\/?$/.test(location.hash) || !Element.prototype.animate
+    || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (theme) document.body.className = 'th-' + theme;
+
+  const ROWS = ['Γράμματα', 'σε', 'κουτάκια'];
+  // Κάθε γράμμα με τις γραμμές του στη σειρά που γράφονται (πλαίσιο 100×100, γραμμή βάσης στο 72)
+  const ALPHA = 'M69 32C66 52 58 72 46 72C36 72 29 64 29 52C29 40 36 32 46 32C60 32 61 72 74 72';
+  const GLYPH = {
+    'Γ': ['M35 72V17H70'], 'ρ': ['M33 92V52C33 39 40 32 50 32C61 32 69 40 69 52C69 64 61 72 50 72C42 72 36 68 33 61'],
+    'α': [ALPHA], 'ά': [ALPHA, 'M49 20L56 8'],
+    'μ': ['M31 92V32V57C31 67 37 72 46 72C57 72 65 65 65 55V32V63C65 70 68 73 74 71'],
+    'τ': ['M28 34H72', 'M50 34V62C50 70 55 73 63 71'],
+    'σ': ['M75 34H50C37 34 29 42 29 53C29 64 37 72 48 72C59 72 67 64 67 53C67 43 61 36 52 34'],
+    'ε': ['M68 38C63 33 57 31 50 31C40 31 33 35 33 42C33 48 39 51 51 51C38 51 31 55 31 62C31 69 38 73 50 73C58 73 64 70 69 65'],
+    'κ': ['M34 32V72', 'M67 32L35 55', 'M46 48L69 72'],
+    'ο': ['M50 32C38 32 29 41 29 52C29 63 38 72 50 72C62 72 71 63 71 52C71 41 62 32 50 32'],
+    'υ': ['M31 32V54C31 66 38 72 49 72C61 72 69 63 69 50C69 42 67 36 64 32'],
+    'ι': ['M47 32V62C47 70 51 73 60 71']
+  };
+  const root = document.createElement('div');
+  root.id = 'intro'; root.className = 'noprint'; root.setAttribute('aria-hidden', 'true');
+  root.innerHTML = '<div class="inbg"></div>';
+  document.body.prepend(root);
+
+  let h1Anim = null, over = false;
+  const SKIP = ['pointerdown', 'keydown', 'wheel'];
+  const remove = () => { over = true; SKIP.forEach(t => removeEventListener(t, skip)); if (h1Anim) h1Anim.cancel(); root.remove(); };
+  function skip() {
+    if (over) return; over = true;
+    if (h1Anim) h1Anim.cancel();
+    root.style.pointerEvents = 'none';
+    root.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' });
+    setTimeout(remove, 230);
+  }
+  SKIP.forEach(t => addEventListener(t, skip, { passive: true }));
+
+  // Θέσεις των γραμμάτων του τίτλου στην κεφαλίδα· αν ο τίτλος είναι αλλιώς (αγγλικά), μοιράζονται στο πλάτος του.
+  function titleSpots(h1, n) {
+    const fs = parseFloat(getComputedStyle(h1).fontSize), range = document.createRange(), rects = [];
+    const w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    for (let t; (t = w.nextNode());) for (const m of t.data.matchAll(/\p{L}/gu)) {
+      range.setStart(t, m.index); range.setEnd(t, m.index + m[0].length); rects.push(range.getBoundingClientRect());
+    }
+    range.selectNodeContents(h1); const all = range.getBoundingClientRect();
+    return Array.from({ length: n }, (_, i) => {
+      const r = rects.length === n ? rects[i] : { left: all.left + all.width * i / n, width: all.width / n, top: all.top, height: all.height };
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, fs };
+    });
+  }
+
+  function play() {
+    if (over) return;
+    try { localStorage.setItem('gk_introSeen', '1'); } catch (e) {}
+    const W = root.clientWidth, H = root.clientHeight;
+    const S = Math.floor(Math.min(W * .92 / 8, H / 7, 96)), line = Math.max(2, Math.round(S * .035)), step = S - line;
+    root.style.setProperty('--ib', line + 'px');
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const at = (x, y, r = 0, k = 1) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${k.toFixed(3)})`;
+
+    // Στόχοι: τρεις σειρές στο κέντρο
+    const boxes = [], gap = S * .34, top = Math.max(S * .4, H * .42 - (3 * S + 2 * gap) / 2);
+    ROWS.forEach((word, r) => [...word].forEach((ch, c) => boxes.push({ ch, x: (W - (word.length - 1) * step - S) / 2 + c * step, y: top + r * (S + gap) })));
+
+    // Σωρός: στρώσεις 7-6-4-1 με τυχαία μετατόπιση και κλίση, τυχαία μοιρασμένες στα γράμματα
+    const pile = [], floor = H - S * 1.12;
+    [7, 6, 4, 1].forEach((n, l) => { for (let i = 0; i < n; i++) pile.push({ l,
+      x: W / 2 - S / 2 + (i - (n - 1) / 2) * S * 1.02 + rnd(-.16, .16) * S, y: floor - l * S * .8 + rnd(-.07, .07) * S, r: rnd(-28, 28) }); });
+    for (let i = pile.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pile[i], pile[j]] = [pile[j], pile[i]]; }
+
+    const h1 = document.querySelector('header h1'), spots = titleSpots(h1, boxes.length);
+    boxes.forEach((b, i) => {
+      const p = pile[i], el = document.createElement('div');
+      el.className = 'inbox' + (/[αάειου]/.test(b.ch) || b.ch === 'ο' ? ' v' : '');
+      el.style.width = el.style.height = S + 'px';
+      el.innerHTML = '<i></i><i class="tint"></i><svg viewBox="0 0 100 100">' + GLYPH[b.ch].map(d => `<path pathLength="1" d="${d}"/>`).join('') + '</svg>';
+      root.append(el);
+      // 1. Πέφτει στον σωρό
+      const fall = p.l * 90 + rnd(0, 90), r0 = p.r + rnd(-120, 120);
+      el.animate([
+        { opacity: 1, transform: at(p.x + rnd(-1, 1) * S, -S * 1.6, r0), easing: 'cubic-bezier(.5,.05,.9,.6)' },
+        { opacity: 1, transform: at(p.x, p.y, p.r * 1.3), offset: .7, easing: 'ease-out' },
+        { opacity: 1, transform: at(p.x, p.y - S * .12, p.r * .8), offset: .85, easing: 'ease-in' },
+        { opacity: 1, transform: at(p.x, p.y, p.r) }
+      ], { duration: 460, delay: fall, fill: 'both' });
+      // 2. Μπαίνει στη σειρά
+      const go = 800 + i * 21, dur = 560;
+      el.animate([
+        { transform: at(p.x, p.y, p.r), easing: 'cubic-bezier(.35,0,.6,1)' },
+        { transform: at(p.x + (b.x - p.x) * .55, Math.min(p.y, b.y) - S * .45, p.r * -.5, 1.16), offset: .55, easing: 'cubic-bezier(.4,0,.3,1)' },
+        { transform: at(b.x, b.y + S * .06, 0, .96), offset: .86, easing: 'ease-out' },
+        { transform: at(b.x, b.y) }
+      ], { duration: dur, delay: go, fill: 'forwards' });
+      // 3. Γράφεται το γράμμα και χρωματίζεται το κουτάκι
+      const paths = [...el.querySelectorAll('path')], lens = paths.map(x => { x.removeAttribute('pathLength'); const n = x.getTotalLength(); x.setAttribute('pathLength', 1); return n; });
+      const sum = lens.reduce((a, n) => a + n, 0), write = 440; let t = go + dur - 40;
+      el.querySelector('.tint').animate({ opacity: [0, 1] }, { duration: 300, delay: t + 80, fill: 'forwards' });
+      paths.forEach((x, k) => {
+        const d = write * lens[k] / sum;
+        x.animate({ opacity: [1, 1], strokeDashoffset: [1, 0] }, { duration: d, delay: t, fill: 'forwards', easing: paths.length > 1 ? 'linear' : 'ease-in-out' });
+        t += d;
+      });
+      // 4. Μικρό κύμα χαράς
+      const col = Math.round((b.x - W / 2) / step + 4);
+      el.animate([{ transform: at(b.x, b.y) }, { transform: at(b.x, b.y - S * .16, 0, 1.05) }, { transform: at(b.x, b.y) }],
+        { duration: 210, delay: 2060 + col * 16, easing: 'ease-in-out' });
+      // 5. Πετάει στη θέση του μέσα στον τίτλο της κεφαλίδας
+      const s = spots[i], k = s.fs * 1.3 / S, out = 2400 + i * 6;
+      el.animate([
+        { transform: at(b.x, b.y), opacity: 1 },
+        { opacity: 1, offset: .8 },
+        { transform: at(s.x - S / 2, s.y - S / 2, 0, k), opacity: 0 }
+      ], { duration: 498, delay: out, fill: 'forwards', easing: 'cubic-bezier(.5,0,.2,1)' });
+      el.querySelectorAll('i').forEach(x => x.animate({ opacity: [1, 0] }, { duration: 260, delay: out + 150, fill: 'forwards' }));
+    });
+    h1Anim = h1.animate([{ opacity: 0 }, { opacity: 0, offset: .93 }, { opacity: 1 }], { duration: 3000 });
+    root.querySelector('.inbg').animate({ opacity: [1, 0] }, { duration: 480, delay: 2470, fill: 'forwards', easing: 'ease-in-out' }).finished.then(() => {
+      root.style.pointerEvents = 'none'; setTimeout(remove, 50);
+    }, () => {});
+  }
+  // Ξεκινά όταν η σελίδα είναι έτοιμη και ορατή, ώστε η κίνηση να είναι ομαλή.
+  document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => { try { play(); } catch (e) { remove(); } })));
+})();
+</script>
 <div id="doodles" aria-hidden="true"></div>
 <div class="boardbar noprint" id="boardBar" role="toolbar" aria-label="Λειτουργία Πίνακα" hidden>
   <button type="button" id="bdPrev" title="Προηγούμενη λέξη" aria-label="Προηγούμενη λέξη">◀</button><span class="bdpos" id="bdPos" aria-live="polite"></span><button type="button" id="bdNext" title="Επόμενη λέξη" aria-label="Επόμενη λέξη">▶</button>
