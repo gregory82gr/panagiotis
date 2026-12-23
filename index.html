@@ -27,6 +27,11 @@
 <meta name="twitter:image" content="https://gregory82gr.github.io/panagiotis/og-image.png">
 <script src="lib/pptxgen.bundle.js"></script>
 <style>
+  /* Comic Relief (άδεια SIL OFL, fonts/COMIC-RELIEF-LICENSE): κατεβαίνει μόνο όταν την επιλέξει κάποιος */
+  @font-face { font-family: 'Comic Relief'; font-weight: 400; font-display: swap; src: url(fonts/comic-relief-greek-400.woff2) format('woff2'); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+  @font-face { font-family: 'Comic Relief'; font-weight: 700; font-display: swap; src: url(fonts/comic-relief-greek-700.woff2) format('woff2'); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+  @font-face { font-family: 'Comic Relief'; font-weight: 400; font-display: swap; src: url(fonts/comic-relief-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: 'Comic Relief'; font-weight: 700; font-display: swap; src: url(fonts/comic-relief-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
   :root { --box: var(--boxscreen, 18mm); --font: 70%; --family: Arial, sans-serif; }
 
   body, body.th-blue { --head:#cfe0f5; --headtext:#1f3a5f; --p:#4a7bb7; --pd:#3a659c; --tab:#e6eefa; --tabtext:#2c4a72; --line:#d5deeb; --bg:#f4f8fd; }
@@ -1229,6 +1234,7 @@
         <option value="Arial, sans-serif">Arial</option>
         <option value="Verdana, sans-serif">Verdana</option>
         <option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans</option>
+        <option value="'Comic Relief', 'Comic Sans MS', cursive">Comic Relief (πιο στρογγυλά)</option>
         <option value="'Times New Roman', serif">Times New Roman</option>
       </select></label>
       <label data-only="t4 t5"><input type="checkbox" id="strictTonos" checked> Ο έλεγχος μετράει τόνους και διαλυτικά</label>
@@ -1499,7 +1505,7 @@
         <li><b>Box size</b>: slide for bigger or smaller boxes. The number shows the real printed size in centimetres.</li>
         <li><b>Letter size</b>: how much of the box the letter fills.</li>
         <li><b>Letters</b>: as typed, CAPITALS with stress marks, CAPITALS without stress marks (as Greeks write capitals), or lower case.</li>
-        <li><b>Font</b>: Arial, Verdana, Comic Sans or Times New Roman.</li>
+        <li><b>Font</b>: Arial, Verdana, Comic Sans, Comic Relief (rounder letters) or Times New Roman. For Comic Relief to show in PowerPoint too, install it on that computer from <a href="https://fonts.google.com/specimen/Comic+Relief" target="_blank" rel="noopener">Google Fonts</a> (free).</li>
         <li><b>Colours</b>: none, coloured letters (vowels red, consonants blue) or coloured boxes (vowels pink, consonants light blue).</li>
         <li><b>Checking counts stress marks and diaeresis</b>: when ticked, «α» is not accepted for «ά» in the exercises.</li>
         <li><b>Student name / “Name / Date” line</b>: every sheet (tabs 2 to 11) has a line “Name: ____ Date: ____” at the top. If you type a name, it is printed filled in; if not, there is a line for the learner to write on. “Today’s date” fills in the date. For privacy, the name is not saved and is lost when you close the page.</li>
@@ -1740,7 +1746,7 @@
         <li><b>Μέγεθος κουτακιών</b>: σύρετε για μεγαλύτερα ή μικρότερα κουτάκια. Ο αριθμός δείχνει το πραγματικό μέγεθος στην εκτύπωση σε εκατοστά.</li>
         <li><b>Μέγεθος γραμμάτων</b>: πόσο γεμίζει το γράμμα το κουτάκι.</li>
         <li><b>Γράμματα</b>: όπως τα γράψατε, ΚΕΦΑΛΑΙΑ με τόνους, ΚΕΦΑΛΑΙΑ χωρίς τόνους, ή πεζά.</li>
-        <li><b>Γραμματοσειρά</b>: Arial, Verdana, Comic Sans ή Times New Roman.</li>
+        <li><b>Γραμματοσειρά</b>: Arial, Verdana, Comic Sans, Comic Relief (πιο στρογγυλά γράμματα) ή Times New Roman. Για να φαίνεται η Comic Relief και στο PowerPoint, εγκαταστήστε τη στον υπολογιστή από το <a href="https://fonts.google.com/specimen/Comic+Relief" target="_blank" rel="noopener">Google Fonts</a> (δωρεάν).</li>
         <li><b>Χρώματα</b>: χωρίς χρώμα, χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε) ή χρωματιστά κουτάκια (φωνήεντα ροζ, σύμφωνα γαλάζια).</li>
         <li><b>Ο έλεγχος μετράει τόνους και διαλυτικά</b>: αν είναι τσεκαρισμένο, στις ασκήσεις το «α» δεν περνάει για «ά».</li>
         <li><b>Όνομα μαθητή / Γραμμή «Όνομα / Ημερομηνία»</b>: στην κορυφή κάθε φύλλου (καρτέλες 2 έως 11) υπάρχει γραμμή «Όνομα: ____ Ημερομηνία: ____». Αν γράψετε όνομα, τυπώνεται συμπληρωμένο. Αν το αφήσετε κενό, μένει γραμμή για να γράψει το παιδί. Με το «Σημερινή ημερομηνία» μπαίνει αυτόματα η σημερινή ημερομηνία. Για λόγους απορρήτου, το όνομα δεν αποθηκεύεται και χάνεται όταν κλείσει η σελίδα.</li>
@@ -2926,7 +2932,7 @@
       <h3>Contact</h3>
       <p>For any question: Panagiotis Amanatidis, <a href="mailto:panaman.consulting@gmail.com">panaman.consulting@gmail.com</a>.</p>
       <h3>Software licences</h3>
-      <p>The app is released under the <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> licence. It uses the <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> library (MIT licence).</p>
+      <p>The app is released under the <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> licence. It uses the <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> library (MIT licence) and the <a href="https://github.com/loudifier/Comic-Relief" target="_blank" rel="noopener">Comic Relief</a> font (SIL Open Font License).</p>
     </div>
     <div class="sheet biotext l-el">
       <h2>🔒 Απόρρητο και προσωπικά δεδομένα</h2>
@@ -2954,7 +2960,7 @@
       <h3>Επικοινωνία</h3>
       <p>Για οποιαδήποτε ερώτηση: Παναγιώτης Αμανατίδης, <a href="mailto:panaman.consulting@gmail.com">panaman.consulting@gmail.com</a>.</p>
       <h3>Άδειες λογισμικού</h3>
-      <p>Η εφαρμογή διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Χρησιμοποιεί τη βιβλιοθήκη <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> (άδεια MIT).</p>
+      <p>Η εφαρμογή διατίθεται με άδεια <a href="https://github.com/gregory82gr/panagiotis/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Χρησιμοποιεί τη βιβλιοθήκη <a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> (άδεια MIT) και τη γραμματοσειρά <a href="https://github.com/loudifier/Comic-Relief" target="_blank" rel="noopener">Comic Relief</a> (άδεια SIL Open Font License).</p>
     </div>
   </section>
 
@@ -3151,6 +3157,7 @@ const I18N = {
 "ΚΕΦΑΛΑΙΑ χωρίς τόνους": "CAPITALS without stress marks",
 "πεζά": "lower case",
 "Γραμματοσειρά:": "Font:",
+"Comic Relief (πιο στρογγυλά)": "Comic Relief (rounder)",
 "Χρώματα:": "Colours:",
 "Χωρίς χρώματα": "No colours",
 "Χρωματιστά γράμματα (φωνήεντα κόκκινα, σύμφωνα μπλε)": "Coloured letters (vowels red, consonants blue)",
@@ -4082,6 +4089,8 @@ function updateStyle() {
   fitBoxes();
   r.setProperty('--fontk', $('fontSize').value / 100 * 1.0);
   r.setProperty('--family', $('family').value);
+  // Φορτώνει και τα έντονα από τώρα, ώστε να είναι έτοιμα στην εκτύπωση
+  if (document.fonts && $('family').value.includes('Comic Relief')) ['400', '700'].forEach(w => document.fonts.load(w + " 20px 'Comic Relief'", 'Αα1').catch(() => {}));
   $('boxSizeVal').textContent = ($('boxSize').value / 10).toFixed(1).replace('.', ',') + ' εκ.';
   $('fontSizeVal').textContent = $('fontSize').value + '%';
 }

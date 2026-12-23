@@ -45,7 +45,7 @@
 
 - Μέγεθος κουτακιών (σε εκατοστά) και μέγεθος γραμμάτων
 - Κεφαλαία με ή χωρίς τόνους, πεζά, ή όπως τα γράψατε
-- Γραμματοσειρά
+- Γραμματοσειρά: Arial (προεπιλογή), Verdana, Comic Sans, Comic Relief (πιο στρογγυλά γράμματα) ή Times New Roman
 - Χρωματισμός φωνηέντων και συμφώνων (στα γράμματα ή στο φόντο)
 - Γραμμή «Όνομα / Ημερομηνία» στην κορυφή κάθε φύλλου, με όνομα μαθητή (δεν αποθηκεύεται) και σημερινή ημερομηνία προαιρετικά
 - Κράτημα ή αφαίρεση σημείων στίξης
@@ -61,7 +61,7 @@
 
 ## Τεχνικά
 
-Ένα μόνο αρχείο `index.html`, χωρίς εγκατάσταση. Για το PowerPoint χρησιμοποιείται η βιβλιοθήκη [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) (άδεια MIT), η οποία βρίσκεται μέσα στο repository (`lib/`), οπότε δεν φορτώνεται τίποτα από τρίτους. Το ίδιο και για το QR code: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) του Kazuhiko Arase (άδεια MIT), στο `lib/qrcode.min.js`.
+Ένα μόνο αρχείο `index.html`, χωρίς εγκατάσταση. Για το PowerPoint χρησιμοποιείται η βιβλιοθήκη [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) (άδεια MIT), η οποία βρίσκεται μέσα στο repository (`lib/`), οπότε δεν φορτώνεται τίποτα από τρίτους. Το ίδιο και για το QR code: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) του Kazuhiko Arase (άδεια MIT), στο `lib/qrcode.min.js`. Η γραμματοσειρά [Comic Relief](https://github.com/loudifier/Comic-Relief) (άδεια SIL Open Font License) βρίσκεται στο `fonts/` και φορτώνεται από εκεί, όχι από τρίτους.
 
 ## Απόρρητο
 
