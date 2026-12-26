@@ -353,9 +353,8 @@
   .box.blank.hc { background: #cfe3ff !important; }
   .box input { width: 100%; height: 100%; border: 0; background: transparent; text-align: center;
     font: inherit; color: #333; padding: 0; outline: none; }
-  .box input:focus { background: #fff8d6; }
   .box input.ok { color: #2e8b57; }
-  .box input.bad { color: #c62828; background: #ffecec; }
+  .box input.bad { color: #c62828; }
   .task { display: flex; align-items: flex-start; gap: calc(var(--box) * 0.6); margin-bottom: calc(var(--box) * 0.5);
     break-inside: avoid; }
   .task .num { font-size: calc(var(--box) * 0.45); min-width: 1.6em; padding-top: calc(var(--box) * 0.2); }
@@ -462,6 +461,12 @@
   textarea:hover, select:hover, input[type=number]:hover, input[type=text]:hover { border-color: #1d1b20; }
   textarea:focus, select:focus, input[type=number]:focus, input[type=text]:focus, input:not([type]):focus { outline: none; border-color: var(--p); box-shadow: inset 0 0 0 1px var(--p); }
   .box input { font-size: inherit !important; font-family: inherit !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  /* Διάφανο πεδίο, αλλιώς το λευκό των πεδίων φόρμας κρύβει το χρώμα του κουτακιού (ροζ / γαλάζιο) */
+  .box.blank input { background: transparent !important; }
+  @media screen {
+    .box.blank input.bad { background: #ffecec !important; }
+    .box.blank input:focus { background: #fff8d6 !important; }
+  }
   input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; }
   input[type=range] { cursor: pointer; }
   /* Chips (επιλογές εύρους αριθμών) */
@@ -1410,6 +1415,7 @@
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
       <button class="btn outline advAgain needtext" data-tab="t8">🔄 Ξανά</button>
       <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext advPpt" data-tab="t8">📊 Αποθήκευση σε PowerPoint</button>
     </div>
     <p class="hint noprint advhint" id="t8hint"></p>
     <div class="sheet"><h2 class="title" id="t8title"></h2><div id="t8out"></div></div>
@@ -1422,6 +1428,7 @@
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
       <button class="btn outline advAgain needtext" data-tab="t9">🔄 Ξανά</button>
       <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext advPpt" data-tab="t9">📊 Αποθήκευση σε PowerPoint</button>
     </div>
     <p class="hint noprint advhint" id="t9hint"></p>
     <div class="sheet"><h2 class="title" id="t9title"></h2><div id="t9out"></div></div>
@@ -1434,6 +1441,7 @@
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
       <button class="btn outline advAgain needtext" data-tab="t10">🔄 Ξανά</button>
       <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext advPpt" data-tab="t10">📊 Αποθήκευση σε PowerPoint</button>
     </div>
     <p class="hint noprint advhint" id="t10hint"></p>
     <div class="sheet"><h2 class="title" id="t10title"></h2><div id="t10out"></div></div>
@@ -1446,6 +1454,7 @@
       <button class="btn outline advRestore">↩ Το δικό μου κείμενο</button>
       <button class="btn outline advAgain needtext" data-tab="t11">🔄 Ξανά</button>
       <button class="btn needtext" onclick="window.print()">🖨️ Εκτύπωση</button>
+      <button class="btn green needtext advPpt" data-tab="t11">📊 Αποθήκευση σε PowerPoint</button>
     </div>
     <p class="hint noprint advhint" id="t11hint"></p>
     <div class="sheet"><h2 class="title" id="t11title"></h2><div id="t11out"></div></div>
@@ -1563,7 +1572,7 @@
       <h3 id="en-h-t5">5. Fill in the letters</h3>
       <ul>
         <li>The words with some letters hidden. Under “Hide” choose vowels, consonants, random letters or all the letters. With “all”, the learner writes the whole word, e.g. after a dictation.</li>
-        <li>With “all” and “random” you can tick <b>“Colour in empty boxes”</b>, so each empty box shows which kind of letter is expected: pink for a vowel, light blue for a consonant. The colours print too.</li>
+        <li>With “all” and “random” you can tick <b>“Colour in empty boxes”</b>, so each empty box shows which kind of letter is expected: pink for a vowel, light blue for a consonant. When you choose “Colours” in the settings it is ticked for you, and you can untick it. The colours print too.</li>
         <li>With random letters, the <b>Hide other letters</b> button makes a new version.</li>
         <li>Filling in and checking work as in tab 4.</li>
         <li><b>Keyboard</b>: after each letter the cursor moves to the next box. <b>Backspace</b> erases and goes back, <b>← →</b> move, <b>Home / End</b> jump to the start / end of the word. <b>Pasting</b> spreads the letters over the boxes. The same works in tab 4.</li>
@@ -1594,6 +1603,7 @@
         <li>Each tab has two modes: <b>👀 See</b> (presentation) and <b>✏️ Exercise</b> (the learner answers on screen or on paper).</li>
         <li><b>📝 Use an example</b>: puts in a ready-made text that suits the tab. Your own text is not lost: it comes back with <b>↩ My own text</b>.</li>
         <li><b>🔄 Again</b>: clears the exercise answers.</li>
+        <li><b>📊 Save as PowerPoint</b>: downloads what the tab is showing (👀 See, ✏️ Exercise or 🃏 Cards). Exercises are always saved blank, without the answers.</li>
       </ul>
 
       <h3 id="en-h-t8">8. Punctuation</h3>
@@ -1814,7 +1824,7 @@
       <h3 id="h-t5">5. Συμπλήρωσε τα γράμματα</h3>
       <ul>
         <li>Οι λέξεις με κάποια γράμματα κρυμμένα. Στο «Κρύψε» διαλέγετε φωνήεντα, σύμφωνα, τυχαία γράμματα ή όλα τα γράμματα. Με το «όλα», το παιδί γράφει ολόκληρη τη λέξη, π.χ. μετά από υπαγόρευση.</li>
-        <li>Στα «όλα» και «τυχαία» μπορείτε να τσεκάρετε <b>«Χρώμα στα άδεια κουτάκια»</b>. Έτσι κάθε άδειο κουτάκι δείχνει τι γράμμα περιμένουμε: ροζ για φωνήεν, γαλάζιο για σύμφωνο. Τα χρώματα βγαίνουν και στην εκτύπωση.</li>
+        <li>Στα «όλα» και «τυχαία» μπορείτε να τσεκάρετε <b>«Χρώμα στα άδεια κουτάκια»</b>. Έτσι κάθε άδειο κουτάκι δείχνει τι γράμμα περιμένουμε: ροζ για φωνήεν, γαλάζιο για σύμφωνο. Όταν επιλέγετε «Χρώματα» στις ρυθμίσεις, τσεκάρεται μόνο του, και μπορείτε να το βγάλετε. Τα χρώματα βγαίνουν και στην εκτύπωση.</li>
         <li>Με τα τυχαία γράμματα εμφανίζεται το κουμπί <b>Κρύψε άλλα γράμματα</b>, που βγάζει νέα εκδοχή.</li>
         <li>Η συμπλήρωση και ο έλεγχος δουλεύουν όπως στην καρτέλα 4.</li>
         <li><b>Πληκτρολόγιο</b>: μετά από κάθε γράμμα ο κέρσορας πάει στο επόμενο κουτάκι. Το <b>Backspace</b> σβήνει και γυρίζει πίσω, τα <b>βελάκια ← →</b> μετακινούν, το <b>Home / End</b> πάει στην αρχή / στο τέλος της λέξης. Με <b>επικόλληση</b> τα γράμματα μοιράζονται στα κουτάκια. Ισχύει και για την καρτέλα 4.</li>
@@ -1845,6 +1855,7 @@
         <li>Κάθε καρτέλα έχει δύο τρόπους: <b>👀 Δες</b> (παρουσίαση) και <b>✏️ Άσκηση</b> (το παιδί απαντά στην οθόνη ή στο χαρτί).</li>
         <li><b>📝 Βάλε παράδειγμα</b>: βάζει έτοιμο κείμενο που ταιριάζει στην καρτέλα. Το δικό σας κείμενο δεν χάνεται: επιστρέφει με το <b>↩ Το δικό μου κείμενο</b>.</li>
         <li><b>🔄 Ξανά</b>: καθαρίζει τις απαντήσεις της άσκησης.</li>
+        <li><b>📊 Αποθήκευση σε PowerPoint</b>: κατεβάζει αυτό που βλέπετε στην καρτέλα (👀 Δες, ✏️ Άσκηση ή 🃏 Κάρτες). Οι ασκήσεις βγαίνουν πάντα άδειες, χωρίς τις απαντήσεις.</li>
       </ul>
 
       <h3 id="h-t8">8. Σημεία στίξης</h3>
@@ -4207,11 +4218,18 @@ function renderUnscramble() {
   });
 }
 
+// Τα άδεια κουτάκια ακολουθούν τη γενική ρύθμιση «Χρώματα», εκτός αν ο δάσκαλος
+// άλλαξε το κουτί «Χρώμα στα άδεια κουτάκια» μετά την τελευταία αλλαγή χρωμάτων.
+function syncHintColors() {
+  const col = $('colorMode').value, own = localStorage.getItem('gk_hintColors'), at = localStorage.getItem('gk_hintFor');
+  const keep = own !== null && (at === col || (at === null && own === '1'));
+  return $('hintColors').checked = keep ? own === '1' : col !== 'none';
+}
 function renderFill() {
   const box = $('fill'); box.innerHTML = '';
   const words = uniqueWords();
   if (!words.length) { box.innerHTML = EMPTY; return; }
-  const mode = $('hideMode').value;
+  const mode = $('hideMode').value, hint = syncHintColors();
   words.forEach((w, n) => {
     const L = letters(w);
     let mask;
@@ -4226,7 +4244,7 @@ function renderFill() {
       if (mask.every(Boolean)) mask[0] = false;   // να μένει τουλάχιστον ένα γράμμα
     }
     const row = makeRow(L, mask);
-    if ($('hintColors').checked && (mode === 'all' || mode === 'r'))
+    if (hint && (mode === 'all' || mode === 'r'))
       row.querySelectorAll('.box.blank').forEach(b => {
         const k = kind(b.querySelector('input').dataset.answer);
         if (k) b.classList.add(k === 'v' ? 'hv' : 'hc');
@@ -5922,6 +5940,7 @@ function stressChip(n, pos) {
   return c;
 }
 const t11Words = () => advWords().map(w => $('caseMode').value === 'upperNoTonos' ? w.toUpperCase() : applyCase(w));
+const t11Practice = () => advUnique(t11Words()).filter(w => syllabify(w).length > 1 && (w.normalize('NFD').match(/[́́]/g) || []).length === 1);
 function renderT11() {
   const out = $('t11out'); out.innerHTML = '';
   const W = t11Words();
@@ -5939,7 +5958,7 @@ function renderT11() {
     advSetHint('t11', 'Η συλλαβή που ακούγεται πιο δυνατά είναι κόκκινη. Ο τόνος μπαίνει πάντα σε μία από τις τρεις τελευταίες συλλαβές. Οι λέξεις με μία συλλαβή δεν παίρνουν τόνο (εκτός από λίγες, όπως «πού;», «πώς;», «ή»).');
     return;
   }
-  const U = advUnique(W).filter(w => syllabify(w).length > 1 && (w.normalize('NFD').match(/[́́]/g) || []).length === 1);
+  const U = t11Practice();
   if (!U.length) { out.innerHTML = '<p class="empty">Δεν υπάρχουν λέξεις με τόνο και δύο ή περισσότερες συλλαβές. Δοκιμάστε το «📝 Βάλε παράδειγμα».</p>'; advSetHint('t11', ''); return; }
   let ok = 0;
   U.forEach((w, i) => {
@@ -5984,6 +6003,195 @@ function renderAdvTab(tab) {
   ADV_RENDER[tab]();
 }
 function renderAdv() { ADV_TABS.forEach(renderAdvTab); }
+
+// --- Εξαγωγή των προχωρημένων σε PowerPoint: ό,τι δείχνει η καρτέλα (παρουσίαση, άσκηση ή κάρτες) ---
+// Οι ασκήσεις βγαίνουν άδειες, ό,τι κι αν έχει απαντήσει το παιδί στην οθόνη.
+const ADV_FILE = { t8: 'σημεία-στίξης', t9: 'κεφαλαία', t10: 'συλλαβές', t11: 'τόνος' };
+const tr = s => EN && I18N[s] || s;
+function advDeck(tab) {
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_WIDE';
+  const D = { pptx, W: 13.33, M: 0.4, bottom: 7.1, face: $('family').value.split(',')[0].replace(/'/g, '').trim() };
+  D.w = D.W - 2 * D.M;
+  D.text = (slide, t, o) => slide.addText(t, { margin: 0, valign: 'middle', fontFace: 'Arial', fontSize: 14, color: '333333', lang: EN ? 'en-GB' : 'el-GR', ...o });
+  D.slide = () => {
+    const s = pptx.addSlide();
+    D.text(s, tr(ADV_TITLE[tab][advMode[tab]]), { x: D.M, y: 0.25, w: D.w, h: 0.55, fontSize: 24, bold: true });
+    return s;
+  };
+  return D;
+}
+const pptTint = hex => '#' + [1, 3, 5].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * 0.13).toString(16).padStart(2, '0')).join('');
+function pptBadge(D, slide, key, x, y, h) {
+  const c = PM[key].c;
+  D.text(slide, key === '«' ? '« »' : key, { shape: D.pptx.ShapeType.ellipse, x, y, w: h, h, align: 'center', wrap: false, bold: true, fontSize: h * 72 * (key === '«' ? 0.36 : 0.55),
+    color: c.slice(1), fill: { color: pptTint(c).slice(1) }, line: { color: c.slice(1), width: 2 } });
+}
+const pptCanvas = document.createElement('canvas').getContext('2d');
+// Προτάσεις: κάθε πρόταση ένα κείμενο που διορθώνεται κανονικά στο PowerPoint. Μετράμε τις γραμμές για να ξέρουμε πόσες χωράνε.
+// items: για κάθε πρόταση, λίστα από κομμάτια { t: κείμενο, o: μορφή, s: κενό }
+function pptSentences(D, items, top, bottom, head) {
+  const PT = 30, LINE = PT * 1.45 / 72, GAP = 0.22, maxLines = Math.floor((bottom - top) / LINE);
+  pptCanvas.font = `bold ${PT}px ${$('family').value}`;
+  const blocks = [];
+  items.forEach(parts => {
+    // λέξη και σημείο στίξης μαζί, όπως θα τα αναδιπλώσει και το PowerPoint
+    const chunks = []; let cur = null;
+    parts.forEach(p => { if (p.s) { if (cur) cur.push(p); cur = null; } else { if (!cur) chunks.push(cur = []); cur.push(p); } });
+    let runs = [], lines = 1, x = 0;
+    chunks.forEach(c => {
+      const width = pptCanvas.measureText(c.map(p => p.t).join('')).width / 72, more = Math.max(0, Math.ceil(width / (D.w * 0.95)) - 1);
+      if (x && x + width > D.w * 0.95) {   // δική μας αλλαγή γραμμής, για να μη χωρίζει η κορώνα 👑 από τη λέξη
+        runs.push({ ...runs.pop(), br: true }); lines++; x = 0;
+      }
+      if (lines + more > maxLines && runs.length) { blocks.push({ runs, lines: maxLines }); runs = []; lines = 1; x = 0; }
+      lines += more; x += width; runs.push(...c);
+    });
+    if (runs.length) blocks.push({ runs, lines: Math.min(lines, maxLines) });
+  });
+  let slide = null, y = 0;
+  blocks.forEach(b => {
+    const h = b.lines * LINE;
+    if (!slide || y + h > bottom + 0.01) { slide = D.slide(); head(slide); y = top; }
+    D.text(slide, b.runs.map(p => ({ text: p.t, options: { lang: 'el-GR', fontFace: D.face, fontSize: PT, color: '000000', ...p.o, ...(p.br ? { breakLine: true } : {}) } })),
+      { x: D.M, y, w: D.w, h, valign: 'top', lineSpacing: PT * 1.45 });
+    y += h + GAP;
+  });
+}
+function pptT8(D) {
+  const S = sentences(advText()), see = advMode.t8 === 'see';
+  const mark = t => {
+    if (t.s) return { t: ' ', s: true };
+    if (!t.p) return { t: t.w };
+    if (!see && PM_EX.includes(t.k)) return { t: '\u00a0○', o: { color: '8A8F98', bold: true } };
+    const c = PM[t.k].c;
+    return { t: t.p, o: { bold: true, color: c.slice(1), highlight: pptTint(c).slice(1) } };
+  };
+  if (see) {
+    const used = new Set(S.flat().filter(t => t.p).map(t => t.k)), keys = Object.keys(PM).filter(k => used.has(k));
+    if (keys.length) {   // πρώτη διαφάνεια: τι λέει κάθε σημείο στη φωνή μας
+      const s = D.slide(), cols = keys.length > 5 ? 2 : 1, rows = Math.ceil(keys.length / cols), cw = D.w / cols, rh = Math.min(1.15, 6 / rows);
+      keys.forEach((k, i) => {
+        const x = D.M + Math.floor(i / rows) * cw, y = 1.1 + (i % rows) * rh;
+        pptBadge(D, s, k, x, y + 0.1, rh - 0.25);
+        D.text(s, [{ text: tr(PM[k].n), options: { bold: true, fontSize: 20, breakLine: true } }, { text: PM[k].i + ' ' + tr(PM[k].m), options: { fontSize: 16, color: '555555' } }],
+          { x: x + rh + 0.05, y, w: cw - rh - 0.2, h: rh - 0.05 });
+      });
+    }
+    pptSentences(D, S.map(ts => ts.map(mark)), 1.05, D.bottom, () => {});
+    return;
+  }
+  pptSentences(D, S.map(ts => ts.map(mark)), 1.05, 6.2, s => PM_EX.forEach((k, i) => {
+    const cw = D.w / PM_EX.length, x = D.M + i * cw;
+    pptBadge(D, s, k, x, 6.5, 0.5);
+    D.text(s, tr(PM[k].n), { x: x + 0.6, y: 6.5, w: cw - 0.65, h: 0.5, fontSize: 16 });
+  }));
+}
+const PPT_CAP = { start: { color: '174EA6', highlight: 'D2E3FC' }, prop: { color: '8A4B00', highlight: 'FEEFC3' }, cap: { color: '37474F', highlight: 'ECEFF1' } };
+function pptT9(D) {
+  if (advMode.t9 === 'cards') {
+    const cards = [...document.querySelectorAll('#t9out .pncard')].map(c => [c.firstChild.textContent, c.lastChild.textContent]);
+    const cols = 4, cw = D.w / cols, top = 2.05, ch = (D.bottom - top) / 2;
+    for (let i = 0; i < cards.length; i += cols * 2) {
+      const s = D.slide();
+      [['👑 ' + tr('Κύριο όνομα'), tr(': το όνομα ενός συγκεκριμένου ανθρώπου, ζώου ή τόπου. Γράφεται πάντα με κεφαλαίο.'), 'FEF7E0', 'F9AB00'],
+       ['🔤 ' + tr('Κοινό όνομα'), tr(': λέξη για όλα τα ίδια πράγματα. Γράφεται με μικρό, εκτός αν είναι στην αρχή της πρότασης.'), 'F8F9FA', '9AA0A6']].forEach(([b, t, fill, line], k) =>
+        D.text(s, [{ text: b, options: { bold: true } }, { text: t }], { shape: D.pptx.ShapeType.roundRect, rectRadius: 0.12, margin: 8,
+          x: D.M + k * (D.w / 2 + 0.05), y: 0.95, w: D.w / 2 - 0.05, h: 0.85, fill: { color: fill }, line: { color: line, width: 2 } }));
+      cards.slice(i, i + cols * 2).forEach(([e, w], k) => {
+        const x = D.M + (k % cols) * cw, y = top + Math.floor(k / cols) * ch;
+        s.addShape(D.pptx.ShapeType.rect, { x, y, w: cw, h: ch, fill: { color: 'FFFFFF' }, line: { color: '888888', width: 1.5, dashType: 'dash' } });
+        D.text(s, e, { x, y: y + ch * 0.12, w: cw, h: ch * 0.42, align: 'center', fontSize: 48 });
+        D.text(s, w, { x, y: y + ch * 0.56, w: cw, h: ch * 0.3, align: 'center', fontSize: 30, fontFace: D.face, color: '000000', lang: 'el-GR' });
+      });
+    }
+    return;
+  }
+  const { S, words } = capInfo(), byTok = new Map(words.map(x => [x.t, x])), see = advMode.t9 === 'see';
+  const items = S.map(ts => ts.flatMap(t => {
+    if (t.s) return [{ t: ' ', s: true }];
+    if (t.p) return [{ t: t.p }];
+    if (!see) return [{ t: byTok.has(t) ? t.w.toLocaleLowerCase('el') : t.w }];
+    const x = byTok.get(t), Ls = letters(t.w);
+    if (!x || !x.kind) return [{ t: t.w }];
+    return [...(x.kind === 'prop' ? [{ t: '👑', o: { fontSize: 16 } }] : []), { t: Ls[0], o: { bold: true, ...PPT_CAP[x.kind] } }, ...(Ls.length > 1 ? [{ t: Ls.slice(1).join('') }] : [])];
+  }));
+  pptSentences(D, items, see ? 1.75 : 1.05, D.bottom, s => {
+    if (see) [['start', 'Α', 'Αρχή πρότασης', 'μετά από τελεία, ερωτηματικό, θαυμαστικό'], ['prop', '👑 Μ', 'Κύριο όνομα', 'άνθρωποι, ζώα, πόλεις, χώρες: πάντα κεφαλαίο']].forEach(([k, a, n, m], i) => {
+      const x = D.M + i * D.w / 2;
+      D.text(s, a, { shape: D.pptx.ShapeType.roundRect, rectRadius: 0.08, x, y: 1, w: 0.8, h: 0.45, align: 'center', bold: true, fontSize: 18, color: PPT_CAP[k].color, fill: { color: PPT_CAP[k].highlight } });
+      D.text(s, [{ text: tr(n) + '  ', options: { bold: true } }, { text: tr(m), options: { color: '555555', fontSize: 12 } }], { x: x + 0.9, y: 1, w: D.w / 2 - 1, h: 0.45 });
+    });
+  });
+}
+// Λέξεις σε κουτάκια με κάτι δίπλα τους (παλαμάκια, αριθμούς, όνομα συλλαβής).
+// rows: { n: αριθμός άσκησης, syl: [{ t, fill, line, st }] ή ch: [γράμματα], side: πλάτος, draw(slide, x, y, b) }
+function pptWordRows(D, rows, top, head) {
+  const PAD = 0.14, SEP = 0.14, num = rows.some(r => r.n) ? 0.7 : 0;
+  const units = r => r.syl ? r.syl.reduce((n, x) => n + letters(x.t).length + 2 * PAD + SEP, 0) : r.ch.length;
+  const b = Math.min($('boxSize').value / 25.4, 2, ...rows.map(r => (D.w - num - r.side - 0.15) / units(r)));
+  const rowH = Math.max(b * (1 + 2 * PAD), 0.5), step = rowH + Math.max(b * 0.3, 0.12), per = Math.max(1, Math.floor((D.bottom - top + step - rowH) / step));
+  const fontSize = b * 72 * ($('fontSize').value / 100);
+  const box = (s, ch, x, y, st) => { const c = colorsFor(ch);
+    D.text(s, ch, { x, y, w: b, h: b, align: 'center', fontFace: D.face, fontSize, lang: 'el-GR', bold: !!st, color: st ? 'B3261E' : c.color, fill: { color: c.fill }, line: { color: '000000', width: 1.5 } }); };
+  for (let i = 0; i < rows.length; i += per) {
+    const s = D.slide(); if (head) head(s);
+    rows.slice(i, i + per).forEach((r, k) => {
+      const y = top + k * step, by = y + (rowH - b) / 2; let x = D.M + num;
+      if (r.n) D.text(s, r.n + '.', { x: D.M, y, w: num, h: rowH, fontSize: 20 });
+      if (r.syl) r.syl.forEach(q => {
+        const Ls = letters(q.t), w = (Ls.length + 2 * PAD) * b;
+        s.addShape(D.pptx.ShapeType.roundRect, { x, y: by - PAD * b, w, h: b * (1 + 2 * PAD), rectRadius: b * 0.18, fill: { color: q.fill }, line: { color: q.line || q.fill, width: q.line ? 2 : 0.5 } });
+        Ls.forEach((ch, j) => box(s, ch, x + (PAD + j) * b, by, q.st));
+        x += w + SEP * b;
+      });
+      else r.ch.forEach(ch => { box(s, ch, x, by); x += b; });
+      if (r.draw) r.draw(s, x + 0.15, y + rowH / 2);
+    });
+  }
+}
+function pptT10(D) {
+  const W = advWords().map(applyCase);
+  if (advMode.t10 === 'see') {
+    pptWordRows(D, W.map(w => { const s = syllabify(w); return { syl: s.map((t, k) => ({ t, fill: k % 2 ? 'B2E5DC' : 'FFD8A8' })), side: 1.2,
+      draw: (sl, x, cy) => D.text(sl, '👏 × ' + s.length, { x, y: cy - 0.2, w: 1.2, h: 0.4, fontSize: 18 }) }; }), 1.05);
+    return;
+  }
+  pptWordRows(D, advUnique(W).map((w, i) => { const m = Math.max(5, syllabify(w).length);
+    return { n: i + 1, ch: letters(w), side: 1.25 + m * 0.55, draw: (sl, x, cy) => {
+      D.text(sl, tr('Συλλαβές:'), { x, y: cy - 0.22, w: 1.2, h: 0.44, fontSize: 16, color: '555555' });
+      for (let n = 1; n <= m; n++) D.text(sl, String(n), { shape: D.pptx.ShapeType.ellipse, x: x + 1.25 + (n - 1) * 0.55, y: cy - 0.22, w: 0.44, h: 0.44, align: 'center', fontSize: 16, fill: { color: 'FFFFFF' }, line: { color: '79747E', width: 1.5 } });
+    } }; }), 1.05);
+}
+function pptT11(D) {
+  const dots = (sl, x, cy, n, pos) => { let k = Math.min(3, n);
+    for (let i = 0; k >= 1; k--, i++) sl.addShape(D.pptx.ShapeType.ellipse, { x: x + i * 0.2, y: cy - 0.08, w: 0.16, h: 0.16, fill: { color: k === pos ? 'D93025' : 'DADCE0' } });
+    return Math.min(3, n) * 0.2 + 0.1; };
+  if (advMode.t11 === 'see') {
+    pptWordRows(D, t11Words().map(w => {
+      const s = syllabify(w), si = s.findIndex(hasTonos), pos = si < 0 ? 0 : s.length - si;
+      const label = s.length === 1 ? 'μία συλλαβή: δεν χρειάζεται τόνο' : !pos ? '⚠ λείπει ο τόνος;' : STRESS[pos] || 'τόνος πιο πίσω';
+      return { syl: s.map((t, k) => s.length > 1 && k === si ? { t, fill: 'F28B82', line: 'C5221F', st: true } : { t, fill: 'E8EAED' }), side: s.length === 1 ? 3.3 : 2.6,
+        draw: (sl, x, cy) => { const d = s.length > 1 && pos ? dots(sl, x, cy, s.length, pos) : 0; D.text(sl, tr(label), { x: x + d, y: cy - 0.2, w: 3.3, h: 0.4 }); } };
+    }), 1.6, s => [[1, 'η τελευταία συλλαβή'], [2, 'η προτελευταία'], [3, 'η τρίτη από το τέλος']].forEach(([p, m], i) => {
+      const x = D.M + i * D.w / 3, d = dots(s, x, 1.15, 3, p);
+      D.text(s, [{ text: tr(STRESS[p]) + '  ', options: { bold: true } }, { text: tr(m), options: { color: '555555', fontSize: 12 } }], { x: x + d, y: 0.95, w: D.w / 3 - d - 0.1, h: 0.4 });
+    }));
+    return;
+  }
+  pptWordRows(D, t11Practice().map((w, i) => ({ n: i + 1, ch: letters(w).map(noTonos), side: 0 })), 1.05);
+}
+const ADV_PPT = { t8: pptT8, t9: pptT9, t10: pptT10, t11: pptT11 };
+async function advPpt(tab) {
+  if (typeof PptxGenJS === 'undefined') { alert(L('Δεν φορτώθηκε το εργαλείο PowerPoint. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.', 'The PowerPoint tool did not load. Refresh the page and try again.')); return; }
+  const mode = advMode[tab], empty = $(tab + 'out').querySelector('.empty');
+  if (empty) { toast(empty.textContent); return; }
+  const D = advDeck(tab);
+  ADV_PPT[tab](D);
+  await D.pptx.writeFile({ fileName: ADV_FILE[tab] + (mode === 'do' ? '-άσκηση' : mode === 'cards' ? '-κάρτες' : '') + '.pptx' });
+}
+document.querySelectorAll('.advPpt').forEach(b => b.onclick = () => advPpt(b.dataset.tab));
+
 document.querySelectorAll('.advseg[data-for^="t"] button').forEach(b => b.onclick = () => {
   const tab = b.parentNode.dataset.for; advMode[tab] = b.dataset.mode;
   localStorage.setItem('gk_mode_' + tab, b.dataset.mode); renderAdvTab(tab); fitBoxes();
@@ -6881,8 +7089,10 @@ function updateHideBtn() {
   $('shuffle5').style.display = $('hideMode').value === 'r' ? '' : 'none';
   $('hintWrap').style.display = ['all', 'r'].includes($('hideMode').value) ? '' : 'none';
 }
-$('hintColors').checked = localStorage.getItem('gk_hintColors') === '1';
-$('hintColors').addEventListener('change', () => { localStorage.setItem('gk_hintColors', $('hintColors').checked ? '1' : '0'); renderFill(); });
+$('hintColors').addEventListener('change', () => {
+  localStorage.setItem('gk_hintColors', $('hintColors').checked ? '1' : '0');
+  localStorage.setItem('gk_hintFor', $('colorMode').value); renderFill();
+});
 $('hideMode').addEventListener('change', () => { updateHideBtn(); renderFill(); });
 updateHideBtn();
 
