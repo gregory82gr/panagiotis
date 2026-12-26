@@ -214,10 +214,10 @@
   .cube { width: var(--u, 13px); height: var(--u, 13px); border: 2px solid #c0560b; background: #ffe0c2; }
   .cubes { display: grid; grid-template-columns: repeat(2, var(--u, 13px)); gap: 2px; }
   .qcap { font-size: 14px; color: #556; text-align: center; }
-  .tdice { --u: 17px; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.6); }
+  .tdice { --u: 17px; display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * 1.6); }
   .tgroups { display: flex; gap: calc(var(--u) * 1.8); }
-  .tdies { display: flex; gap: calc(var(--u) * .6); }
-  .tdies.stack { flex-direction: column; }
+  .tdice .rod { box-sizing: border-box; height: calc(var(--u) * 10); grid-template-rows: repeat(10, minmax(0, 1fr)); }
+  .tdies { display: flex; flex-direction: column; gap: 2px; }
   .tfive { display: flex; gap: calc(var(--u) * .9); }
   .tgroup { display: flex; gap: 3px; }
   .n2bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 15px; }
@@ -228,9 +228,10 @@
   .n2stage .rdot.sym { background: none; }
   .dice { display: inline-grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 6px; padding: 12px; border: 3px solid #333; border-radius: 16px; margin: 6px; background: #fff; }
   .dice > div { display: flex; align-items: center; justify-content: center; font-size: 28px; }
-  .tdice .dice { --d: calc(var(--u) * 1.9); grid-template-columns: repeat(3, var(--d)); grid-template-rows: repeat(3, var(--d)); gap: calc(var(--u) * .3); padding: calc(var(--u) * .55); margin: 0; border-color: #c0560b; }
-  .tdice .dice > div { font-size: calc(var(--d) * .8); line-height: 1; }
-  .tdice .dice .dt { width: 88%; height: 88%; background: #e8590c; }
+  /* Δύο ζάρια το ένα πάνω στο άλλο έχουν ακριβώς το ύψος μιας δεκάδας */
+  .tdice .dice { box-sizing: border-box; width: calc(var(--u) * 5 - 1px); height: calc(var(--u) * 5 - 1px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * .2); padding: calc(var(--u) * .35); margin: 0; border-color: #c0560b; border-radius: calc(var(--u) * .8); }
+  .tdice .dice > div { font-size: calc(var(--u) * 1.05); line-height: 1; min-width: 0; min-height: 0; }
+  .tdice .dice .dt { width: auto; height: 88%; aspect-ratio: 1; background: #e8590c; }
   .dice .dt { width: 30px; height: 30px; border-radius: 50%; background: #333; }
   .answers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
   .answers button { min-width: 58px; height: 58px; font-size: 26px; border-radius: 14px; border: 2px solid var(--p); background: #fff; cursor: pointer; }
@@ -5187,12 +5188,10 @@ function tenGroupsEl(t) {
 function tensDiceEl(n, sym, width) {
   const w = document.createElement('div'); w.className = 'tdice';
   const t = Math.floor(n / 10), o = n % 10;
-  const stack = t > 0 && o > 6 && width < 560;
-  const u = !t ? Math.min(24, (width - 30) / 15.6) : stack ? Math.min(13, (width - 25) / 21.8) : Math.min(17, (width - 35) / (o > 6 ? 29.8 : 21.8));
-  w.style.setProperty('--u', Math.floor(u) + 'px');
+  w.style.setProperty('--u', Math.max(10, Math.min(20, Math.floor((width - 25) / 19.5))) + 'px');
   if (t) w.appendChild(tenGroupsEl(t));
   if (o) {
-    const d = document.createElement('div'); d.className = 'tdies' + (stack ? ' stack' : '');
+    const d = document.createElement('div'); d.className = 'tdies';
     (o > 6 ? [6, o - 6] : [o]).forEach(k => d.appendChild(diceEl(k, sym)));
     w.appendChild(d);
   }
