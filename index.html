@@ -214,6 +214,12 @@
   .cube { width: var(--u, 13px); height: var(--u, 13px); border: 2px solid #c0560b; background: #ffe0c2; }
   .cubes { display: grid; grid-template-columns: repeat(2, var(--u, 13px)); gap: 2px; }
   .qcap { font-size: 14px; color: #556; text-align: center; }
+  .tdice { --u: 17px; display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * 1.6); }
+  .tgroups { display: flex; gap: calc(var(--u) * 1.8); }
+  .tdice .rod { box-sizing: border-box; height: calc(var(--u) * 10); grid-template-rows: repeat(10, minmax(0, 1fr)); }
+  .tdies { display: flex; flex-direction: column; gap: 2px; }
+  .tfive { display: flex; gap: calc(var(--u) * .9); }
+  .tgroup { display: flex; gap: 3px; }
   .n2bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 15px; }
   .score { font-size: 15px; color: #2e6b47; font-weight: bold; }
   .n2stage { height: 260px; background: #fff; border: 2px dashed var(--line); border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
@@ -222,6 +228,10 @@
   .n2stage .rdot.sym { background: none; }
   .dice { display: inline-grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 6px; padding: 12px; border: 3px solid #333; border-radius: 16px; margin: 6px; background: #fff; }
   .dice > div { display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  /* Δύο ζάρια το ένα πάνω στο άλλο έχουν ακριβώς το ύψος μιας δεκάδας */
+  .tdice .dice { box-sizing: border-box; width: calc(var(--u) * 5 - 1px); height: calc(var(--u) * 5 - 1px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * .2); padding: calc(var(--u) * .35); margin: 0; border-color: #c0560b; border-radius: calc(var(--u) * .8); }
+  .tdice .dice > div { font-size: calc(var(--u) * 1.05); line-height: 1; min-width: 0; min-height: 0; }
+  .tdice .dice .dt { width: auto; height: 88%; aspect-ratio: 1; background: #e8590c; }
   .dice .dt { width: 30px; height: 30px; border-radius: 50%; background: #333; }
   .answers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
   .answers button { min-width: 58px; height: 58px; font-size: 26px; border-radius: 14px; border: 2px solid var(--p); background: #fff; cursor: pointer; }
@@ -1656,7 +1666,7 @@
         <li>The Numbers section helps the learner connect the <b>three forms of every number</b>: the quantity (●●●), the digit (3) and the Greek word («τρία», <i>tría</i>).</li>
         <li><b>Shared bar</b> (tabs 1 to 5): choose the range of numbers (0–5, 0–10, 0–20, 0–100 or your own), the symbol for quantities (dots, ⭐, 🍎, 🐟, 🐱) and whether words are written «επτά, οκτώ, εννέα» or in the everyday spoken forms «εφτά, οχτώ, εννιά».</li>
         <li><b>1. The number</b>: the number in its three forms side by side. Up to 20 the quantity is shown in a <b>ten frame</b> (2 rows of 5), so 7 is seen as “5 and 2”. Above 20 you see <b>rods of ten and unit cubes</b>, and in the digit the tens are blue and the ones orange. 🔊 says the number in Greek.</li>
-        <li><b>2. Quick look</b>: press “👀 Show”; the quantity appears briefly (you set the time, up to 5 seconds) and hides. The learner says how many without counting. Start with ten frames or dice and small numbers (1–5).</li>
+        <li><b>2. Quick look</b>: press “👀 Show”; the quantity appears briefly (you set the time, up to 5 seconds) and hides. The learner says how many without counting. Ones appear as dice (two dice above 6: 9 = 6 + 3) and tens as blue columns built on 5 = 3 + 2 (80 is 3 + 2 and 3). Start with small numbers (1–5).</li>
         <li><b>3. Number line</b>: the learner taps the line where the number belongs. Up to 20 the exact place is needed; on long lines (e.g. 0–100) getting close is enough. The number can be shown as a digit, a Greek word or a quantity.</li>
         <li><b>4. Which is more?</b>: two cards; the learner taps the one with more (or fewer). Compare quantities, digits or a quantity with a digit.</li>
         <li><b>5. Cards for cutting</b>: prints quantity, digit and word cards to cut out and match (e.g. a memory game).</li>
@@ -1913,7 +1923,7 @@
         <li>Η ομάδα «Αριθμοί» βοηθά το παιδί να συνδέσει τις <b>τρεις μορφές κάθε αριθμού</b>: την ποσότητα (●●●), το ψηφίο (3) και τη λέξη («τρία»). Η επιστημονική εξήγηση βρίσκεται στις Πληροφορίες → Η επιστήμη → «🔢 Γιατί έτσι οι αριθμοί;».</li>
         <li><b>Κοινή μπάρα</b> (καρτέλες 1 έως 5): διαλέγετε από ποιον έως ποιον αριθμό δουλεύετε (0–5, 0–10, 0–20, 0–100 ή ό,τι θέλετε), το σύμβολο της ποσότητας (τελείες, ⭐, 🍎, 🐟, 🐱) και αν οι λέξεις γράφονται «επτά, οκτώ, εννέα» ή «εφτά, οχτώ, εννιά».</li>
         <li><b>1. Ο αριθμός</b>: ο αριθμός με τις τρεις μορφές του δίπλα δίπλα. Ως το 20 η ποσότητα φαίνεται σε <b>πλαίσιο δεκάδας</b> (2 σειρές των 5), ώστε το παιδί να βλέπει το 7 ως «5 και 2». Πάνω από το 20 φαίνονται <b>ράβδοι δεκάδων και κυβάκια μονάδων</b>, και στο ψηφίο οι δεκάδες είναι μπλε και οι μονάδες πορτοκαλί. Το 🔊 λέει τον αριθμό.</li>
-        <li><b>2. Γρήγορη ματιά</b>: πατάτε «👀 Δείξε», η ποσότητα φαίνεται για λίγο (ρυθμίζετε τον χρόνο) και κρύβεται. Το παιδί απαντά «πόσα ήταν;» χωρίς να μετρήσει. Ξεκινήστε με πλαίσιο δεκάδας ή ζάρια και μικρούς αριθμούς (1–5).</li>
+        <li><b>2. Γρήγορη ματιά</b>: πατάτε «👀 Δείξε», η ποσότητα φαίνεται για λίγο (ρυθμίζετε τον χρόνο) και κρύβεται. Το παιδί απαντά «πόσα ήταν;» χωρίς να μετρήσει. Οι μονάδες φαίνονται σαν ζάρια (πάνω από το 6 δύο ζάρια: 9 = 6 + 3) και οι δεκάδες σαν μπλε στήλες, με βάση το 5 = 3 + 2 (το 80 είναι 3 + 2 και 3). Ξεκινήστε με μικρούς αριθμούς (1–5).</li>
         <li><b>3. Αριθμογραμμή</b>: το παιδί πατάει πάνω στη γραμμή στη θέση του αριθμού. Ως το 20 ζητείται η ακριβής θέση, ενώ σε μεγάλες γραμμές (π.χ. 0–100) αρκεί να πλησιάσει. Ο αριθμός μπορεί να φαίνεται ως ψηφίο, λέξη ή ποσότητα.</li>
         <li><b>4. Ποιο είναι περισσότερο;</b>: δύο κάρτες, το παιδί πατάει όποια έχει τα περισσότερα (ή τα λιγότερα). Μπορείτε να συγκρίνετε ποσότητες, ψηφία ή ποσότητα με ψηφίο.</li>
         <li><b>5. Κάρτες για κόψιμο</b>: τυπώνει κάρτες ποσότητας, ψηφίου και λέξης για να τις κόψετε και να τις ταιριάξει το παιδί (π.χ. παιχνίδι μνήμης). Έχει γραμμή «Όνομα / Ημερομηνία».</li>
@@ -2021,7 +2031,7 @@
   <section id="n2">
     <div class="sheet">
       <div class="n2bar noprint">
-        <label>Διάταξη: <select id="n2Lay"><option value="tf">Πλαίσιο δεκάδας</option><option value="dice">Ζάρι</option><option value="rand">Σκόρπια</option></select></label>
+        <label>Διάταξη: <select id="n2Lay"><option value="dice">Δεκάδες και ζάρι</option><option value="tf">Πλαίσιο δεκάδας</option><option value="rand">Σκόρπια</option></select></label>
         <label>Χρόνος: <input type="range" id="n2Time" min="0.5" max="5" step="0.25" value="1.5"> <span id="n2TimeV"></span></label>
         <button class="btn green" id="n2Go">👀 Δείξε</button>
         <span class="score" id="n2Score"></span>
@@ -3391,7 +3401,7 @@ const I18N = {
 "Λέξη": "Word",
 "Διάταξη:": "Layout:",
 "Πλαίσιο δεκάδας": "Ten frame",
-"Ζάρι": "Dice",
+"Δεκάδες και ζάρι": "Tens and dice",
 "Σκόρπια": "Scattered",
 "Χρόνος:": "Time:",
 "👀 Δείξε": "👀 Show",
@@ -5101,11 +5111,14 @@ function quantityEl(n, size) {
     for (let t = 0; t < T; t++) { const r = document.createElement('div'); r.className = 'rod' + (T > 3 && t > 0 && t % 3 === 0 ? ' g3' : ''); for (let i = 0; i < 10; i++) r.appendChild(document.createElement('div')); b.appendChild(r); }
     if (n % 10) { const c = document.createElement('div'); c.className = 'cubes'; for (let i = 0; i < n % 10; i++) { const q = document.createElement('div'); q.className = 'cube'; c.appendChild(q); } b.appendChild(c); }
     wrap.appendChild(b);
-    const cap = document.createElement('div'); cap.className = 'qcap';
-    cap.textContent = Math.floor(n / 10) + (Math.floor(n / 10) === 1 ? ' δεκάδα' : ' δεκάδες') + (n % 10 ? ' και ' + (n % 10) + (n % 10 === 1 ? ' μονάδα' : ' μονάδες') : '');
-    wrap.appendChild(cap);
+    wrap.appendChild(tensCapEl(n));
   }
   return wrap;
+}
+function tensCapEl(n) {
+  const cap = document.createElement('div'); cap.className = 'qcap';
+  cap.textContent = Math.floor(n / 10) + (Math.floor(n / 10) === 1 ? ' δεκάδα' : ' δεκάδες') + (n % 10 ? ' και ' + (n % 10) + (n % 10 === 1 ? ' μονάδα' : ' μονάδες') : '');
+  return cap;
 }
 function digitEl(n) {
   const d = document.createElement('div'); d.className = 'td';
@@ -5154,10 +5167,39 @@ $('n1Say').onclick = () => speak(numWord(nState.cur), $('n1Say'));
 
 // ---- 2. Γρήγορη ματιά ----
 const DICE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+// Οι δεκάδες χτίζονται σε πεντάδες 3+2 και το υπόλοιπο ακολουθεί: 4 = 3+1, 8 = 3+2 και 3, 9 = 3+2 και 3+1
+function tenFives(t) {
+  const out = [];
+  for (let left = t; left > 0; left -= 5) { const k = Math.min(5, left); out.push(k > 3 ? [3, k - 3] : [k]); }
+  return out;
+}
 function diceEl(k, sym) {
   const d = document.createElement('div'); d.className = 'dice';
   for (let i = 0; i < 9; i++) d.appendChild(DICE[k].includes(i) ? symCell(sym) : document.createElement('div'));
   return d;
+}
+function tenGroupsEl(t) {
+  const el = (cls, kids) => { const d = document.createElement('div'); d.className = cls; kids.forEach(k => d.appendChild(k)); return d; };
+  const cells = () => Array.from({ length: 10 }, () => document.createElement('div'));
+  const group = g => el('tgroup', Array.from({ length: g }, () => el('rod', cells())));
+  return el('tgroups', tenFives(t).map(five => el('tfive', five.map(group))));
+}
+// Μπλε στήλες για τις δεκάδες, ζάρια για τις μονάδες (πάνω από το 6 δύο ζάρια: 6 και το υπόλοιπο)
+function tensDiceEl(n, sym, width) {
+  const w = document.createElement('div'); w.className = 'tdice';
+  const t = Math.floor(n / 10), o = n % 10;
+  w.style.setProperty('--u', Math.max(10, Math.min(20, Math.floor((width - 25) / 19.5))) + 'px');
+  if (t) w.appendChild(tenGroupsEl(t));
+  if (o) {
+    const d = document.createElement('div'); d.className = 'tdies';
+    (o > 6 ? [6, o - 6] : [o]).forEach(k => d.appendChild(diceEl(k, sym)));
+    w.appendChild(d);
+  }
+  return w;
+}
+// Ίδια εικόνα στην ερώτηση και στην απάντηση
+function n2Qty(n) {
+  return $('n2Lay').value === 'dice' ? tensDiceEl(n, $('nSym').value, $('n2Stage').clientWidth || 600) : quantityEl(n, 44);
 }
 let n2 = { n: null, ok: 0, all: 0, answered: true, timer: null };
 function n2Pool() { const R = nRange().filter(k => k > 0); return R.length ? R : [1, 2, 3]; }
@@ -5168,13 +5210,8 @@ function n2Show() {
   n2.n = n; n2.answered = false;
   const st = $('n2Stage'); st.innerHTML = '';
   const lay = $('n2Lay').value, sym = $('nSym').value;
-  if (n > 20) st.appendChild(quantityEl(n, 40));
-  else if (lay === 'tf') st.appendChild(quantityEl(n, 44));
-  else if (lay === 'dice') {
-    const w = document.createElement('div');
-    let left = n; while (left > 0) { const k = Math.min(6, left > 6 && left < 12 ? Math.ceil(left / 2) : left); w.appendChild(diceEl(k, sym)); left -= k; }
-    st.appendChild(w);
-  } else {
+  if (n > 20 || lay !== 'rand') st.appendChild(n2Qty(n));
+  else {
     const pts = [];
     const W = st.clientWidth || 600, H = st.clientHeight || 260;
     for (let i = 0; i < n; i++) {
@@ -5207,7 +5244,10 @@ function n2Answers() {
       [...A.children].forEach(c => { if (+c.textContent === n2.n) c.classList.add('ok'); });
       $('n2Fb').innerHTML = EN ? (ok ? `✅ Well done! It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}).` : `It was <b>${n2.n}</b>, «${numWord(n2.n)}» (${enGloss(n2.n)}). Look again:`)
         : ok ? `✅ Μπράβο! Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}».` : `Ήταν <b>${n2.n}</b>, «${numWord(n2.n)}». Δες ξανά:`;
-      const st = $('n2Stage'); st.innerHTML = ''; st.appendChild(quantityEl(n2.n, 44));
+      const st = $('n2Stage'); st.innerHTML = '';
+      const q = n2Qty(n2.n);
+      if (q.className === 'tdice' && n2.n >= 10) { const w = document.createElement('div'); w.className = 'qwrap'; w.append(q, tensCapEl(n2.n)); st.appendChild(w); }
+      else st.appendChild(q);
       $('n2Score').textContent = L(`Σωστές: ${n2.ok} από ${n2.all}`, `Correct: ${n2.ok} of ${n2.all}`);
       speak(numWord(n2.n));
     };
