@@ -5190,7 +5190,7 @@ function tensDiceEl(n, sym, width) {
 }
 // Ίδια εικόνα στην ερώτηση και στην απάντηση
 function n2Qty(n) {
-  return $('n2Lay').value === 'dice' || n > 20 ? tensDiceEl(n, $('nSym').value, $('n2Stage').clientWidth || 600) : quantityEl(n, 44);
+  return $('n2Lay').value === 'dice' ? tensDiceEl(n, $('nSym').value, $('n2Stage').clientWidth || 600) : quantityEl(n, 44);
 }
 let n2 = { n: null, ok: 0, all: 0, answered: true, timer: null };
 function n2Pool() { const R = nRange().filter(k => k > 0); return R.length ? R : [1, 2, 3]; }
