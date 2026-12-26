@@ -367,6 +367,7 @@
   .box input.bad { color: #c62828; }
   .task { display: flex; align-items: flex-start; gap: calc(var(--box) * 0.6); margin-bottom: calc(var(--box) * 0.5);
     break-inside: avoid; }
+  @media screen and (max-width: 600px) { #t4 .task, #t5 .task { gap: calc(var(--box) * 0.3); } }   /* ίδιο κενό με το fitBoxes() */
   .task .num { font-size: calc(var(--box) * 0.45); min-width: 1.6em; padding-top: calc(var(--box) * 0.2); }
   .task .stack .word { margin-bottom: 4px; }
   .sheet h2.title { margin: 0 0 6mm; font-size: 20px; }
@@ -4099,8 +4100,15 @@ function fitBoxes() {
   let avail = (document.querySelector('main').clientWidth || window.innerWidth)
               - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 12;
   const act = document.querySelector('section.active');
-  const fit = avail / (maxLen + (act && /^t1[01]$/.test(act.id) ? (window.innerWidth > 600 ? 5.5 : 3.6) : 1.6));                         // + χώρος για την αρίθμηση των ασκήσεων
-  document.documentElement.style.setProperty('--boxscreen', Math.max(16, Math.min(want, fit)) + 'px');
+  let fit = avail / (maxLen + (act && /^t1[01]$/.test(act.id) ? (window.innerWidth > 600 ? 5.5 : 3.6) : 1.6));
+  // Καρτέλες 4 και 5: πριν από τη λέξη υπάρχουν αριθμός (0,72 κουτάκια), δύο κενά και κουμπί ήχου (0,8 κουτάκια, τουλάχιστον 34px)
+  if (act && /^t[45]$/.test(act.id)) {
+    const lead = 0.72 + 2 * (window.innerWidth > 600 ? 0.6 : 0.3);
+    const mc = getComputedStyle(document.querySelector('main'));
+    avail += 12 - parseFloat(mc.paddingLeft) - parseFloat(mc.paddingRight);      // ακριβές πλάτος μέσα στο φύλλο
+    fit = Math.min(avail / (maxLen + lead + 0.8), (avail - 34) / (maxLen + lead));
+  }
+  document.documentElement.style.setProperty('--boxscreen', Math.max(12, Math.min(want, fit)) + 'px');
 }
 window.addEventListener('resize', fitBoxes);
 
