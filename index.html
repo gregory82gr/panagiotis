@@ -5648,7 +5648,7 @@ function sentences(s) {
 const sentText = ts => ts.map(t => t.s ? ' ' : t.w || t.p).join('');
 function pmBadge(ch, key, tag) {
   const d = document.createElement(tag || 'span'), P = PM[key];
-  d.className = 'pm'; d.style.setProperty('--c', P.c); d.title = P.n + ': ' + P.m;
+  d.className = 'pm'; d.style.setProperty('--c', P.c); d.title = tr(P.n) + ': ' + tr(P.m);
   d.innerHTML = '<b></b><i aria-hidden="true"></i>';
   d.firstChild.textContent = ch; d.lastChild.textContent = P.i;
   return d;
